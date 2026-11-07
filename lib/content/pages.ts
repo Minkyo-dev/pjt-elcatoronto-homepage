@@ -1,4 +1,5 @@
 import 'server-only';
+import {cacheLife, cacheTag} from 'next/cache';
 import {aboutPage} from '@/data/mock/pages/about';
 import {contactPage} from '@/data/mock/pages/contact';
 import {donatePage} from '@/data/mock/pages/donate';
@@ -8,8 +9,11 @@ import {mentorshipPage} from '@/data/mock/pages/mentorship';
 import {mentorsPage} from '@/data/mock/pages/mentors';
 import {reportsPage} from '@/data/mock/pages/reports';
 import {resolveLocalized} from '@/lib/i18n/localize';
+import {sanityFetch} from '@/lib/sanity/client';
+import {NEXT_COHORT_QUERY} from '@/lib/sanity/queries';
 import {getEvents} from './events';
-import type {Locale} from '@/types/common';
+import {isMockContent} from './source';
+import type {Flags, Locale, Localized} from '@/types/common';
 import type {
   AboutPage,
   ContactPage,
@@ -55,9 +59,36 @@ export async function getReportsPage(locale: Locale): Promise<ReportsPage> {
   return resolveLocalized(reportsPage, locale);
 }
 
+type NextCohortDoc = Flags & {label: Localized; deadline?: Localized};
+
+/** The "다음 기수" singleton in Sanity (document ID `nextCohort`), or null when it has not been published. */
+async function getNextCohortDoc(): Promise<NextCohortDoc | null> {
+  'use cache';
+  if (isMockContent()) return null;
+  cacheLife('minutes'); // Studio edits show up within about a minute
+  cacheTag('sanity', 'sanity:nextCohort');
+  return (await sanityFetch<NextCohortDoc | null>(NEXT_COHORT_QUERY)) ?? null;
+}
+
 export async function getMentorshipPage(locale: Locale): Promise<MentorshipPage> {
   'use cache';
-  return resolveLocalized(mentorshipPage, locale);
+  const nextCohort = await getNextCohortDoc();
+  if (!nextCohort?.label) return resolveLocalized(mentorshipPage, locale);
+  const {apply} = mentorshipPage;
+  return resolveLocalized(
+    {
+      ...mentorshipPage,
+      apply: {
+        ...apply,
+        nextCohort: nextCohort.label,
+        // A blank deadline in the Studio hides the sample date instead of showing it.
+        deadline: nextCohort.deadline ?? {en: ''},
+        isSample: nextCohort.isSample,
+        needsReview: nextCohort.needsReview,
+      },
+    },
+    locale,
+  );
 }
 
 export async function getMentorsPage(locale: Locale): Promise<MentorsPage> {

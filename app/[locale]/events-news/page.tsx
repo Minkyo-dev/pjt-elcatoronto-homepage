@@ -15,6 +15,7 @@ import {getPosts} from '@/lib/content/posts';
 import {assertLocale} from '@/lib/i18n/locale';
 import {buildPageMetadata} from '@/lib/i18n/metadata';
 
+
 export async function generateMetadata({params}: PageProps<'/[locale]/events-news'>): Promise<Metadata> {
   const locale = assertLocale((await params).locale);
   const page = await getEventsPage(locale);

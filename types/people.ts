@@ -20,3 +20,13 @@ export type TestimonialDoc = DocBase & {
   order: number;
 };
 export type Testimonial = Resolved<TestimonialDoc>;
+
+/** A mentee as stored in Sanity. Only mentees with a testimonial are shown on the site. */
+export type MenteeDoc = DocBase & {
+  _type: 'mentee';
+  name: Localized;
+  cohort?: number;
+  context?: Localized;
+  testimonial?: Localized;
+  order: number;
+};

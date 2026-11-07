@@ -6,9 +6,13 @@ import {getAllContentSlugs, getContentBySlug, getRelated} from '@/lib/content/co
 import {assertLocale} from '@/lib/i18n/locale';
 import {buildPageMetadata} from '@/lib/i18n/metadata';
 
+
 // Every slug × locale is prerendered. Unknown slugs render on request and call notFound() (HTTP 404).
+// Cache Components rejects an empty list, so a CMS with no events or posts yet prerenders a placeholder
+// that resolves to notFound(); content published later is rendered on its first request.
 export async function generateStaticParams() {
-  return (await getAllContentSlugs()).map((slug) => ({slug}));
+  const slugs = await getAllContentSlugs();
+  return (slugs.length > 0 ? slugs : ['__placeholder__']).map((slug) => ({slug}));
 }
 
 export async function generateMetadata({params}: PageProps<'/[locale]/events-news/[slug]'>): Promise<Metadata> {

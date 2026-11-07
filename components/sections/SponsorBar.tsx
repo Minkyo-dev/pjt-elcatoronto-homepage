@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import {Container} from '@/components/layout/Container';
 import {FlagBadges} from '@/components/ui/FlagBadges';
 import {cidAttrs, itemCid, subCid} from '@/lib/utils/cid';
@@ -20,11 +21,33 @@ export function SponsorBar({title, sponsors, cid}: {title: string; sponsors: Spo
               className="flex min-h-14 items-center justify-center rounded-card border border-border px-3 text-center font-heading text-sm font-bold text-muted"
               {...cidAttrs(itemCid(subCid(cid, 2)), 'SponsorLogo')}
             >
-              {sponsor.name}
+              <SponsorMark sponsor={sponsor} />
             </li>
           ))}
         </ul>
       </Container>
     </section>
+  );
+}
+
+/** Logo when one is uploaded (name as alt text), otherwise the name; linked when the sponsor has a URL. */
+function SponsorMark({sponsor}: {sponsor: Sponsor}) {
+  const mark = sponsor.logo ? (
+    <Image
+      src={sponsor.logo.url}
+      alt={sponsor.name}
+      width={sponsor.logo.width}
+      height={sponsor.logo.height}
+      sizes="10rem"
+      className="h-10 w-auto max-w-full object-contain"
+    />
+  ) : (
+    sponsor.name
+  );
+  if (!sponsor.url) return mark;
+  return (
+    <a href={sponsor.url} target="_blank" rel="noopener noreferrer" className="flex min-h-14 w-full items-center justify-center">
+      {mark}
+    </a>
   );
 }

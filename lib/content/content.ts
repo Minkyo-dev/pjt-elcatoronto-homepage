@@ -1,13 +1,11 @@
 import 'server-only';
-import {events} from '@/data/mock/events';
-import {posts} from '@/data/mock/posts';
 import {resolveLocalized} from '@/lib/i18n/localize';
 import type {Locale} from '@/types/common';
 import type {ContentItem} from '@/types/event';
-import {getEvents, toEventItem} from './events';
+import {getEventDocs, getEvents, toEventItem} from './events';
 import {currentTime} from './now';
 import {categoryOf} from './helpers/content';
-import {getPosts} from './posts';
+import {getPostDocs, getPosts} from './posts';
 
 /** Events (upcoming first, then past) followed by posts (newest first). */
 export async function getAllContent(locale: Locale, now?: string): Promise<ContentItem[]> {
@@ -21,6 +19,7 @@ export async function getAllContent(locale: Locale, now?: string): Promise<Conte
 
 export async function getContentBySlug(locale: Locale, slug: string, now?: string): Promise<ContentItem | null> {
   'use cache';
+  const [events, posts] = await Promise.all([getEventDocs(), getPostDocs()]);
   const event = events.find((doc) => doc.slug === slug);
   if (event) return {...toEventItem(event, locale, now ? new Date(now) : currentTime()), type: 'event'};
   const post = posts.find((doc) => doc.slug === slug);
@@ -29,6 +28,7 @@ export async function getContentBySlug(locale: Locale, slug: string, now?: strin
 }
 
 export async function getAllContentSlugs(): Promise<string[]> {
+  const [events, posts] = await Promise.all([getEventDocs(), getPostDocs()]);
   return [...events, ...posts].map((doc) => doc.slug);
 }
 

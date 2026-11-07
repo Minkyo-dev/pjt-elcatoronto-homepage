@@ -68,7 +68,7 @@ describe('mentors', () => {
   });
 
   it('includes a very long company name to exercise wrapping at 375px', () => {
-    expect(mentors.some((m) => m.company.en.length > 60)).toBe(true);
+    expect(mentors.some((m) => (m.company?.en.length ?? 0) > 60)).toBe(true);
   });
 });
 

@@ -8,7 +8,11 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: false,
   images: {
-    remotePatterns: [{protocol: 'https', hostname: 'images.unsplash.com', pathname: '/**'}],
+    remotePatterns: [
+      {protocol: 'https', hostname: 'images.unsplash.com', pathname: '/**'},
+      // Images uploaded in Sanity Studio
+      {protocol: 'https', hostname: 'cdn.sanity.io', pathname: '/images/**'},
+    ],
   },
   turbopack: {
     rules: {

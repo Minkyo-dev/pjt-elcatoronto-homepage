@@ -17,28 +17,32 @@ export function MentorCard({mentor, onViewProfile, cid}: MentorCardProps) {
         <Avatar name={mentor.name} seed={mentor.slug} size="lg" />
         <div className="min-w-0">
           <h3 className="font-heading text-lg font-bold text-text">{mentor.name}</h3>
-          <p className="text-sm font-medium text-text">{mentor.jobTitle}</p>
-          <p className="text-sm break-words text-muted">{mentor.company}</p>
+          {mentor.jobTitle ? <p className="text-sm font-medium text-text">{mentor.jobTitle}</p> : null}
+          {mentor.company ? <p className="text-sm break-words text-muted">{mentor.company}</p> : null}
         </div>
       </div>
-      <dl className="flex flex-col gap-1.5 text-sm">
-        <div>
-          <dt className="sr-only">{t('location')}</dt>
-          <dd className="flex items-center gap-1.5 text-muted">
-            <MapPin aria-hidden="true" className="size-4 shrink-0" />
-            {mentor.location}
-          </dd>
-        </div>
-        {mentor.cohortRole ? (
-          <div>
-            <dt className="sr-only">{t('cohort')}</dt>
-            <dd className="flex items-center gap-1.5 font-medium text-secondary">
-              <GraduationCap aria-hidden="true" className="size-4 shrink-0" />
-              {mentor.cohortRole}
-            </dd>
-          </div>
-        ) : null}
-      </dl>
+      {mentor.location || mentor.cohortRole ? (
+        <dl className="flex flex-col gap-1.5 text-sm">
+          {mentor.location ? (
+            <div>
+              <dt className="sr-only">{t('location')}</dt>
+              <dd className="flex items-center gap-1.5 text-muted">
+                <MapPin aria-hidden="true" className="size-4 shrink-0" />
+                {mentor.location}
+              </dd>
+            </div>
+          ) : null}
+          {mentor.cohortRole ? (
+            <div>
+              <dt className="sr-only">{t('cohort')}</dt>
+              <dd className="flex items-center gap-1.5 font-medium text-secondary">
+                <GraduationCap aria-hidden="true" className="size-4 shrink-0" />
+                {mentor.cohortRole}
+              </dd>
+            </div>
+          ) : null}
+        </dl>
+      ) : null}
       <FlagBadges flags={mentor} />
       <Button variant="secondary" className="mt-auto w-full" aria-haspopup="dialog" aria-label={t('viewProfileNamed', {name: mentor.name})} onClick={() => onViewProfile(mentor)}>
         {t('viewProfile')}

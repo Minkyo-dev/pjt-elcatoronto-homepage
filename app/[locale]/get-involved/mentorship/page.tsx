@@ -118,10 +118,12 @@ export default async function MentorshipPage({params}: PageProps<'/[locale]/get-
                 <dt className="text-sm text-muted">{t('nextCohort')}</dt>
                 <dd className="font-semibold">{page.apply.nextCohort}</dd>
               </div>
-              <div className="rounded-card border border-border bg-background p-5" {...cidAttrs('MSP-09-02a', 'ApplyKeyDate')}>
-                <dt className="text-sm text-muted">{t('deadline')}</dt>
-                <dd className="font-semibold">{page.apply.deadline}</dd>
-              </div>
+              {page.apply.deadline ? (
+                <div className="rounded-card border border-border bg-background p-5" {...cidAttrs('MSP-09-02a', 'ApplyKeyDate')}>
+                  <dt className="text-sm text-muted">{t('deadline')}</dt>
+                  <dd className="font-semibold">{page.apply.deadline}</dd>
+                </div>
+              ) : null}
             </dl>
             <FlagBadges flags={page.apply} className="mt-4" cid="MSP-09-03" />
           </div>
