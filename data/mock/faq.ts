@@ -19,15 +19,15 @@ function group(name: FaqGroup, entries: Entry[]): FaqDoc[] {
 export const faqs: FaqDoc[] = [
   ...group('home', [
     {
-      q: {en: 'Who can join ELCA’s mentorship program?', ko: '누가 ELCA 멘토십 프로그램에 참여할 수 있나요?'},
+      q: {en: 'Who can apply as a mentee?', ko: '누가 멘티로 지원할 수 있나요?'},
       a: {
-        en: 'High school students, university students, and young professionals who want guidance on their studies, careers, or entrepreneurship are welcome to apply.',
-        ko: '학업, 커리어, 창업에 대해 조언이 필요한 고등학생, 대학생, 사회초년생 누구나 지원할 수 있습니다.',
+        en: 'The program is open to high school and post-secondary students in the Greater Toronto Area and early-career professionals. You should be able to participate for the full six months.',
+        ko: '광역 토론토(GTA)에 있는 고등학생, 대학생과 사회초년생이라면 지원할 수 있습니다. 6개월 과정 전체에 참여할 수 있어야 합니다.',
       },
     },
     {
       isSample: true,
-      q: {en: 'How much does it cost?', ko: '참가비가 있나요?'},
+      q: {en: 'Is there a fee to join?', ko: '참가비가 있나요?'},
       a: {
         en: 'The mentorship program is free for mentees. It is supported by volunteers and donations.',
         ko: '멘티는 무료로 참여할 수 있습니다. 프로그램은 자원봉사자와 후원으로 운영됩니다.',
@@ -35,7 +35,7 @@ export const faqs: FaqDoc[] = [
     },
     {
       needsReview: true,
-      q: {en: 'When are applications open?', ko: '지원은 언제 받나요?'},
+      q: {en: 'When and how can I apply?', ko: '언제, 어떻게 지원하나요?'},
       a: {
         en: 'We recruit new cohorts twice a year, in January and July. Follow our newsletter or social channels for exact dates.',
         ko: '매년 1월과 7월, 두 번 새로운 기수를 모집합니다. 정확한 일정은 뉴스레터나 SNS에서 확인해 주세요.',
@@ -50,10 +50,10 @@ export const faqs: FaqDoc[] = [
       },
     },
     {
-      q: {en: 'How can I support ELCA without mentoring?', ko: '멘토 활동 외에 ELCA를 도울 방법이 있나요?'},
+      q: {en: 'How much time should I set aside?', ko: '시간은 얼마나 내야 하나요?'},
       a: {
-        en: 'You can donate, sponsor an event, or volunteer to help run workshops and community events.',
-        ko: '후원하거나 행사를 협찬하고, 워크숍과 커뮤니티 행사 운영에 자원봉사자로 참여할 수 있습니다.',
+        en: 'Most pairs meet at least once a month, online or in person, and agree on a rhythm that works for both.',
+        ko: '대부분 온라인이나 오프라인으로 최소 한 달에 한 번 만나며, 서로에게 맞는 일정을 함께 정합니다.',
       },
     },
   ]),

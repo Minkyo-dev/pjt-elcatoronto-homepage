@@ -142,3 +142,49 @@ export function photo(key: PhotoKey, ratio: Ratio = '3:2'): ImageAsset {
     credit: 'Unsplash',
   };
 }
+
+/** Images exported from the Figma home design (public/images/home). */
+export const designImages = {
+  heroMentorship: {
+    url: '/images/home/hero-mentorship.png',
+    width: 2048,
+    height: 1366,
+    alt: {en: 'A group of ELCA mentees and mentors posing together in a park', ko: '공원에서 함께 포즈를 취한 ELCA 멘티와 멘토들'},
+  },
+  heroMentors: {
+    url: '/images/home/hero-mentors.jpg',
+    width: 1600,
+    height: 1067,
+    alt: {en: 'Two people working together at a computer', ko: '컴퓨터 앞에서 함께 작업하는 두 사람'},
+  },
+  heroEvent: {
+    url: '/images/home/hero-event.jpg',
+    width: 1600,
+    height: 1067,
+    alt: {en: 'People talking at an evening networking event', ko: '저녁 네트워킹 행사에서 대화하는 사람들'},
+  },
+  purpose: {
+    url: '/images/home/purpose.png',
+    width: 1616,
+    height: 1080,
+    alt: {en: 'ELCA members standing together for a group photo outdoors', ko: '야외에서 단체 사진을 찍는 ELCA 구성원들'},
+  },
+  getInvolvedMentee: {
+    url: '/images/home/get-involved-mentee.jpg',
+    width: 1584,
+    height: 672,
+    alt: {en: 'Students studying together at a table', ko: '테이블에 모여 함께 공부하는 학생들'},
+  },
+  getInvolvedMentor: {
+    url: '/images/home/get-involved-mentor.jpg',
+    width: 1584,
+    height: 672,
+    alt: {en: 'A mentor and a mentee talking over notes', ko: '노트를 보며 대화하는 멘토와 멘티'},
+  },
+  getInvolvedDonate: {
+    url: '/images/home/get-involved-donate.jpg',
+    width: 1584,
+    height: 672,
+    alt: {en: 'Volunteers working together at a community workshop', ko: '커뮤니티 워크숍에서 함께 작업하는 봉사자들'},
+  },
+} satisfies Record<string, ImageAsset>;

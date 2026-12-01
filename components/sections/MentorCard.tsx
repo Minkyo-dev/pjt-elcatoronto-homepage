@@ -14,7 +14,7 @@ export function MentorCard({mentor, onViewProfile, cid}: MentorCardProps) {
   return (
     <article className="flex h-full flex-col gap-4 rounded-card border border-border bg-surface p-6" {...cidAttrs(cid, 'MentorCard')}>
       <div className="flex items-start gap-4">
-        <Avatar name={mentor.name} seed={mentor.slug} size="lg" />
+        <Avatar name={mentor.name} size="lg" />
         <div className="min-w-0">
           <h3 className="font-heading text-lg font-bold text-text">{mentor.name}</h3>
           {mentor.jobTitle ? <p className="text-sm font-medium text-text">{mentor.jobTitle}</p> : null}

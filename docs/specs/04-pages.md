@@ -25,22 +25,21 @@
 
 ## 1. Home `/`
 
-**목적:** 브랜드와 멘토십 가치를 빠르게 소개하고 멘티 신청·멘토 지원·이벤트 참여·후원으로 유도.
+**목적:** 브랜드와 멘토십 가치를 빠르게 소개하고 멘티 신청·멘토 지원·후원으로 유도.
+**시안:** Figma `Home · Desktop · 1440` (`26:30`). 시각 규칙은 [09](09-design-conventions.md).
 
-| 순서 | 섹션 | 내용 | 데이터 |
-|---|---|---|---|
-| 1 | **HeroCarousel** | 사진 배경 + 어두운 오버레이 + 큰 제목(`h1`은 첫 슬라이드 제목) + CTA. 3 슬라이드:<br>① **Overview** — 간단 소개 + "Become a Mentee" → `/get-involved/mentorship` (보조 버튼 "Explore Mentorship")<br>② **Become a Mentor** — 설명 + 버튼 → `/get-involved/mentors#become-a-mentor`<br>③ **Upcoming Event** — 대표 예정 이벤트 이미지·제목·날짜 → 해당 `/events-news/[slug]` | `homePage.heroSlides`, ③은 `featured` 예정 이벤트 참조 |
-| 2 | **SponsorBar** | 후원사 로고(워드마크 placeholder) 가로 배열 `[S]` | `sponsor[]` |
-| 3 | **Values / Purpose** | 요약·개요 문단 + Value 카드 3–4개 + "About ELCA" 링크 (원본 About Preview 병합) | `homePage.purpose`, `coreValue[]` (aboutPage와 공유) |
-| 4 | **Impact (cohorts)** | 핵심 수치: 12개 cohort `[R]`, 약 200명 멘티 `[R]`, 2019년 설립 `[R]` + 보조 수치(멘토 수 등) `[S]` | `stat[]` (group: `home`) |
-| 5 | **Mentorship Preview** | 핵심 혜택 3개 + 진행 방식 요약 + "Explore Mentorship" | `homePage.mentorshipPreview` |
-| 6 | **Featured Mentors** | MentorCarousel(사진 없는 카드) + "View all mentors" → `/get-involved/mentors`. 카드 클릭 시 MentorProfileDialog | `getFeaturedMentors()` |
-| 7 | **Events & News** | 최신 3건(예정 이벤트 우선, 부족하면 최신 포스트로 채움) + "View all" → `/events-news` | `getLatestHighlights(3)` |
-| 8 | **Testimonials** | 멘티·멘토 후기 카드 **가로 스크롤** (TestimonialScroller) | `testimonial[]` |
-| 9 | **Get Involved CTA** | 카드 3개: Become a Mentee / Become a Mentor / Donate(accent) | `homePage.getInvolved` |
-| 10 | **FAQ** | 4–6개 | `faq[]` (group: `home`) |
+| 순서 | ID | 섹션 | 내용 | 데이터 |
+|---|---|---|---|---|
+| 1 | HOM-01 | **HeroCarousel** | 1440×608, 헤더 아래까지 확장. 사진 + 오버레이 + eyebrow(그린) + 제목 + 본문 + CTA. 3 슬라이드:<br>① Overview — "Explore Mentorship"(흰 버튼) + "Become a Mentee"(어두운 버튼)<br>② For Mentors — "Become a Mentor" → `/get-involved/mentors#become-a-mentor`<br>③ Upcoming Event — 예정 이벤트 제목·요약·커버 이미지 → `/events-news/[slug]` | `homePage.heroSlides`, ③은 Sanity 예정 이벤트 |
+| 2 | HOM-03 | **Purpose** | 16:9 이미지(480) + 제목 + 소개 단락 | `homePage.purpose` |
+| 3 | HOM-04 | **Impact** | 가운데 제목 + 통계 4개(아이콘, 라벨, 숫자) | Sanity `stat[]` (group: `home`) |
+| 4 | HOM-05 | **Mentorship program** | 제목·intro + "Explore Mentorship"(secondary) + 카드 3개(달력 아이콘) | `homePage.mentorshipPreview` |
+| 5 | HOM-08 | **Testimonials** | 외곽선 카드 가로 스크롤. 스크롤바 숨김, 좌우 이동 버튼 | Sanity 멘티·멘토 후기 |
+| 6 | HOM-09 | **Get Involved** | 가운데 제목 + 링크 카드 3개(제목, `›`, 설명, 사진) | `homePage.getInvolved` |
+| 7 | HOM-10 | **FAQ** | 제목 열 + 아코디언 5개 | `faq[]` (group: `home`) |
 
-**Hero 캐러셀 동작:** 자동 재생 7초 간격, 일시정지/재생 버튼, 이전/다음, 인디케이터. hover·focus 시 일시정지, reduced-motion이면 자동 재생 없음. 슬라이드 데이터는 `media: { type: 'image' | 'video' }`를 지원하되 Phase 1은 이미지만 사용.
+**Hero 캐러셀 동작:** 자동 재생 없음(D35). 하단 가운데 점 3개(44px 버튼)로 이동, 현재 슬라이드는 `aria-current`.
+**제거된 섹션(D36):** 후원사 바(HOM-02), 추천 멘토(HOM-06), Events & News 하이라이트(HOM-07). ID는 재사용하지 않는다.
 
 ---
 
@@ -208,10 +207,9 @@ Breadcrumb → 카테고리 배지, 제목(`h1`), 날짜, 작성자 → 대표 �
 | Header | Donate | `/get-involved/donate` |
 | Home Hero ① | Become a Mentee / Explore Mentorship | `/get-involved/mentorship` |
 | Home Hero ② | Become a Mentor | `/get-involved/mentors#become-a-mentor` |
-| Home Hero ③ | 이벤트 보기 | `/events-news/[slug]` |
-| Home Mentors | View all mentors | `/get-involved/mentors` |
-| Home Events | View all | `/events-news` |
-| Home Get Involved | Mentee / Mentor / Donate | `/get-involved/mentorship` / `/get-involved/mentors#become-a-mentor` / `/get-involved/donate` |
+| Home Hero ③ | View Event Details | `/events-news/[slug]` |
+| Home Mentorship | Explore Mentorship | `/get-involved/mentorship` |
+| Home Get Involved | Become a Mentee / Become a Mentor / Donate (카드 전체 링크) | `/get-involved/mentorship` / `/get-involved/mentors#become-a-mentor` / `/get-involved/donate` |
 | About | Get Involved | `/get-involved/mentorship` |
 | About | View Reports | `/about/reports` |
 | Mentorship | Apply for Mentorship / Apply | `#apply` |

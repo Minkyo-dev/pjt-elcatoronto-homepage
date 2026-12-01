@@ -41,10 +41,11 @@ test.describe('donate page', () => {
     await expect(options.getByText('Demo — no payment was processed.')).toBeVisible();
   });
 
-  test('FAQ flags the tax receipt answer for review', async ({page}) => {
+  test('FAQ answers the tax receipt question (review flags stay in data, not on screen — D34)', async ({page}) => {
     await page.goto('/en/get-involved/donate');
     const faq = page.getByRole('region', {name: 'Donation FAQ'});
     await faq.getByText('Will I receive a tax receipt?').click();
-    await expect(faq.getByText('Needs review', {exact: true}).first()).toBeVisible();
+    await expect(faq.getByText(/registered charity status/)).toBeVisible();
+    await expect(faq.getByText('Needs review', {exact: true})).toHaveCount(0);
   });
 });

@@ -1,20 +1,19 @@
 import {Avatar} from '@/components/ui/Avatar';
-import {FlagBadges} from '@/components/ui/FlagBadges';
-import {cidAttrs} from '@/lib/utils/cid';
+import {Card} from '@/components/ui/Card';
 import type {Testimonial} from '@/types/people';
 
+/** Outlined quote card with an initials avatar (Figma HOM-08). */
 export function TestimonialCard({testimonial, cid}: {testimonial: Testimonial; cid?: string}) {
   return (
-    <figure className="flex h-full flex-col justify-between gap-6 rounded-card border border-border bg-surface p-6" {...cidAttrs(cid, 'TestimonialCard')}>
-      <blockquote className="text-lg text-text">“{testimonial.quote}”</blockquote>
-      <figcaption className="flex flex-wrap items-center gap-3">
-        <Avatar name={testimonial.name} seed={testimonial._id} />
+    <Card as="figure" outlined className="flex h-full min-h-81 flex-col justify-between gap-6" cid={cid} cidName="TestimonialCard">
+      <blockquote className="text-lead text-ink-muted">“{testimonial.quote}”</blockquote>
+      <figcaption className="flex items-center gap-3">
+        <Avatar name={testimonial.name} />
         <div className="min-w-0">
-          <p className="font-semibold text-text">{testimonial.name}</p>
-          {testimonial.context ? <p className="text-sm text-muted">{testimonial.context}</p> : null}
+          <p className="font-semibold text-ink">{testimonial.name}</p>
+          {testimonial.context ? <p className="text-sm text-ink-muted">{testimonial.context}</p> : null}
         </div>
-        <FlagBadges flags={testimonial} className="ms-auto" />
       </figcaption>
-    </figure>
+    </Card>
   );
 }

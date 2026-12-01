@@ -16,7 +16,7 @@ export function MentorProfileDialog({mentor, onClose, cid}: {mentor: Mentor | nu
       {mentor ? (
         <div className="flex flex-col gap-6">
           <div className="flex items-center gap-4" {...cidAttrs(subCid(cid, 1), 'ProfileHeader')}>
-            <Avatar name={mentor.name} seed={mentor.slug} size="lg" />
+            <Avatar name={mentor.name} size="lg" />
             <div>
               {mentor.jobTitle ? <p className="font-semibold text-text">{mentor.jobTitle}</p> : null}
               {mentor.company ? <p className="break-words text-muted">{mentor.company}</p> : null}

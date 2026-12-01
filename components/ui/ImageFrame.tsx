@@ -28,7 +28,7 @@ export function ImageFrame({image, ratio = '3/2', sizes, eager, rounded = true, 
   const Wrapper = as;
   return (
     <Wrapper
-      className={cn(as === 'span' && 'block', 'relative overflow-hidden bg-border', RATIOS[ratio], rounded && 'rounded-card', className)}
+      className={cn(as === 'span' && 'block', 'relative overflow-hidden bg-line', RATIOS[ratio], rounded && 'rounded-media', className)}
       {...cidAttrs(cid, 'ImageFrame')}
     >
       <Image

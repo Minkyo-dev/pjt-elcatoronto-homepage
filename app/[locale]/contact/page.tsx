@@ -85,7 +85,7 @@ export default async function ContactPage({params}: PageProps<'/[locale]/contact
       <Section id="contact-form" labelledBy="contact-form-title" cid="CON-03">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeading id="contact-form-title" eyebrow={page.form.eyebrow} title={page.form.title} intro={page.form.intro} className="mb-0" cid="CON-03-01" />
+            <SectionHeading id="contact-form-title" eyebrow={page.form.eyebrow} title={page.form.title} intro={page.form.intro} spacing="none" cid="CON-03-01" />
           </div>
           <div className="lg:col-span-8">
             <ContactForm cid="CON-03-02" />

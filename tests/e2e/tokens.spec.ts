@@ -1,14 +1,14 @@
 import {expect, test} from './fixtures';
 
-test('body uses the background token and the English font stack', async ({page}) => {
+test('body uses the surface/ink tokens and DM Sans', async ({page}) => {
   await page.goto('/en');
   const styles = await page.evaluate(() => {
     const body = getComputedStyle(document.body);
     return {background: body.backgroundColor, color: body.color, font: body.fontFamily};
   });
-  expect(styles.background).toBe('rgb(249, 250, 248)');
-  expect(styles.color).toBe('rgb(23, 35, 43)');
-  expect(styles.font.split(',')[0]).toContain('Inter');
+  expect(styles.background).toBe('rgb(255, 255, 255)');
+  expect(styles.color).toBe('rgb(40, 40, 40)');
+  expect(styles.font.split(',')[0]).toContain('DM Sans');
 });
 
 test('Korean pages put Noto Sans KR first and relax heading tracking', async ({page}) => {

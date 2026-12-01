@@ -37,7 +37,7 @@
 
 ## 코드에서 찾기
 
-ID는 소스에 문자열로 들어 있습니다. `grep -rn "HOM-03" app components`로 위치를 찾을 수 있습니다. 하위 ID 중에는 컴포넌트가 상위 ID에서 자동으로 만드는 것도 있습니다(Hero, FAQSection, CTASection, SponsorBar, 목록 컴포넌트). 이런 ID는 상위 ID로 검색하세요. 규칙과 헬퍼는 `lib/utils/cid.ts`에, 오버레이는 `components/layout/ComponentIdOverlay.tsx`에 있습니다.
+ID는 소스에 문자열로 들어 있습니다. `grep -rn "HOM-03" app components`로 위치를 찾을 수 있습니다. 하위 ID 중에는 컴포넌트가 상위 ID에서 자동으로 만드는 것도 있습니다(Hero, FAQSection, CTASection, MediaFeature, 목록 컴포넌트). 이런 ID는 상위 ID로 검색하세요. 규칙과 헬퍼는 `lib/utils/cid.ts`에, 오버레이는 `components/layout/ComponentIdOverlay.tsx`에 있습니다.
 
 새 컴포넌트를 추가할 때:
 - 공용 컴포넌트는 `cid?: string` prop을 받아 루트 요소에 `{...cidAttrs(cid, 'Name')}`를 붙입니다.
@@ -60,84 +60,59 @@ ID는 소스에 문자열로 들어 있습니다. `grep -rn "HOM-03" app compone
 | GLB-02 | Dialog | 모바일 메뉴 드로어 |
 | GLB-02-01 | MobileNavLinks | 드로어 메뉴 링크 |
 | GLB-02-02 | MobileNavActions | 드로어 하단 언어 전환 + Donate |
-| GLB-03 | PreFooterCTA | 푸터 위 CTA 띠 |
+| GLB-03 | PreFooterCTA | 푸터 위 그린 CTA 패널 |
 | GLB-03-01 | CTAText | CTA 제목·본문 |
 | GLB-03-02 | CTAButtons | CTA 버튼 그룹 |
+| GLB-03-03 | CTAIllustration | CTA 일러스트 (데스크톱만) |
 | GLB-04 | Container | 푸터 본문 |
-| GLB-04-01 | FooterBrand | 로고·단체명·소개·SNS |
+| GLB-04-01 | FooterBrand | 로고·단체명·소개·뉴스레터 |
 | GLB-04-02 | FooterLinks | Explore 링크 열 |
 | GLB-04-03 | FooterLinks | Get Involved 링크 열 |
-| GLB-04-04 | FooterContact | 연락처·뉴스레터 열 |
+| GLB-04-04 | FooterContact | 연락처·SNS 열 |
 | GLB-04-05 | NewsletterForm | 뉴스레터 구독 폼 |
 | GLB-05 | FooterBottomBar | 저작권·개인정보 바 |
 | GLB-06 | FloatingActions | 우측 하단 플로팅 버튼 (맨 위로, 문의) |
 
 ## HOM — 홈 `/`
 
+Figma `Home · Desktop · 1440` (`26:30`) 기준. HOM-02, HOM-06, HOM-07, HOM-11과 일부 하위 ID는 새 디자인에서 섹션이 빠져 비어 있다(D36). 비운 ID는 재사용하지 않는다.
+
 | ID | 컴포넌트 | 설명 |
 |---|---|---|
-| HOM-01 | HeroCarousel | 히어로 캐러셀 |
+| HOM-01 | HeroCarousel | 히어로 캐러셀 (헤더 아래까지 확장) |
 | HOM-01-01 | Slides | 슬라이드 영역 |
 | HOM-01-01a | Slide | 개별 슬라이드 (활성 슬라이드만 보임) |
-| HOM-01-02 | SlideEyebrow | 슬라이드 아이브로우 |
-| HOM-01-03 | FlagBadges | 슬라이드 플래그 배지 |
+| HOM-01-02 | SlideEyebrow | 슬라이드 아이브로우 (그린) |
 | HOM-01-04 | SlideTitle | 슬라이드 제목 |
 | HOM-01-05 | SlideBody | 슬라이드 본문 |
 | HOM-01-06 | SlideCTAs | 슬라이드 CTA 버튼 그룹 |
-| HOM-01-07 | PrevButton | 이전 슬라이드 버튼 |
-| HOM-01-08 | NextButton | 다음 슬라이드 버튼 |
-| HOM-01-09 | PlayPauseButton | 자동재생 일시정지/재생 |
-| HOM-01-10 | SlideIndicators | 슬라이드 인디케이터 |
-| HOM-01-10a | SlideIndicator | 인디케이터 점 |
-| HOM-02 | SponsorBar | 후원사 바 |
-| HOM-02-01 | SponsorTitle | 후원사 제목 |
-| HOM-02-02 | SponsorList | 후원사 로고 목록 |
-| HOM-02-02a | SponsorLogo | 후원사 로고 |
-| HOM-03 | Section | 목적 (Purpose) |
-| HOM-03-01 | SectionHeading | 섹션 제목 |
-| HOM-03-02 | PurposeBody | 목적 설명 문단 |
-| HOM-03-03 | FlagBadges | 플래그 배지 |
-| HOM-03-04 | Button | About ELCA 버튼 |
-| HOM-03-05 | CardGrid | 핵심 가치 카드 그리드 |
-| HOM-03-05a | Card | 가치 카드 |
-| HOM-04 | Section | 임팩트 |
-| HOM-04-01 | SectionHeading | 섹션 제목 |
+| HOM-01-10 | SlideIndicators | 슬라이드 점 버튼 그룹 |
+| HOM-01-10a | SlideIndicator | 점 버튼 |
+| HOM-03 | Section | 목적 (Find Support for Your Next Step) |
+| HOM-03-01 | MediaFeature | 이미지 + 제목·본문 블록 |
+| HOM-03-01-01 | ImageFrame | 16:9 이미지 |
+| HOM-03-01-02 | MediaFeatureText | 제목·본문 |
+| HOM-04 | Section | 임팩트 (통계) |
+| HOM-04-01 | SectionHeading | 섹션 제목 (가운데 정렬) |
 | HOM-04-02 | StatGrid | 통계 그리드 |
-| HOM-04-02a | Stat | 통계 항목 |
-| HOM-05 | Section | 멘토십 미리보기 |
-| HOM-05-01 | SectionHeading | 섹션 제목 |
+| HOM-04-02a | Stat | 통계 항목 (아이콘, 라벨, 숫자) |
+| HOM-05 | Section | 멘토십 프로그램 |
+| HOM-05-01 | SectionHeading | 섹션 제목·intro |
 | HOM-05-02 | Button | Explore Mentorship 버튼 (제목 우측) |
-| HOM-05-03 | FlagBadges | 플래그 배지 |
-| HOM-05-04 | CardGrid | 멘토십 항목 카드 그리드 |
-| HOM-05-04a | Card | 멘토십 항목 카드 |
-| HOM-06 | Section | 추천 멘토 |
-| HOM-06-01 | SectionHeading | 섹션 제목 |
-| HOM-06-02 | Button | 전체 멘토 보기 버튼 |
-| HOM-06-03 | Scroller | 멘토 가로 스크롤러 (좌우 버튼 포함) |
-| HOM-06-03a | MentorCard | 멘토 카드 |
-| HOM-07 | Section | 이벤트·소식 하이라이트 |
-| HOM-07-01 | SectionHeading | 섹션 제목 |
-| HOM-07-02 | Button | 전체 보기 버튼 |
-| HOM-07-03 | HighlightList | 하이라이트 카드 목록 |
-| HOM-07-03a | EventCard / NewsCard | 이벤트 또는 뉴스 카드 |
-| HOM-08 | Section | 후기 |
+| HOM-05-04 | CardGrid | 프로그램 카드 그리드 |
+| HOM-05-04a | Card | 프로그램 카드 |
+| HOM-08 | Section | 후기 (Hear from our Mentees) |
 | HOM-08-01 | SectionHeading | 섹션 제목 |
-| HOM-08-02 | Scroller | 후기 가로 스크롤러 |
+| HOM-08-02 | Scroller | 후기 가로 스크롤러 (스크롤바 숨김, 좌우 이동 버튼) |
 | HOM-08-02a | TestimonialCard | 후기 카드 |
 | HOM-09 | Section | 참여하기 |
 | HOM-09-01 | SectionHeading | 섹션 제목 (가운데 정렬) |
 | HOM-09-02 | GetInvolvedCards | 참여 방법 카드 그리드 |
-| HOM-09-02a | GetInvolvedCard | 참여 방법 카드 |
+| HOM-09-02a | GetInvolvedCard | 참여 방법 카드 (카드 전체가 링크) |
 | HOM-10 | FAQSection | FAQ |
 | HOM-10-01 | SectionHeading | FAQ 제목 |
 | HOM-10-02 | Accordion | FAQ 아코디언 |
 | HOM-10-02a | AccordionItem | FAQ 항목 |
-| HOM-11 | Dialog | 멘토 프로필 다이얼로그 (멘토 카드에서 열림) |
-| HOM-11-01 | ProfileHeader | 아바타·직함·회사 |
-| HOM-11-02 | ProfileDetails | 지역·기수 정보 |
-| HOM-11-03 | ProfileBio | 소개글 |
-| HOM-11-04 | ProfileExpertise | 전문 분야 태그 |
-| HOM-11-05 | Button | LinkedIn 버튼 |
 | HOM-11-06 | FlagBadges | 플래그 배지 |
 
 ## ABT — About ELCA `/about`

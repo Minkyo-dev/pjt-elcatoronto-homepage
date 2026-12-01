@@ -42,7 +42,6 @@
   "Footer": {
     "explore": "Explore",
     "getInvolved": "Get Involved",
-    "stayConnected": "Stay Connected",
     "social": "Social media",
     "facebook": "ELCA on Facebook",
     "linkedin": "ELCA on LinkedIn",
@@ -125,10 +124,6 @@
   "Carousel": {
     "label": "Highlights",
     "slideLabel": "{index} of {total}",
-    "previous": "Previous slide",
-    "next": "Next slide",
-    "pause": "Pause slideshow",
-    "play": "Play slideshow",
     "goTo": "Go to slide {index}"
   },
   "Mentors": {

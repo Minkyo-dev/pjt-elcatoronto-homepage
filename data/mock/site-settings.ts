@@ -21,10 +21,10 @@ export const siteSettings: SiteSettingsDoc = {
     linkedin: 'https://www.linkedin.com/company/elcatoronto',
   },
   preFooterCta: {
-    title: {en: 'Grow with a community that shows up for you', ko: '함께 성장하는 커뮤니티에 합류하세요'},
+    title: {en: 'Take your next step with ELCA', ko: 'ELCA와 함께 다음 걸음을 내디뎌 보세요'},
     body: {
-      en: 'Find a mentor, share what you know, or help the next cohort get started.',
-      ko: '멘토를 만나고, 경험을 나누고, 다음 기수의 시작을 응원해 주세요.',
+      en: 'Find a mentor, share your experience, or help someone take their first step.',
+      ko: '멘토를 만나고, 경험을 나누고, 누군가의 첫걸음을 도와주세요.',
     },
     ctas: [
       {label: {en: 'Explore Mentorship', ko: '멘토십 알아보기'}, href: '/get-involved/mentorship'},
@@ -32,7 +32,7 @@ export const siteSettings: SiteSettingsDoc = {
     ],
   },
   newsletter: {
-    title: {en: 'Stay in the loop', ko: '소식 받아보기'},
+    title: {en: 'Stay in the Loop', ko: '소식 받아보기'},
     body: {en: 'Program updates, events, and stories from our community.', ko: '프로그램 소식과 행사, 커뮤니티 이야기를 전해 드려요.'},
   },
 };

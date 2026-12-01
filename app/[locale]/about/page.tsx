@@ -45,7 +45,7 @@ export default async function AboutPage({params}: PageProps<'/[locale]/about'>) 
       <Section id="purpose" labelledBy="purpose-title" cid="ABT-02">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="flex flex-col gap-5 lg:col-span-5">
-            <SectionHeading id="purpose-title" eyebrow={page.purpose.eyebrow} title={page.purpose.title} className="mb-0" cid="ABT-02-01" />
+            <SectionHeading id="purpose-title" eyebrow={page.purpose.eyebrow} title={page.purpose.title} spacing="none" cid="ABT-02-01" />
             <p className="text-lg text-muted" {...cidAttrs('ABT-02-02', 'PurposeBody')}>
               {page.purpose.body}
             </p>
@@ -96,7 +96,7 @@ export default async function AboutPage({params}: PageProps<'/[locale]/about'>) 
           eyebrow={page.reportsTeaser.eyebrow}
           title={page.reportsTeaser.title}
           intro={page.reportsTeaser.intro}
-          className="mb-0"
+          spacing="none"
           cid="ABT-07-01"
           action={
             <Button href={page.reportsTeaser.cta.href} variant="secondary" cid="ABT-07-02">

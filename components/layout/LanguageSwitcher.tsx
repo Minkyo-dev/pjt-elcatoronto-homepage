@@ -35,13 +35,13 @@ export function LanguageSwitcher({className, onNavigate, cid}: LanguageSwitcherP
     <div
       role="group"
       aria-label={t('languageLabel')}
-      className={cn('flex items-center gap-1 text-sm font-semibold', className)}
+      className={cn('flex items-center gap-1 text-sm/[1.3125rem] font-semibold text-ink', className)}
       {...cidAttrs(cid, 'LanguageSwitcher')}
     >
       {routing.locales.map((locale, index) => (
         <Fragment key={locale}>
           {index > 0 ? (
-            <span aria-hidden="true" className="text-border-strong">
+            <span aria-hidden="true">
               |
             </span>
           ) : null}
@@ -52,7 +52,7 @@ export function LanguageSwitcher({className, onNavigate, cid}: LanguageSwitcherP
             hrefLang={locale}
             aria-current={locale === current ? 'true' : undefined}
             onClick={(event) => keepQuery(event, locale)}
-            className="inline-flex min-h-11 items-center rounded-button px-2 text-muted transition-colors duration-150 hover:text-text aria-[current=true]:text-text aria-[current=true]:underline aria-[current=true]:decoration-2 aria-[current=true]:underline-offset-4"
+            className="inline-flex min-h-11 items-center px-1.5 underline-offset-4 transition-colors duration-150 hover:underline"
           >
             {SHORT_LABEL[locale]}
             <span className="sr-only"> — {t(locale === 'en' ? 'langEn' : 'langKo')}</span>

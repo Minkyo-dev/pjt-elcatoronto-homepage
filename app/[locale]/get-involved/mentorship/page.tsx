@@ -112,7 +112,7 @@ export default async function MentorshipPage({params}: PageProps<'/[locale]/get-
       <Section id="apply" labelledBy="apply-title" tone="surface" cid="MSP-09">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <SectionHeading id="apply-title" eyebrow={page.apply.eyebrow} title={page.apply.title} intro={page.apply.body} className="mb-6" cid="MSP-09-01" />
+            <SectionHeading id="apply-title" eyebrow={page.apply.eyebrow} title={page.apply.title} intro={page.apply.body} spacing="sm" cid="MSP-09-01" />
             <dl className="grid gap-4 sm:grid-cols-2" {...cidAttrs('MSP-09-02', 'ApplyKeyDates')}>
               <div className="rounded-card border border-border bg-background p-5" {...cidAttrs('MSP-09-02a', 'ApplyKeyDate')}>
                 <dt className="text-sm text-muted">{t('nextCohort')}</dt>

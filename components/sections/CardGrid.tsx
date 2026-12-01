@@ -1,3 +1,5 @@
+import {AssetIcon, type AssetIconName} from '@/components/ui/AssetIcon';
+import {Card} from '@/components/ui/Card';
 import {Icon} from '@/components/ui/Icon';
 import {cidAttrs, itemCid} from '@/lib/utils/cid';
 import {cn} from '@/lib/utils/cn';
@@ -9,21 +11,25 @@ const COLUMNS = {
   4: 'sm:grid-cols-2 lg:grid-cols-4',
 } as const;
 
-type CardGridProps = {cards: CardView[]; columns?: keyof typeof COLUMNS; className?: string; cid?: string};
+type CardGridProps = {
+  cards: CardView[];
+  columns?: keyof typeof COLUMNS;
+  /** Use one design-file icon for every card instead of each card's own `icon`. */
+  iconAsset?: AssetIconName;
+  className?: string;
+  cid?: string;
+};
 
-export function CardGrid({cards, columns = 3, className, cid}: CardGridProps) {
+/** Icon + title + body cards (Figma HOM-05 program cards). */
+export function CardGrid({cards, columns = 3, iconAsset, className, cid}: CardGridProps) {
   return (
     <ul className={cn('grid gap-6', COLUMNS[columns], className)} {...cidAttrs(cid, 'CardGrid')}>
       {cards.map((card) => (
-        <li key={card.title} className="flex flex-col gap-3 rounded-card border border-border bg-surface p-6" {...cidAttrs(itemCid(cid), 'Card')}>
-          {card.icon ? (
-            <span className="inline-flex size-12 items-center justify-center rounded-card bg-background text-secondary">
-              <Icon name={card.icon} />
-            </span>
-          ) : null}
-          <h3 className="font-heading text-h3 font-bold text-text">{card.title}</h3>
-          <p className="text-muted">{card.body}</p>
-        </li>
+        <Card key={card.title} as="li" className="flex flex-col gap-3" cid={itemCid(cid)}>
+          {iconAsset ? <AssetIcon name={iconAsset} /> : card.icon ? <Icon name={card.icon} className="text-ink" /> : null}
+          <h3 className="text-h3 font-bold text-ink">{card.title}</h3>
+          <p className="text-ink-muted">{card.body}</p>
+        </Card>
       ))}
     </ul>
   );

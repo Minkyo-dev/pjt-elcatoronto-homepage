@@ -38,19 +38,17 @@ export type HeroSlide = Flags & {
 };
 export type HeroSlideView = Resolved<HeroSlide>;
 
-export type GetInvolvedCard = Card & {cta: Cta; tone: 'primary' | 'secondary' | 'accent'};
+/** Whole card links to `href`. */
+export type GetInvolvedCard = {title: Localized; body: Localized; href: string; image: ImageAsset};
 export type GetInvolvedCardView = Resolved<GetInvolvedCard>;
 
 export type HomePageDoc = DocBase & {
   _type: 'homePage';
   seo: Seo;
   heroSlides: HeroSlide[];
-  sponsors: SectionIntro;
-  purpose: SectionIntro & Flags & {body: Localized; cta: Cta};
+  purpose: {title: Localized; body: Localized; image: ImageAsset};
   impact: SectionIntro;
-  mentorshipPreview: SectionIntro & Flags & {items: Card[]; cta: Cta};
-  featuredMentors: SectionIntro & {cta: Cta};
-  highlights: SectionIntro & {cta: Cta};
+  mentorshipPreview: SectionIntro & {items: Card[]; cta: Cta};
   testimonials: SectionIntro;
   getInvolved: SectionIntro & {cards: GetInvolvedCard[]};
   faq: SectionIntro;

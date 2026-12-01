@@ -1,36 +1,32 @@
-import {Button, type ButtonVariant} from '@/components/ui/Button';
-import {Icon} from '@/components/ui/Icon';
+import Image from 'next/image';
+import {ArrowCircle} from '@/components/ui/ArrowCircle';
+import {Card} from '@/components/ui/Card';
+import {Link} from '@/lib/i18n/navigation';
 import {cidAttrs, itemCid} from '@/lib/utils/cid';
-import {cn} from '@/lib/utils/cn';
 import type {GetInvolvedCardView} from '@/types/pages';
 
-const TONES: Record<GetInvolvedCardView['tone'], {bar: string; icon: string; button: ButtonVariant}> = {
-  primary: {bar: 'bg-primary', icon: 'text-primary', button: 'primary'},
-  secondary: {bar: 'bg-secondary', icon: 'text-secondary', button: 'secondary'},
-  accent: {bar: 'bg-accent', icon: 'text-accent-strong', button: 'accent'},
-};
-
+/** Outlined link cards: title, arrow, short text, photo (Figma HOM-09). The whole card is the link. */
 export function GetInvolvedCards({cards, cid}: {cards: GetInvolvedCardView[]; cid?: string}) {
   return (
     <ul className="grid gap-6 lg:grid-cols-3" {...cidAttrs(cid, 'GetInvolvedCards')}>
-      {cards.map((card) => {
-        const tone = TONES[card.tone];
-        return (
-          <li
-            key={card.title}
-            className="flex flex-col gap-4 overflow-hidden rounded-card border border-border bg-surface px-6 pb-6"
-            {...cidAttrs(itemCid(cid), 'GetInvolvedCard')}
-          >
-            <span aria-hidden="true" className={cn('-mx-6 mb-2 h-1', tone.bar)} />
-            {card.icon ? <Icon name={card.icon} className={cn('size-8', tone.icon)} /> : null}
-            <h3 className="font-heading text-h3 font-bold text-text">{card.title}</h3>
-            <p className="text-muted">{card.body}</p>
-            <Button href={card.cta.href} variant={tone.button} className="mt-auto self-start">
-              {card.cta.label}
-            </Button>
-          </li>
-        );
-      })}
+      {cards.map((card) => (
+        <Card key={card.href} as="li" size="lg" outlined className="group relative flex flex-col" cid={itemCid(cid)} cidName="GetInvolvedCard">
+          <div className="flex flex-col gap-5 px-7 pt-7 pb-6 lg:min-h-50.5">
+            <div className="flex min-h-11 items-center justify-between gap-4">
+              <h3 className="text-card-title text-ink">
+                <Link href={card.href} className="after:absolute after:inset-0 after:rounded-card-lg group-hover:underline">
+                  {card.title}
+                </Link>
+              </h3>
+              <ArrowCircle />
+            </div>
+            <p className="leading-card text-ink-muted">{card.body}</p>
+          </div>
+          <div className="relative mt-auto aspect-[378/197] w-full">
+            <Image src={card.image.url} alt={card.image.alt} fill sizes="(min-width: 1024px) 24rem, 100vw" className="object-cover" />
+          </div>
+        </Card>
+      ))}
     </ul>
   );
 }

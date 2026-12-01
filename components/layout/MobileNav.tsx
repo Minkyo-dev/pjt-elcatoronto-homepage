@@ -12,7 +12,7 @@ import {LanguageSwitcher} from './LanguageSwitcher';
 type MobileNavProps = {items: NavItem[]; title: string; openLabel: string; donateLabel: string};
 
 const linkClass =
-  'flex min-h-12 items-center rounded-button px-3 font-semibold text-text transition-colors duration-150 hover:bg-background aria-[current=page]:text-secondary';
+  'flex min-h-12 items-center rounded-button px-3 font-semibold text-ink transition-colors duration-150 hover:bg-line aria-[current=page]:underline';
 
 export function MobileNav({items, title, openLabel, donateLabel}: MobileNavProps) {
   const pathname = usePathname();
@@ -40,7 +40,7 @@ export function MobileNav({items, title, openLabel, donateLabel}: MobileNavProps
         aria-expanded={open}
         aria-controls="mobile-nav"
         onClick={() => setOpenPath(pathname)}
-        className="inline-flex size-11 items-center justify-center rounded-button text-primary transition-colors duration-150 hover:bg-background"
+        className="inline-flex size-11 items-center justify-center rounded-full text-ink transition-colors duration-150 hover:bg-line"
       >
         <Menu aria-hidden="true" className="size-6" />
       </button>
@@ -51,11 +51,11 @@ export function MobileNav({items, title, openLabel, donateLabel}: MobileNavProps
               isNavGroup(item) ? (
                 <li key={item.key}>
                   <details className="group" open={item.children.some((child) => isWithin(pathname, child.href))}>
-                    <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between rounded-button px-3 font-semibold text-text hover:bg-background [&::-webkit-details-marker]:hidden">
+                    <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between rounded-button px-3 font-semibold text-ink hover:bg-line [&::-webkit-details-marker]:hidden">
                       {item.label}
                       <ChevronDown aria-hidden="true" className="size-5 transition-transform duration-200 group-open:rotate-180" />
                     </summary>
-                    <ul className="ms-3 flex flex-col gap-1 border-s border-border ps-3">
+                    <ul className="ms-3 flex flex-col gap-1 border-s border-line ps-3">
                       {item.children.map((child) => (
                         <li key={child.key}>
                           <Link
@@ -86,7 +86,7 @@ export function MobileNav({items, title, openLabel, donateLabel}: MobileNavProps
             )}
           </ul>
         </nav>
-        <div className="mt-6 flex flex-col gap-4 border-t border-border pt-6" {...cidAttrs('GLB-02-02', 'MobileNavActions')}>
+        <div className="mt-6 flex flex-col gap-4 border-t border-line pt-6" {...cidAttrs('GLB-02-02', 'MobileNavActions')}>
           <LanguageSwitcher onNavigate={close} />
           <Button href="/get-involved/donate" variant="accent" onClick={close}>
             {donateLabel}

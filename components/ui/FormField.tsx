@@ -11,8 +11,8 @@ export type FieldA11yProps = {
 
 type Tone = 'default' | 'dark';
 
-const labelTone: Record<Tone, string> = {default: 'text-text', dark: 'text-on-primary'};
-const hintTone: Record<Tone, string> = {default: 'text-muted', dark: 'text-on-primary-muted'};
+const labelTone: Record<Tone, string> = {default: 'text-ink', dark: 'text-on-dark'};
+const hintTone: Record<Tone, string> = {default: 'text-ink-muted', dark: 'text-on-dark-muted'};
 const errorTone: Record<Tone, string> = {default: 'text-danger', dark: 'text-danger-on-dark'};
 
 function RequiredMark({required, tone}: {required?: boolean; tone: Tone}) {
@@ -36,18 +36,20 @@ type FormFieldProps = {
   hint?: string;
   error?: string;
   tone?: Tone;
+  /** Keep the label for screen readers only (a visible heading names the field). */
+  hideLabel?: boolean;
   className?: string;
   children: (field: FieldA11yProps) => ReactNode;
 };
 
 /** Label + control + hint + error, wired together with ids and aria attributes. */
-export function FormField({id, label, required, hint, error, tone = 'default', className, children}: FormFieldProps) {
+export function FormField({id, label, required, hint, error, tone = 'default', hideLabel, className, children}: FormFieldProps) {
   const hintId = hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
   const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined;
   return (
     <div className={cn('flex flex-col gap-1.5', className)}>
-      <label htmlFor={id} className={cn('text-sm font-semibold', labelTone[tone])}>
+      <label htmlFor={id} className={cn('text-sm font-semibold', labelTone[tone], hideLabel && 'sr-only')}>
         {label}
         <RequiredMark required={required} tone={tone} />
       </label>

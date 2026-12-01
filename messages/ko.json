@@ -42,7 +42,6 @@
   "Footer": {
     "explore": "둘러보기",
     "getInvolved": "참여하기",
-    "stayConnected": "소식 받기",
     "social": "소셜 미디어",
     "facebook": "ELCA 페이스북",
     "linkedin": "ELCA 링크드인",
@@ -125,10 +124,6 @@
   "Carousel": {
     "label": "주요 소식",
     "slideLabel": "{total}개 중 {index}번째",
-    "previous": "이전 슬라이드",
-    "next": "다음 슬라이드",
-    "pause": "슬라이드 일시정지",
-    "play": "슬라이드 재생",
     "goTo": "{index}번째 슬라이드로 이동"
   },
   "Mentors": {

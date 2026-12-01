@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest';
-import {AVATAR_TONES, avatarTone, getInitials} from '@/lib/utils/avatar';
+import {getInitials} from '@/lib/utils/avatar';
 
 describe('getInitials', () => {
   it('uses first and last initials for Latin names', () => {
@@ -16,12 +16,5 @@ describe('getInitials', () => {
 
   it('returns a placeholder for blank names', () => {
     expect(getInitials('   ')).toBe('?');
-  });
-});
-
-describe('avatarTone', () => {
-  it('is deterministic and picks from the token palette', () => {
-    expect(avatarTone('jiwon-kim')).toBe(avatarTone('jiwon-kim'));
-    expect(AVATAR_TONES).toContain(avatarTone('anything'));
   });
 });
