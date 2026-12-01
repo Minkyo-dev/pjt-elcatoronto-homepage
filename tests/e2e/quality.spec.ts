@@ -57,11 +57,11 @@ test('demo forms never send network requests', async ({page}) => {
     if (request.method() !== 'GET') writes.push(`${request.method()} ${request.url()}`);
   });
   const form = page.locator('#contact-form');
-  await form.getByLabel(/^Full name/).fill('Jiwon Kim');
-  await form.getByLabel(/^Email/).fill('jiwon@example.com');
-  await form.getByLabel(/^Topic/).selectOption('general');
+  await form.getByLabel(/^Your Name/).fill('Jiwon Kim');
+  await form.getByLabel(/^Your Email/).fill('jiwon@example.com');
+  await form.getByLabel(/^Reason for Inquiry/).selectOption('general');
   await form.getByLabel(/^Message/).fill('Hello!');
-  await form.getByRole('button', {name: 'Send Message (Demo)'}).click();
+  await form.getByRole('button', {name: 'Send Message'}).click();
   await expect(form.getByText(/^Demo/)).toBeVisible();
 
   await page.locator('footer').getByLabel(/Email address/).fill('reader@example.com');

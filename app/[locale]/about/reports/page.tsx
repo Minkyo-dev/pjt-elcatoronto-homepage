@@ -6,7 +6,6 @@ import {CtaPanel} from '@/components/sections/CtaPanel';
 import {SplitHero} from '@/components/sections/SplitHero';
 import {getReportsPage} from '@/lib/content/pages';
 import {getReports} from '@/lib/content/reports';
-import {getSiteSettings} from '@/lib/content/site';
 import {assertLocale} from '@/lib/i18n/locale';
 import {buildPageMetadata} from '@/lib/i18n/metadata';
 
@@ -19,10 +18,9 @@ export async function generateMetadata({params}: PageProps<'/[locale]/about/repo
 /** Figma "Reports · Source · 1440" (62:183). Reports come from Sanity. */
 export default async function ReportsPage({params}: PageProps<'/[locale]/about/reports'>) {
   const locale = assertLocale((await params).locale);
-  const [page, reports, settings, t] = await Promise.all([
+  const [page, reports, t] = await Promise.all([
     getReportsPage(locale),
     getReports(locale),
-    getSiteSettings(locale),
     getTranslations('Reports'),
   ]);
 
@@ -36,7 +34,7 @@ export default async function ReportsPage({params}: PageProps<'/[locale]/about/r
         <ReportsTabs reports={reports} cid="RPT-02" />
       </Section>
 
-      <CtaPanel id="prefooter" block={settings.preFooterCta} cid="GLB-03" />
+      <CtaPanel id="prefooter" block={page.cta} cid="GLB-03" />
     </>
   );
 }

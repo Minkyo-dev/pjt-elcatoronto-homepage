@@ -221,3 +221,44 @@ export const teamPhotos = {
   steveKim: teamPhoto('steve-kim', 'Steve Kim', '김영상'),
   suYunLee: teamPhoto('su-yun-lee', 'Su Yun Lee', '이수연'),
 } satisfies Record<string, ImageAsset>;
+
+// Figma Mentorship design (MSP-01).
+export const mentorshipDesignImages = {
+  hero: {
+    url: '/images/mentorship/hero-mentoring-cafe.jpg',
+    width: 1920,
+    height: 1080,
+    alt: {en: 'Mentees laughing together over laptops at a café table', ko: '카페 테이블에서 노트북을 펴 놓고 함께 웃는 멘티들'},
+  },
+} satisfies Record<string, ImageAsset>;
+
+// Figma Mentors design (MTR-01).
+export const mentorsDesignImages = {
+  hero: {
+    url: '/images/mentors/hero-career-conversation.jpg',
+    width: 1584,
+    height: 672,
+    alt: {en: 'A mentor and a student talking over coffee and notes', ko: '커피와 노트를 앞에 두고 이야기하는 멘토와 학생'},
+  },
+} satisfies Record<string, ImageAsset>;
+
+// Figma Donate design (DON-01).
+export const donateDesignImages = {
+  hero: {
+    url: '/images/donate/hero-hands-together.jpg',
+    width: 1920,
+    height: 1080,
+    alt: {en: 'Several hands resting together on a wooden table', ko: '나무 테이블 위에 함께 모은 여러 사람의 손'},
+  },
+} satisfies Record<string, ImageAsset>;
+
+// Figma Contact design (hero reuses the Mentors photo; CON-02 community photo).
+export const contactDesignImages = {
+  hero: mentorsDesignImages.hero,
+  community: {
+    url: '/images/contact/community-table.jpg',
+    width: 1376,
+    height: 768,
+    alt: {en: 'Four young people laughing together over notebooks at a café table', ko: '카페 테이블에서 노트를 펴 놓고 함께 웃는 네 명의 청년'},
+  },
+} satisfies Record<string, ImageAsset>;

@@ -46,7 +46,8 @@ export function HeroCarousel({slides, cid}: {slides: HeroSlideView[]; cid?: stri
               className="-z-10 object-cover"
             />
             <div aria-hidden="true" className="absolute inset-0 -z-10 bg-overlay" />
-            <Container className="flex min-h-140 flex-col justify-center gap-5 pt-header pb-24 lg:h-152 lg:min-h-0 lg:pb-0">
+            {/* Desktop: copy pinned 184px from the top like the Figma frame (centering put it 5px lower). */}
+            <Container className="flex min-h-140 flex-col justify-center gap-5 pt-header pb-24 lg:h-152 lg:min-h-0 lg:justify-start lg:pt-46 lg:pb-0">
               {slide.eyebrow ? (
                 <p className="text-eyebrow font-semibold text-brand" {...cidAttrs(subCid(cid, 2), 'SlideEyebrow')}>
                   {slide.eyebrow}
@@ -83,7 +84,7 @@ export function HeroCarousel({slides, cid}: {slides: HeroSlideView[]; cid?: stri
               onClick={() => setIndex(slideIndex)}
               aria-label={t('goTo', {index: slideIndex + 1})}
               aria-current={slideIndex === index ? 'true' : undefined}
-              className="rounded-full"
+              className="flex rounded-full"
               {...cidAttrs(itemCid(subCid(cid, 10)), 'SlideIndicator')}
             >
               <AssetIcon name={slideIndex === index ? 'dotCurrent' : 'dot'} />

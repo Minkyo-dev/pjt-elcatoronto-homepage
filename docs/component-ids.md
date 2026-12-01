@@ -150,172 +150,105 @@ Figma `About ELCA · Desktop · 1440` (`41:2809`) 기준. ABT-03, ABT-05, ABT-07
 | RPT-02-01 | Tabs | 재무/연간 보고서 탭 (탭 + 패널 전체) |
 | RPT-02-02 | ReportList / EmptyState | 보고서 목록, 결과가 없으면 빈 상태 |
 | RPT-02-02a | ReportRow | 보고서 행 (연도·제목·요약·View PDF 버튼) |
-| GLB-03 | CtaPanel | 사이트 공용 CTA |
+| GLB-03 | CtaPanel | 페이지 CTA 패널 (문구는 페이지별) |
 
 ## MSP — Mentorship `/get-involved/mentorship`
 
+Figma `Mentorship · Source · 1440` (`63:482`) 기준. MSP-03, MSP-07, MSP-10은 새 디자인에서 섹션이 빠져 비어 있다(D40).
+
 | ID | 컴포넌트 | 설명 |
 |---|---|---|
-| MSP-01 | Hero | 히어로 (photo) |
-| MSP-01-01 | Eyebrow | 아이브로우 |
-| MSP-01-02 | HeroTitle | 페이지 제목 (h1) |
-| MSP-01-03 | HeroBody | 히어로 본문 |
-| MSP-01-04 | HeroCTAs | CTA 버튼 그룹 |
-| MSP-02 | Section | 프로그램 제공 내용 (What We Offer) |
-| MSP-02-01 | SectionHeading | 섹션 제목 |
-| MSP-02-02 | FlagBadges | 플래그 배지 |
-| MSP-02-03 | CardGrid | 혜택 카드 그리드 |
-| MSP-02-03a | Card | 혜택 카드 |
-| MSP-03 | InlineCTA | Become a Mentee 띠배너 |
-| MSP-03-01 | InlineCTATitle | 띠배너 문구 |
-| MSP-03-02 | Button | Apply 버튼 |
-| MSP-04 | Section | 지원 자격 |
-| MSP-04-01 | SectionHeading | 섹션 제목 |
-| MSP-04-02 | EligibilityList | 자격 조건 목록 |
-| MSP-04-02a | EligibilityItem | 자격 조건 항목 |
-| MSP-04-03 | FlagBadges | 플래그 배지 |
-| MSP-05 | Section | 지원 절차 |
-| MSP-05-01 | SectionHeading | 섹션 제목 |
-| MSP-05-02 | StepList | 단계 목록 |
-| MSP-05-02a | Step | 단계 카드 |
-| MSP-05-03 | FlagBadges | 플래그 배지 |
-| MSP-06 | Section | 프로그램 세부 정보 |
+| MSP-01 | SplitHero | 다크 히어로 + 사진 1장 |
+| MSP-01-01 | HeroCopy | 아이브로우·제목(h1)·본문·CTA |
+| MSP-01-02 | HeroPhotos | 사진 |
+| MSP-02 | Section | What We Offer |
+| MSP-02-01 | SectionHeading | 섹션 제목·소개 |
+| MSP-02-03 | RuledFeatureGrid | 혜택 4개 (구분선 + 아이콘) |
+| MSP-02-03a | RuledFeature | 혜택 하나 |
+| MSP-04 | Section | Who Can Apply |
+| MSP-04-01 | SectionHeading | 섹션 제목 (왼쪽 열) |
+| MSP-04-02 | CheckList | 지원 자격 목록 |
+| MSP-04-02a | CheckItem | 자격 항목 |
+| MSP-05 | Section | Application Phase |
+| MSP-05-01 | SectionHeading | 섹션 제목 (왼쪽 열) |
+| MSP-05-02 | StepList | 세로 타임라인 |
+| MSP-05-02a | Step | 단계 하나 |
+| MSP-06 | Section | Program Details |
 | MSP-06-01 | SectionHeading | 섹션 제목 |
-| MSP-06-02 | ProgramDetailList | 세부 정보 목록 |
-| MSP-06-02a | ProgramDetailItem | 세부 정보 카드 |
-| MSP-06-03 | FlagBadges | 플래그 배지 |
-| MSP-07 | Section | 기대 성과 |
-| MSP-07-01 | SectionHeading | 섹션 제목 |
-| MSP-07-02 | CardGrid | 성과 카드 그리드 |
-| MSP-07-02a | Card | 성과 카드 |
-| MSP-08 | Section | 성공 사례 |
+| MSP-06-02 | FactList | 기간·방식·빈도·비용 |
+| MSP-06-02a | Fact | 항목 하나 |
+| MSP-08 | Section | Success Stories |
 | MSP-08-01 | SectionHeading | 섹션 제목 |
-| MSP-08-02 | StoryList | 멘티 후기 목록 |
-| MSP-08-02a | TestimonialCard | 멘티 후기 카드 |
-| MSP-09 | Section | 지원하기 (#apply) |
-| MSP-09-01 | SectionHeading | 섹션 제목·본문 |
-| MSP-09-02 | ApplyKeyDates | 다음 기수·마감일 정보 |
-| MSP-09-02a | ApplyKeyDate | 날짜 정보 카드 |
-| MSP-09-03 | FlagBadges | 플래그 배지 |
-| MSP-09-04 | Button | Apply Now 버튼 (다이얼로그 열기) |
-| MSP-10 | FAQSection | FAQ |
-| MSP-10-01 | SectionHeading | FAQ 제목 |
-| MSP-10-02 | Accordion | FAQ 아코디언 |
-| MSP-10-02a | AccordionItem | FAQ 항목 |
+| MSP-08-02 | StoryList | 후기 목록 |
+| MSP-08-02a | TestimonialCard | 후기 카드 |
+| MSP-09 | Section | Apply (#apply) |
+| MSP-09-01 | SectionHeading | 섹션 제목·소개 |
+| MSP-09-02 | FactList | 다음 기수·지원 마감 |
+| MSP-09-04 | Button | Apply Now (다이얼로그 열기) |
 | MSP-11 | Dialog | 멘티 지원 다이얼로그 |
-| MSP-11-01 | MenteeApplyForm | 멘티 지원 폼 |
+| GLB-03 | CtaPanel | 페이지 CTA 패널 (문구는 페이지별) |
 
 ## MTR — Mentors `/get-involved/mentors`
 
+Figma `Mentors · Source · 1440` (`64:1502`) 기준. MTR-02는 새 디자인에서 섹션이 빠져 비어 있다(D40). 공용 CtaPanel(GLB-03)이 없다.
+
 | ID | 컴포넌트 | 설명 |
 |---|---|---|
-| MTR-01 | Hero | 히어로 (typography) |
-| MTR-01-01 | Eyebrow | 아이브로우 |
-| MTR-01-02 | HeroTitle | 페이지 제목 (h1) |
-| MTR-01-03 | HeroBody | 히어로 본문 |
-| MTR-01-04 | HeroCTAs | CTA 버튼 그룹 |
-| MTR-02 | Section | 추천 멘토 |
-| MTR-02-01 | SectionHeading | 섹션 제목 |
-| MTR-02-02 | MentorGrid | 추천 멘토 그리드 |
-| MTR-02-02a | MentorCard | 멘토 카드 |
-| MTR-03 | Section | 멘토 디렉터리 |
-| MTR-03-01 | SectionHeading | 섹션 제목·소개 |
-| MTR-03-02 | MentorSearch | 이름 검색 입력 |
-| MTR-03-03 | ResultCount | 검색 결과 수 |
-| MTR-03-04 | MentorGrid | 멘토 그리드 |
+| MTR-01 | SplitHero | 다크 히어로 + 정사각 사진 |
+| MTR-01-01 | HeroCopy | 아이브로우·제목(h1)·본문·CTA |
+| MTR-01-02 | HeroPhotos | 사진 |
+| MTR-03 | Section | All Mentors (#directory) |
+| MTR-03-01 | SectionHeading | 섹션 제목·소개 (왼쪽) |
+| MTR-03-02 | MentorSearch | 이름 검색 (제목 오른쪽) |
+| MTR-03-03 | ResultCount | "Showing N of M mentors" |
+| MTR-03-04 | MentorGrid | 멘토 카드 2열 |
 | MTR-03-04a | MentorCard | 멘토 카드 |
-| MTR-03-05 | EmptyState | 검색 결과 없음 (그리드 대신 표시) |
-| MTR-03-06 | Button | Load more 버튼 |
+| MTR-03-05 | EmptyState | 검색 결과 없음 |
+| MTR-03-06 | Button | Load more |
 | MTR-04 | CTASection | Become a Mentor (#become-a-mentor) |
-| MTR-04-01 | CTAText | CTA 제목·본문 |
-| MTR-04-02 | CTAButtons | CTA 버튼 그룹 |
-| MTR-05 | Dialog | 멘토 프로필 다이얼로그 (추천 멘토·디렉터리 공통) |
-| MTR-05-01 | ProfileHeader | 아바타·직함·회사 |
-| MTR-05-02 | ProfileDetails | 지역·기수 정보 |
-| MTR-05-03 | ProfileBio | 소개글 |
-| MTR-05-04 | ProfileExpertise | 전문 분야 태그 |
-| MTR-05-05 | Button | LinkedIn 버튼 |
-| MTR-05-06 | FlagBadges | 플래그 배지 |
+| MTR-04-01 | CTAText | 제목·본문 |
+| MTR-04-02 | CTAButtons | 버튼 |
+| MTR-05 | Dialog | 멘토 프로필 다이얼로그 |
 
 ## DON — Donate `/get-involved/donate`
 
+Figma `Donate · Source · 1440` (`65:3131`) 기준. DON-03, DON-04, DON-06은 새 디자인에서 섹션이 빠져 비어 있다(D40).
+
 | ID | 컴포넌트 | 설명 |
 |---|---|---|
-| DON-01 | Hero | 히어로 (photo) |
-| DON-01-01 | Eyebrow | 아이브로우 |
-| DON-01-02 | HeroTitle | 페이지 제목 (h1) |
-| DON-01-03 | HeroBody | 히어로 본문 |
-| DON-01-04 | HeroCTAs | CTA 버튼 그룹 |
-| DON-02 | Section | 후원 이유 |
-| DON-02-01 | SectionHeading | 섹션 제목·본문 |
-| DON-02-02 | FlagBadges | 플래그 배지 |
-| DON-02-03 | CardGrid | 후원 이유 카드 그리드 |
-| DON-02-03a | Card | 후원 이유 카드 |
-| DON-03 | Section | 후원 임팩트 |
-| DON-03-01 | SectionHeading | 섹션 제목·소개 |
-| DON-03-02 | ImpactTierList | 금액별 임팩트 목록 |
-| DON-03-02a | ImpactTier | 금액별 임팩트 카드 |
-| DON-04 | Section | 기금 사용처 |
-| DON-04-01 | SectionHeading | 섹션 제목 |
-| DON-04-02 | FundUsageList | 사용 비율 목록 |
-| DON-04-02a | FundUsageItem | 사용처 항목 + 비율 막대 |
-| DON-04-03 | FlagBadges | 플래그 배지 |
-| DON-05 | Section | 후원 옵션 (#donation-options) |
+| DON-01 | SplitHero | 다크 히어로 + 사진 1장 |
+| DON-01-01 | HeroCopy | 아이브로우·제목(h1)·본문·CTA |
+| DON-01-02 | HeroPhotos | 사진 |
+| DON-02 | Section | Why Donate |
+| DON-02-01 | SectionHeading | 섹션 제목·소개 |
+| DON-02-03 | CardGrid | 후원 사용처 카드 3개 (tile) |
+| DON-02-03a | Card | 카드 하나 |
+| DON-05 | Section | Donation Options (#donation-options) |
 | DON-05-01 | SectionHeading | 섹션 제목·소개 |
-| DON-05-02 | DonationSelector | 후원 선택 폼 (주기·금액·정보·요약·제출) |
-| DON-06 | FAQSection | FAQ |
-| DON-06-01 | SectionHeading | FAQ 제목 |
-| DON-06-02 | Accordion | FAQ 아코디언 |
-| DON-06-02a | AccordionItem | FAQ 항목 |
+| DON-05-02 | DonationSelector | 빈도·금액·후원자 정보 + 요약 박스 |
+| GLB-03 | CtaPanel | 페이지 CTA 패널 (문구는 페이지별) |
 
 ## EVT — Events & News `/events-news`
 
-EVT-04~07은 카테고리 탭(EVT-03-01) 패널 안에 있어서, 박스도 EVT-03 박스 안쪽에 그려집니다. 선택한 카테고리에 따라 일부 섹션은 숨겨집니다.
+Figma `Events & News · Source · 1440` (`67:4130`) 기준. EVT-01, EVT-03, EVT-05, EVT-06, EVT-09는 새 디자인에서 빠져 비어 있다(D40). EVT-07은 사진 갤러리 리캡 대신 지난 행사 가로 스크롤이 쓴다.
 
 | ID | 컴포넌트 | 설명 |
 |---|---|---|
-| EVT-01 | Hero | 히어로 (typography) |
-| EVT-01-01 | Eyebrow | 아이브로우 |
-| EVT-01-02 | HeroTitle | 페이지 제목 (h1) |
-| EVT-01-03 | HeroBody | 히어로 본문 |
-| EVT-01-04 | HeroCTAs | CTA 버튼 그룹 |
-| EVT-02 | Section | 추천 콘텐츠 (featured가 있을 때만) |
-| EVT-02-01 | SectionHeading | 섹션 제목 |
-| EVT-02-02 | FeaturedContentCard | 추천 콘텐츠 큰 카드 |
-| EVT-03 | Section | 카테고리 탐색 |
-| EVT-03-01 | Tabs | 카테고리 탭 (All/Workshops/Events/Stories/News) |
-| EVT-04 | Section | 예정 이벤트 (#events) |
+| EVT-02 | FeaturedHero | 다크 영역 + 대표 이벤트. 페이지 h1(화면에 숨김) |
+| EVT-02-02 | EventPhotoCard | 대표 이벤트 사진 카드 (1184×400) |
+| EVT-04 | Section | Upcoming Events & Workshops (#events) |
 | EVT-04-01 | SectionHeading | 섹션 제목 |
-| EVT-04-02 | CardList | 이벤트 카드 목록 |
-| EVT-04-02a | EventCard | 이벤트 카드 |
-| EVT-04-03 | Button | Load more 버튼 |
-| EVT-04-04 | EmptyState | 결과 없음 |
-| EVT-05 | Section | 이벤트 타임라인 |
-| EVT-05-01 | SectionHeading | 섹션 제목 |
-| EVT-05-02 | EventTimeline | 연도별 타임라인 |
-| EVT-05-02a | TimelineYear | 연도 행 |
-| EVT-05-02b | TimelineEvent | 이벤트 행 |
-| EVT-06 | Section | 최신 소식 |
-| EVT-06-01 | SectionHeading | 섹션 제목 |
-| EVT-06-02 | CardList | 뉴스 카드 목록 |
-| EVT-06-02a | NewsCard | 뉴스 카드 |
-| EVT-06-03 | Button | Load more 버튼 |
-| EVT-06-04 | EmptyState | 결과 없음 |
-| EVT-07 | Section | 지난 이벤트 사진 리캡 |
+| EVT-04-02 | CardList | 예정 이벤트 목록 |
+| EVT-04-02a | EventPhotoCard | 이벤트 사진 카드 (379×500) |
+| EVT-07 | Section | Past Events |
 | EVT-07-01 | SectionHeading | 섹션 제목 |
-| EVT-07-02 | Gallery | 사진 갤러리 |
-| EVT-07-02a | GalleryPhoto | 갤러리 사진 |
-| EVT-07-02b | Button | 갤러리 Load more 버튼 |
-| EVT-07-02c | Dialog | 사진 라이트박스 |
-| EVT-07-03 | EmptyState | 사진 없음 |
-| EVT-08 | Section | 이벤트 개최·요청 |
+| EVT-07-02 | Scroller | 지난 이벤트 가로 스크롤 (좌우 버튼) |
+| EVT-07-02a | EventPhotoCard | 이벤트 사진 카드 |
+| EVT-08 | Section | Host or Request an Event |
 | EVT-08-01 | SectionHeading | 섹션 제목 |
 | EVT-08-02 | Tabs | Host / Request 탭 |
-| EVT-08-03 | HostEventForm / RequestEventForm | 선택한 탭의 신청 폼 |
-| EVT-09 | FAQSection | Q&A |
-| EVT-09-01 | SectionHeading | Q&A 제목 |
-| EVT-09-02 | Accordion | Q&A 아코디언 |
-| EVT-09-02a | AccordionItem | Q&A 항목 |
+| EVT-08-03 | HostEventForm / RequestEventForm | 선택된 탭의 폼 |
+| GLB-03 | CtaPanel | 페이지 CTA 패널 (문구는 페이지별) |
 
 ## EVD — 이벤트·워크숍 상세 `/events-news/[slug]`
 
@@ -366,29 +299,24 @@ EVT-04~07은 카테고리 탭(EVT-03-01) 패널 안에 있어서, 박스도 EVT-
 
 ## CON — Contact Us `/contact`
 
+Figma `Contact · Source · 1440` (`68:5828`) 기준. 폼(CON-03)이 연락처(CON-02)보다 먼저 온다. CON-04, CON-05는 새 디자인에서 섹션이 빠져 비어 있다(D40).
+
 | ID | 컴포넌트 | 설명 |
 |---|---|---|
-| CON-01 | Hero | 히어로 (typography) |
-| CON-01-01 | Eyebrow | 아이브로우 |
-| CON-01-02 | HeroTitle | 페이지 제목 (h1) |
-| CON-01-03 | HeroBody | 히어로 본문 |
-| CON-01-04 | HeroCTAs | CTA 버튼 그룹 |
-| CON-02 | Section | 연락처 정보 |
+| CON-01 | SplitHero | 다크 히어로 + 사진 1장 |
+| CON-01-01 | HeroCopy | 아이브로우·제목(h1)·본문 |
+| CON-01-02 | HeroPhotos | 사진 |
+| CON-03 | Section | Send Us a Message (#contact-form) |
+| CON-03-01 | SectionHeading | 섹션 제목·소개 (왼쪽 열) |
+| CON-03-02 | ContactForm | 문의 폼 |
+| CON-02 | Section | Ways to Reach Us (#contact-info) |
 | CON-02-01 | SectionHeading | 섹션 제목 |
-| CON-02-02 | InfoCards | 연락처 카드 3열 |
-| CON-02-02a | EmailCard | 이메일 카드 |
-| CON-02-02b | LocationCard | 위치 카드 |
-| CON-02-02c | SocialCard | SNS 카드 |
-| CON-03 | Section | 문의 폼 (#contact-form) |
-| CON-03-01 | SectionHeading | 섹션 제목·소개 (좌측 열) |
-| CON-03-02 | ContactForm | 문의 폼 (우측 열) |
-| CON-04 | Section | 위치 |
-| CON-04-01 | SectionHeading | 섹션 제목 |
-| CON-04-02 | MapPlaceholder | 지도 자리표시 |
-| CON-05 | FAQSection | FAQ / Support |
-| CON-05-01 | SectionHeading | FAQ 제목 |
-| CON-05-02 | Accordion | FAQ 아코디언 |
-| CON-05-02a | AccordionItem | FAQ 항목 |
+| CON-02-02 | InfoCards | Email·Location |
+| CON-02-02a | EmailCard | 이메일 |
+| CON-02-02b | LocationCard | 위치 |
+| CON-02-02c | SocialCard | 소셜 미디어 링크 |
+| CON-02-03 | ImageFrame | 커뮤니티 사진 |
+| GLB-03 | CtaPanel | 페이지 CTA 패널 (문구는 페이지별) |
 
 ## ERR — 404
 

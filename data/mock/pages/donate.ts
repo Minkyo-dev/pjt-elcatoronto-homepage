@@ -1,6 +1,8 @@
 import type {DonatePageDoc} from '@/types/pages';
-import {photo} from '../images';
+import {donateDesignImages} from '../images';
 
+// Copy and images follow the Figma Donate design (Donate · Source · 1440, node 65:3131).
+// "\n" marks a line break the design makes by hand; Korean copy wraps naturally.
 export const donatePage: DonatePageDoc = {
   _id: 'donatePage',
   _type: 'donatePage',
@@ -13,51 +15,47 @@ export const donatePage: DonatePageDoc = {
   },
   hero: {
     eyebrow: {en: 'Donate', ko: '후원'},
-    title: {en: 'Invest in the next generation of leaders', ko: '다음 세대의 리더에게 투자하세요'},
+    title: {en: 'Help Keep Mentorship Free', ko: '멘토십이 계속 무료일 수 있도록'},
     body: {
-      en: 'Your gift helps students and young professionals access mentorship, practical workshops, and scholarships.',
-      ko: '여러분의 후원은 학생과 청년이 멘토십과 실용적인 워크숍, 장학금을 만날 수 있도록 돕습니다.',
+      en: 'Your gift helps students and early-career professionals access free mentorship, practical workshops, and a supportive community.',
+      ko: '여러분의 후원은 학생과 사회초년생이 무료 멘토십과 실용적인 워크숍, 든든한 커뮤니티를 만날 수 있도록 돕습니다.',
     },
     cta: {label: {en: 'Make a Donation', ko: '후원하기'}, href: '#donation-options'},
-    image: photo('handsTogether', '16:9'),
+    image: donateDesignImages.hero,
   },
   why: {
     needsReview: true,
-    eyebrow: {en: 'Why donate', ko: '후원이 필요한 이유'},
-    title: {en: 'Mentorship should be open to everyone', ko: '멘토십은 누구에게나 열려 있어야 합니다'},
+    eyebrow: {en: 'Why Donate', ko: '후원이 필요한 이유'},
+    title: {en: 'What Your Gift Supports', ko: '후원금이 하는 일'},
     body: {
-      en: 'ELCA is run by volunteers and funded by donations. Your support keeps the program free for mentees.',
-      ko: 'ELCA는 자원봉사자가 운영하고 후원금으로 유지됩니다. 여러분의 후원 덕분에 멘티는 무료로 프로그램에 참여할 수 있습니다.',
+      en: 'ELCA is run by volunteers. Donations help fund scholarships, workshops, and events for our mentorship community.',
+      ko: 'ELCA는 자원봉사자가 운영합니다. 후원금은 멘토십 커뮤니티를 위한 장학금, 워크숍, 행사에 쓰입니다.',
     },
     points: [
-      {icon: 'award', title: {en: 'Scholarships', ko: '장학금'}, body: {en: 'Recognize mentees who show outstanding growth.', ko: '뛰어난 성장을 보여 준 멘티를 격려합니다.'}},
-      {icon: 'bookOpen', title: {en: 'Seminars & workshops', ko: '세미나 & 워크숍'}, body: {en: 'Bring in speakers on careers, entrepreneurship, law, and finance.', ko: '커리어, 창업, 법률, 금융 분야의 연사를 초청합니다.'}},
-      {icon: 'users', title: {en: 'Community events', ko: '커뮤니티 행사'}, body: {en: 'Create spaces where mentees, mentors, and alumni meet.', ko: '멘티와 멘토, 선배들이 만나는 자리를 만듭니다.'}},
-    ],
-  },
-  impact: {
-    eyebrow: {en: 'Your impact', ko: '후원의 효과'},
-    title: {en: 'What your gift can do', ko: '후원금이 만드는 변화'},
-    intro: {en: 'The examples below are illustrative samples.', ko: '아래 예시는 이해를 돕기 위한 샘플입니다.'},
-  },
-  fundUsage: {
-    isSample: true,
-    eyebrow: {en: 'How funds are used', ko: '후원금 사용'},
-    title: {en: 'Where your donation goes', ko: '후원금은 이렇게 쓰입니다'},
-    items: [
-      {label: {en: 'Programs & events', ko: '프로그램 & 행사'}, percent: 40},
-      {label: {en: 'Scholarships', ko: '장학금'}, percent: 35},
-      {label: {en: 'Operations', ko: '운영'}, percent: 15},
-      {label: {en: 'Outreach', ko: '홍보'}, percent: 10},
+      {icon: 'award', title: {en: 'Scholarships', ko: '장학금'}, body: {en: 'Recognize mentees who show\noutstanding growth.', ko: '뛰어난 성장을 보여 준 멘티를 격려합니다.'}},
+      {
+        icon: 'bookOpen',
+        title: {en: 'Seminars & Workshops', ko: '세미나 & 워크숍'},
+        body: {en: 'Bring in speakers to share practical advice on careers and entrepreneurship.', ko: '커리어와 창업에 관한 실용적인 조언을 나눌 연사를 초청합니다.'},
+      },
+      {
+        icon: 'users',
+        title: {en: 'Community Events', ko: '커뮤니티 행사'},
+        body: {en: 'Give mentees, mentors, and alumni a place to meet and stay connected.', ko: '멘티와 멘토, 선배들이 만나고 계속 이어질 수 있는 자리를 만듭니다.'},
+      },
     ],
   },
   options: {
-    eyebrow: {en: 'Donation options', ko: '후원 방법'},
-    title: {en: 'Choose your gift', ko: '후원 금액을 선택하세요'},
+    eyebrow: {en: 'Donation Options', ko: '후원 방법'},
+    title: {en: 'Choose Your Gift', ko: '후원 금액을 선택하세요'},
     intro: {en: 'This is a demo. No payment will be processed.', ko: '데모 화면입니다. 실제 결제는 진행되지 않습니다.'},
   },
-  faq: {
-    eyebrow: {en: 'FAQ', ko: '자주 묻는 질문'},
-    title: {en: 'Donation FAQ', ko: '후원 FAQ'},
+  cta: {
+    title: {en: 'Get to Know ELCA', ko: 'ELCA를 더 알아보세요'},
+    body: {
+      en: 'Learn how ELCA started and how our community supports students and early-career professionals\nthrough mentorship.',
+      ko: 'ELCA가 어떻게 시작했는지, 그리고 우리 커뮤니티가 멘토십으로 학생과 사회초년생을 어떻게 돕는지 알아보세요.',
+    },
+    ctas: [{label: {en: 'About ELCA', ko: 'ELCA 소개'}, href: '/about'}],
   },
 };

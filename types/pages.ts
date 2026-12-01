@@ -70,7 +70,7 @@ export type AboutPageDoc = DocBase & {
 };
 export type AboutPage = Resolved<AboutPageDoc>;
 
-export type ReportsPageDoc = DocBase & {_type: 'reportsPage'; seo: Seo; hero: PageHero};
+export type ReportsPageDoc = DocBase & {_type: 'reportsPage'; seo: Seo; hero: PageHero; cta: CtaBlock};
 export type ReportsPage = Resolved<ReportsPageDoc>;
 
 export type MentorshipPageDoc = DocBase & {
@@ -78,14 +78,13 @@ export type MentorshipPageDoc = DocBase & {
   seo: Seo;
   hero: PageHero;
   offer: SectionIntro & Flags & {summary: Localized; benefits: Card[]};
-  inlineCta: {title: Localized; cta: Cta};
   eligibility: SectionIntro & Flags & {items: Localized<string[]>};
   process: SectionIntro & Flags & {steps: {title: Localized; body: Localized; duration?: Localized}[]};
   details: SectionIntro & Flags & {items: {label: Localized; value: Localized}[]};
-  outcomes: SectionIntro & {items: Card[]};
   stories: SectionIntro;
   apply: SectionIntro & Flags & {body: Localized; nextCohort: Localized; deadline: Localized};
-  faq: SectionIntro;
+  /** Closing green panel (Figma GLB-03 on this page). */
+  cta: CtaBlock;
 };
 export type MentorshipPage = Resolved<MentorshipPageDoc>;
 
@@ -93,7 +92,6 @@ export type MentorsPageDoc = DocBase & {
   _type: 'mentorsPage';
   seo: Seo;
   hero: PageHero;
-  featured: SectionIntro;
   directory: SectionIntro;
   cta: CtaBlock;
 };
@@ -104,10 +102,9 @@ export type DonatePageDoc = DocBase & {
   seo: Seo;
   hero: PageHero;
   why: SectionIntro & Flags & {body: Localized; points: Card[]};
-  impact: SectionIntro;
-  fundUsage: SectionIntro & Flags & {items: {label: Localized; percent: number}[]};
   options: SectionIntro;
-  faq: SectionIntro;
+  /** Closing green panel (Figma GLB-03 on this page). */
+  cta: CtaBlock;
 };
 export type DonatePage = Resolved<DonatePageDoc>;
 
@@ -115,12 +112,13 @@ export type EventsPageDoc = DocBase & {
   _type: 'eventsPage';
   seo: Seo;
   hero: PageHero;
+  /** Label in the featured photo card. */
   featured: SectionIntro;
   upcoming: SectionIntro;
-  timeline: SectionIntro;
-  latest: SectionIntro;
-  recap: SectionIntro;
+  past: SectionIntro;
   forms: SectionIntro & {hostIntro: Localized; requestIntro: Localized};
+  /** Closing green panel (Figma GLB-03 on this page). */
+  cta: CtaBlock;
 };
 export type EventsPage = Resolved<EventsPageDoc>;
 
@@ -128,9 +126,10 @@ export type ContactPageDoc = DocBase & {
   _type: 'contactPage';
   seo: Seo;
   hero: PageHero;
-  info: SectionIntro;
+  /** "Ways to reach us"; the photo sits under the email and location (Figma CON-02). */
+  info: SectionIntro & {image: ImageAsset};
   form: SectionIntro;
-  location: SectionIntro;
-  faq: SectionIntro;
+  /** Closing green panel (Figma GLB-03 on this page). */
+  cta: CtaBlock;
 };
 export type ContactPage = Resolved<ContactPageDoc>;

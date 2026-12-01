@@ -27,6 +27,7 @@ export const newsletterSchema = z.object({email});
 export const contactSchema = z.object({
   name: requiredText(100),
   email,
+  phone: optionalText(30),
   topic: choice(CONTACT_TOPICS),
   message: requiredText(2000),
 });

@@ -40,9 +40,9 @@ export function ReportsTabs({reports, cid}: {reports: Report[]; cid?: string}) {
               className="flex flex-col gap-4 rounded-media border border-ink bg-surface p-6 sm:flex-row sm:items-center sm:justify-between"
               {...cidAttrs(itemCid(subCid(cid, 2)), 'ReportRow')}
             >
-              <div className="flex items-start gap-4">
+              <div className="flex min-w-0 items-start gap-4">
                 <span className="text-h3 font-extrabold text-ink">{report.year}</span>
-                <div className="flex max-w-170 flex-col gap-1">
+                <div className="flex w-full max-w-170 min-w-0 flex-col gap-1 sm:w-170">
                   <h3 className="text-lead font-bold text-ink">{report.title}</h3>
                   {report.summary ? <p className="text-ink-muted">{report.summary}</p> : null}
                 </div>

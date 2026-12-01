@@ -23,9 +23,9 @@ export function TeamGrid({members, cid}: {members: TeamMember[]; cid?: string}) 
               {getInitials(member.name)}
             </span>
           )}
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-b from-transparent via-transparent via-45% to-ink-strong/86" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-b from-transparent via-transparent via-45% to-black/86" />
           <div className="absolute inset-x-6 bottom-6 flex flex-col gap-1.5">
-            <h3 className="text-h3 font-bold">{member.name}</h3>
+            <h3 className="text-h3/7.5 font-bold">{member.name}</h3>
             <p>{member.title}</p>
             {member.affiliation ? <p>{member.affiliation}</p> : null}
           </div>

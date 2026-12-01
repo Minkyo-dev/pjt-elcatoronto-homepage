@@ -71,7 +71,7 @@ export default async function HomePage({params}: PageProps<'/[locale]'>) {
         <CardGrid cards={page.mentorshipPreview.items} columns={3} icons={['calendar']} cid="HOM-05-04" />
       </Section>
 
-      <Section id="testimonials" labelledBy="testimonials-title" cid="HOM-08">
+      <Section id="testimonials" labelledBy="testimonials-title" spaceBottom={112} cid="HOM-08">
         <SectionHeading id="testimonials-title" title={page.testimonials.title} cid="HOM-08-01" />
         <TestimonialScroller testimonials={testimonials} label={page.testimonials.title} controls="sides" cid="HOM-08-02" />
       </Section>

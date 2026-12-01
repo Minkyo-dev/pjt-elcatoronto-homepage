@@ -56,7 +56,7 @@
 │ © {현재 연도} ELCA. All rights reserved.                Privacy Policy (coming soon) │
 └──────────────────────────────────────────────────────────────────────────────────────┘
 ```
-- Figma GLB-03 `26:385`, GLB-04 `26:393`, GLB-05 `26:425`. 컴포넌트: `Footer`, `NewsletterForm`. 그린 CTA 패널(`CtaPanel`)은 Footer에 포함되지 않고 각 페이지 마지막에 렌더된다(D38). About은 공용 CTA 대신 재무 보고서 CTA를 쓴다.
+- Figma GLB-03 `26:385`, GLB-04 `26:393`, GLB-05 `26:425`. 컴포넌트: `Footer`, `NewsletterForm`. 그린 CTA 패널(`CtaPanel`)은 Footer에 포함되지 않고 각 페이지 마지막에 렌더된다(D38). About은 공용 CTA 대신 재무 보고서 CTA를 쓰고, Mentors는 시안대로 CtaPanel 없이 Become a Mentor 줄(MTR-04)로 끝난다.
 - 열 제목은 14px 600 `on-dark-muted`, 링크는 16px 흰색, 간격 12px. 4열 → tablet 2열 → mobile 1열.
 - 설명 문구·연락처·SNS URL·CTA 문구·뉴스레터 제목은 `siteSettings`(mock)에서 온다.
 - 각 링크 열은 `<nav aria-label>` + 제목(`h2`).

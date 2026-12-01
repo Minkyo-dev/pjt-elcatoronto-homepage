@@ -6,7 +6,8 @@ import type {ImageView} from '@/types/common';
 const SIZES = {md: 'size-12 text-base', lg: 'size-16 text-xl'} as const;
 
 /** Decorative: the person's name is always rendered as text next to it. */
-export function Avatar({name, size = 'md', photo}: {name: string; size?: keyof typeof SIZES; photo?: ImageView}) {
+/** `tone`: 'strong' = ink-strong (Home HOM-08) or 'ink' (Mentorship MSP-08, Mentors MTR-03). */
+export function Avatar({name, size = 'md', tone = 'strong', photo}: {name: string; size?: keyof typeof SIZES; tone?: 'strong' | 'ink'; photo?: ImageView}) {
   if (photo) {
     return (
       <span className={cn('relative inline-block shrink-0 overflow-hidden rounded-full', SIZES[size])}>
@@ -17,7 +18,7 @@ export function Avatar({name, size = 'md', photo}: {name: string; size?: keyof t
   return (
     <span
       aria-hidden="true"
-      className={cn('inline-flex shrink-0 items-center justify-center rounded-full bg-ink-strong font-bold text-on-dark', SIZES[size])}
+      className={cn('inline-flex shrink-0 items-center justify-center rounded-full font-bold text-on-dark', tone === 'ink' ? 'bg-ink' : 'bg-ink-strong', SIZES[size])}
     >
       {getInitials(name)}
     </span>

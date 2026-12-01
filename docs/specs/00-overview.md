@@ -100,6 +100,7 @@ Sanity 연동, `/studio`, Vercel 배포, 인증, 실제 DB/API, 결제, 이메�
 | D37 | About을 시안 `41:2809`로 재구성. 핵심 가치, 임팩트 통계(Sanity `stat` about 그룹), 보고서 티저, Q&A 섹션 제거. 팀 카드는 Sanity 데이터 그대로(소속 필드 없음, 사진 없으면 이니셜) | 시안에 없는 섹션은 D36과 같은 기준. 팀·연혁 데이터는 D39로 보완 |
 | D38 | 페이지 마지막 그린 CTA 패널을 Footer에서 분리해 각 페이지가 렌더(`CtaPanel`). 기본은 사이트 공용 CTA, About은 재무 보고서 CTA로 대체 | About 시안이 공용 CTA 대신 자체 CTA를 씀 |
 | D39 | Sanity를 About 시안에 맞춤: `teamMember.affiliation`(소속, Localized) 추가, 팀(이름·직함·소속·자리표시 사진)과 연혁(2019·2020·2021·2023·2024·2026)을 시안 내용으로 시드, `stat`의 `about` 그룹 삭제(문서 4개 삭제). 시드 스크립트는 `RETIRED` 목록의 이전 시드 ID를 지운다 | 사용자 요청. 시안과 화면이 Sanity 데이터로 일치하도록 |
+| D40 | Mentorship(`63:482`)·Mentors(`64:1502`)·Donate(`65:3131`)·Events & News(`67:4130`)·Contact(`68:5828`)을 시안으로 재구성. 시안에 없거나 숨겨진 섹션 제거: Mentorship 띠배너·성과·FAQ, Mentors 추천 멘토와 공용 CtaPanel, Donate 임팩트·기금 사용처·FAQ, Events 텍스트 Hero·카테고리 탭·타임라인·News & Stories·갤러리·Q&A, Contact 지도·FAQ. Contact 폼에 선택 항목 전화번호 추가. 폼 버튼 문구에서 "(Demo)"를 뺀다(제출 후 안내는 데모임을 계속 알림). 멘토 카드는 Sanity `mentor`의 기존 필드(회사·직무·지역·전문 분야)로 시안 자리를 채운다 | D36·D37과 같은 기준(사용자 선택 A안). 스토리·뉴스는 상세 페이지만 남고 목록 진입점이 없다. 학교·관심사 필드는 Sanity에 없다 |
 
 ## 5. 검수·확인 필요 항목 (Open Items)
 

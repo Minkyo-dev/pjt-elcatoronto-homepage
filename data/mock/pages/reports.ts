@@ -15,4 +15,15 @@ export const reportsPage: ReportsPageDoc = {
       ko: '재무제표와 연차 보고서에서 ELCA의 재원과 한 해 동안의 활동을 확인하세요.',
     },
   },
+  cta: {
+    title: {en: 'Questions About Our Reports?', ko: '보고서에 대해 궁금한 점이 있나요?'},
+    body: {
+      en: 'If you’d like to know more about our finances or programs, we’d be happy to hear from you.',
+      ko: '재정이나 프로그램에 대해 더 알고 싶다면 언제든 연락 주세요.',
+    },
+    ctas: [
+      {label: {en: 'Contact Us', ko: '문의하기'}, href: '/contact'},
+      {label: {en: 'Donate', ko: '후원하기'}, href: '/get-involved/donate'},
+    ],
+  },
 };

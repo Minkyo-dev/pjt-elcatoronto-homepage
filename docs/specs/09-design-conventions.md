@@ -29,7 +29,8 @@
 | `ink-strong` | `#171717` | 카드 외곽선, FAQ 구분선, 아바타, 그린 위 텍스트, focus ring |
 | `ink-muted` | `#525252` | 보조 텍스트, 본문 단락, FAQ 질문 |
 | `surface` | `#FFFFFF` | 페이지·카드 배경 |
-| `line` | `#E3E8E5` | 장식용 구분선, hover 배경 |
+| `line` | `#E3E8E5` | 장식용 구분선, hover 배경, 연한 카드 외곽선(DON-02) |
+| `surface-muted` | `#F2F2F2` | 멘토 직무 칩, 아이콘 타일(DON-02), 선택지 hover |
 | `hairline` | `rgb(0 0 0 / 0.12)` | Header 외곽선, 드롭다운 외곽선 |
 | `on-dark` / `on-dark-muted` | `#FFFFFF` / `#B9C1CA` | 어두운 배경 위 텍스트 / 보조 텍스트 |
 | `on-dark-line` / `on-dark-field` | 흰색 30% / 50% | Footer 하단 구분선 / 밑줄 입력창 |
@@ -40,7 +41,7 @@
 
 ### 2.2 타이포그래피
 
-서체는 **DM Sans** 하나이고, 한글은 Noto Sans KR로 대체된다. `ko`에서는 Noto Sans KR이 먼저 온다. DM Sans 광학 크기는 `font-optical-sizing: auto`로 둔다. Figma 렌더링과 폭이 맞는 설정이며, `opsz 14`로 고정하면 약 8% 넓어진다.
+서체는 **DM Sans** 하나이고, 한글은 Noto Sans KR로 대체된다. `ko`에서는 Noto Sans KR이 먼저 온다. DM Sans 광학 크기는 모든 크기에서 `opsz 40`으로 고정한다(`body`의 `font-variation-settings`). Figma 렌더링과 폭이 맞는 설정이다. `font-optical-sizing: auto`는 작은 글자(14px 라벨)를 3–7% 넓게, `opsz 14` 고정은 제목을 약 8% 넓게 그린다.
 
 | 토큰 (유틸리티) | 데스크톱 | 모바일 | 굵기 | 쓰임 |
 |---|---|---|---|---|
@@ -54,6 +55,8 @@
 | `text-base` | 16/24 | 16 | 400 | 본문, 섹션 intro |
 | `text-sm` | 14/20 | 14 | 500–600 | 버튼, 내비, 라벨, FAQ |
 | `text-eyebrow` | 13/18, 0.06em | 13 | 600 | Hero eyebrow. 대문자 변환 없음 |
+| `text-photo-lg` / `text-photo` | 48/62 · 30/34 | 같음 | 700 | 이벤트 사진 카드 제목(대표 / 목록). 시안의 Manrope는 DM Sans로 바꿨다 |
+| `text-meta` · `text-2xs` · `text-3xs` | 13/17 · 11/15 · 10/14 | 같음 | 400–700 | 이벤트 사진 카드의 날짜·장소·시간대(EVT-04) |
 
 - 시안의 제목은 Title Case(`Find Support for Your Next Step`)다. 영문 문구는 시안 표기를 따른다.
 - `ko`는 제목 자간을 -0.01em으로 완화하고 `word-break: keep-all`을 쓴다.
@@ -64,10 +67,10 @@
 |---|---|
 | 콘텐츠 폭 | 1440 화면에서 1184px. `container-page`(최대 1280, 좌우 20/32/48px) |
 | Header | 위 16px, 높이 64px, 폭은 컨테이너 + 좌우 16px(1216px). 흐름에서 80px(`h-header`) 차지 |
-| 섹션 세로 패딩 | `Section space`(위·아래)와 `spaceBottom`(아래만 다를 때): 40 · 48 · 64 · 96(기본) · 115 · 135. 값은 Figma 데스크톱 px이고 모바일은 축소된다. Figma 프레임이 고정 높이면 남는 아래 여백을 `spaceBottom`으로 맞춘다 |
+| 섹션 세로 패딩 | `Section space`(위·아래)와 `spaceBottom`(아래만 다를 때): 40 · 48 · 64 · 96(기본) · 115 · 135. 한 프레임에만 있는 값: 위 112·아래 38(CON-03), 아래 58(ABT-02 고정 600px), 아래 112(HOM-08 후기 트랙 아래 16px 여유). 값은 Figma 데스크톱 px이고 모바일은 축소된다. Figma 프레임이 고정 높이면 남는 아래 여백을 `spaceBottom`으로 맞춘다 |
 | 제목 → 내용 간격 | `SectionHeading spacing`: 40(기본) · 32 · 24 · 0 |
 | 카드 간격 | 24px (`gap-6`) |
-| radius | 버튼 pill(`rounded-button`) · 행 안 버튼 6px(`rounded-control`) · 카드 25px(`rounded-card`) · 큰 카드·Hero 사진 28px(`rounded-card-lg`) · 팀 사진 카드 20px(`rounded-portrait`) · 패널 24px(`rounded-panel`) · 이미지 8px(`rounded-media`) · 드롭다운 16px(`rounded-menu`) |
+| radius | 버튼 pill(`rounded-button`) · 행 안 버튼 6px(`rounded-control`) · 카드 25px(`rounded-card`) · 큰 카드·About Hero 사진 28px(`rounded-card-lg`) · 팀 사진 카드 20px(`rounded-portrait`) · 패널·단일 Hero 사진·이벤트 사진 카드 24px(`rounded-panel`) · 정사각 Hero 사진 32px(`rounded-photo`, MTR-01) · 이미지·정보 박스 8px(`rounded-media`) · 드롭다운 16px(`rounded-menu`). 선택 토글(DON-05)은 각진 모서리 |
 | 그림자 | `shadow-float` 하나만. Header, 드롭다운, 플로팅 버튼에 쓴다 |
 | 외곽선 | 강조 카드는 1px `ink-strong`. 그 외 카드는 외곽선과 배경 없이 흰 바탕에 놓인다 |
 
@@ -90,28 +93,39 @@
 | 컴포넌트 | 시안 대응 | 사용법 |
 |---|---|---|
 | `Button` | Button / Unified | `variant`: `primary`(어두움) · `secondary`(흰 바탕 + 외곽선) · `accent`(그린) · `inverse` · `on-dark` · `ghost`. 높이 44, 좌우 20, 14px 600. `shape`: `pill`(기본) · `rounded`(6px, 목록 행 안 버튼 RPT-02). 내부 경로는 locale Link로 자동 처리 |
-| `Card` | 카드 표면 | `outlined`, `size="md"`(25px) / `"lg"`(28px, 패딩 없음, 미디어 클리핑), `padding="md"`(24) / `"lg"`(36×32) |
-| `ImageFrame` | 고정 비율 이미지 | `ratio`, `radius`(`media` 8 · `card-lg` 28 · `none`) |
+| `Card` | 카드 표면 | `outlined`: `true`(ink-strong, HOM-08) · `'ink'`(ABT-02) · `'subtle'`(`line`, DON-02). 고정 높이 카드에서 Figma 선이 레이아웃을 차지하지 않으면 `ring-1 ring-inset`으로 그린다(MSP-08 후기).  `size`: `"sm"`(8px) / `"md"`(25px) / `"lg"`(28px, 패딩 없음, 미디어 클리핑). `padding="md"`(24) / `"lg"`(36×32) |
+| `ImageFrame` | 고정 비율 이미지 | `ratio`, `radius`(`media` 8 · `panel` 24 · `card` 25 · `card-lg` 28 · `photo` 32 · `none`) |
 | `AssetIcon` | Figma에서 내보낸 아이콘 | `public/icons/*.svg`를 `ICON_ASSETS`에 등록하고 이름으로 쓴다. 다시 그리지 않는다 |
 | `ArrowCircle` | 카드 우상단 `›` 원형 | 카드 전체가 링크일 때 쓰는 장식 |
 | `Accordion` | FAQ | `<details>` 기반. 위·아래 `ink-strong` 구분선, +/− 아이콘 |
-| `Tabs` | Reports / Type 탭 | 아래 `ink` 1px 구분선, 선택 탭은 `ink` 2px 밑줄 + `ink` 글자, 나머지는 `ink-muted`. 높이 44, 14px 600 |
-| `Avatar` | 이니셜 원 | `ink-strong` 배경 + 흰 이니셜, 48px |
-| `Input variant="underline-dark"` | Footer 뉴스레터 | 어두운 배경의 밑줄 입력창 |
+| `Tabs` | Reports / Type 탭 | 탭 46px(위아래 12 + 2px 밑줄)이 목록의 `ink` 1px 아래 테두리 위에 놓인다(합계 47). 음수 margin을 쓰지 않아 세로 스크롤바가 생기지 않고, 좁은 화면의 가로 스크롤바는 숨긴다 |
+| `Avatar` | 이니셜 원 | 흰 이니셜, 48px(`lg` 64px). `tone` `strong`(ink-strong, HOM-08) / `ink`(MSP-08, MTR-03) |
+| `Input` / `Select` / `Textarea` `variant` | 입력창 | `boxed`(기본) · `underline`(흰 바탕 44px 밑줄, DON-05) · `line`(높이 32 얇은 밑줄, 좌우 여백 없음, EVT-08·CON-03) · `underline-dark`(Footer 뉴스레터, Input만) |
+| `FormField` | 라벨 + 입력 + 도움말 + 에러 | `labelStyle`: `sm`(14 bold, 기본) · `lg`(18 bold, DON-05) · `quiet`(18 regular 회색, EVT-08) · `quiet-bold`(18 semibold 회색, CON-03). `hintPosition="below"`는 글자 수를 입력 아래 오른쪽에 둔다. `ChoiceGroup`은 같은 값을 `legendStyle`로 받는다 |
+| `FormFeedback` | 폼 결과 안내 | 항상 있는 live region. 비어 있으면 `absolute`로 빠져 폼 간격을 늘리지 않는다 |
 | `Scroller controls="sides"` | 후기 가로 스크롤 (HOM-08-02) | 스크롤바를 숨기고 목록 좌우 가장자리 가운데에 이동 버튼(44px 원, `shadow-float`)을 둔다. 끝에 닿은 쪽 버튼은 숨기고 focus는 반대쪽 버튼으로 옮긴다. 기본값 `"top"`은 목록 위 우측 버튼 + 스크롤바 |
 
 ### 3.2 섹션 블록
 
 | 컴포넌트 | 시안 대응 | 사용법 |
 |---|---|---|
-| `SplitHero` | ABT-01, RPT-01 | 다크 Hero(헤더 아래까지 확장, 데스크톱 616px). `images`가 있으면 오른쪽에 사진 2장, 없으면 문구가 컨테이너 전체 폭. 페이지의 h1 |
+| `SplitHero` | ABT-01, RPT-01, MSP-01, MTR-01, DON-01, CON-01 | 다크 Hero(헤더 아래까지 확장, 데스크톱 616px). 사진 2장이면 세로로 쌓고(ABT), 1장이면 `photoShape`(`landscape` 400×360 · `landscape-short` 400×336 · `square` 400×400), 없으면 문구가 컨테이너 전체 폭(RPT). 본문은 `\n` 줄바꿈을 지킨다. 페이지의 h1 |
 | `SplitIntro` | ABT-02 상단 | 제목 왼쪽(500) + 단락 오른쪽 |
 | `MediaFeature` | HOM-03 | 16:9 이미지 + 제목·단락 |
-| `CardGrid` | HOM-05, ABT-02 | `variant`: `plain`(외곽선 없음) / `outlined`(외곽선, 18px 본문). `icons`는 카드 순서대로 붙는 Figma 아이콘 |
+| `CardGrid` | HOM-05, ABT-02, DON-02 | `variant`: `plain`(외곽선 없음) / `outlined`(외곽선, 18px 본문) / `tile`(연한 외곽선, 8px, 48px 회색 아이콘 타일). `icons`는 카드 순서대로 붙는 Figma 아이콘 |
 | `StatGrid` | HOM-04 | 아이콘·라벨·숫자. `icons`는 순서대로 |
 | `HistoryTimeline` | ABT-04 | 연도 열 + 제목·설명, 행 구분선 |
 | `TeamGrid` | ABT-06 | 사진 카드. 사진이 없으면 이니셜 |
-| `CtaPanel` | GLB-03, ABT-09 | 페이지 마지막 그린 패널. **푸터가 아니라 각 페이지가 렌더한다.** 기본은 `siteSettings.preFooterCta`(`id="prefooter"`, `cid="GLB-03"`). 페이지 전용 CTA가 있으면 그것으로 바꾸고, 버튼 색은 `variants`로 정한다 |
+| `RuledFeatureGrid` | MSP-02 | 카드 없이 2열. 진한 구분선 오른쪽 끝에 아이콘, 24px regular 제목 |
+| `CheckList` | MSP-04 | 체크 아이콘 + 18px 회색 문장, 행마다 아래 구분선 |
+| `SplitColumns` | MSP-04/05/09, CON-03 | 왼쪽 제목 열(368 · 600) + 오른쪽 내용 열(776 · 696 · 584)을 양 끝에 붙인다. 1024px 아래에서 쌓인다 |
+| `StepList` | MSP-05 | 세로 타임라인. 두 자리 번호, 번호 아래 연한 세로선, 제목·설명·기간 |
+| `FactList` | MSP-06, MSP-09 | 라벨/값 박스(외곽선, 8px). `layout` `row`(4열) / `stack`, `emphasis` `lead`(18 bold) / `base`(16 semibold) |
+| `TestimonialCard` | HOM-08, MSP-08 | `size` `md`(25px) / `sm`(8px) |
+| `MentorCard` | MTR-03 | 이니셜 64px, 이름(누르면 프로필 대화상자), 회사·직무 회색 칩, `• 지역`, `Mentoring:` 전문 분야 |
+| `CTASection` | MTR-04 | 흰 배경 한 줄 CTA: 왼쪽 제목·본문, 오른쪽 버튼 |
+| `EventPhotoCard` | EVT-02, EVT-04, 지난 행사 | 사진 전체 + 어두운 그라디언트 + 흰 캡션(제목, 방식·장소, 날짜·시간·시간대). `size` `lg`(1184×400) / `md`(379×500). 제목 링크가 카드 전체를 덮는다 |
+| `CtaPanel` | GLB-03, ABT-09 · 제목 40/48, 자간 0, 1440에서 글 912 + 그림 360 | 페이지 마지막 그린 패널. **푸터가 아니라 각 페이지가 렌더한다.** 기본은 `siteSettings.preFooterCta`(`id="prefooter"`, `cid="GLB-03"`). 페이지 전용 CTA가 있으면 그것으로 바꾸고, 버튼 색은 `variants`로 정한다 |
 
 ### 3.3 클래스 충돌 금지
 
@@ -163,7 +177,12 @@
 | Home `/` | ✅ 시안 `26:30` |
 | About `/about` | ✅ 시안 `41:2809` |
 | Reports `/about/reports` | ✅ 시안 `62:183` |
-| Mentorship, Mentors, Donate, Events & News, 상세, Contact | ⏳ 레이아웃은 이전 그대로이고 새 토큰 색·서체·radius만 적용됨. 마지막에 공용 CtaPanel(GLB-03) |
+| Mentorship `/get-involved/mentorship` | ✅ 시안 `63:482` |
+| Mentors `/get-involved/mentors` | ✅ 시안 `64:1502` (공용 CtaPanel 없음) |
+| Donate `/get-involved/donate` | ✅ 시안 `65:3131` |
+| Events & News `/events-news` | ✅ 시안 `67:4130` |
+| Contact `/contact` | ✅ 시안 `68:5828` |
+| Event / News 상세 | ⏳ 레이아웃은 이전 그대로이고 새 토큰 색·서체·radius만 적용됨. 마지막에 공용 CtaPanel(GLB-03) |
 
 ## 9. 페이지 전환 체크리스트
 

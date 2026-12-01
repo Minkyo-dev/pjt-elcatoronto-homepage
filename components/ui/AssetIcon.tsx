@@ -27,6 +27,12 @@ const ICON_ASSETS = {
   mission: {src: '/icons/mission.svg', width: 46, height: 48},
   // Reports RPT-02 "View PDF" (stroke recoloured from the legacy navy to ink).
   file: {src: '/icons/file.svg', width: 16, height: 16},
+  // Mentorship MSP-02 offer icons and MSP-04 checklist tick.
+  compass: {src: '/icons/offer-compass.svg', width: 24, height: 24},
+  book: {src: '/icons/offer-book.svg', width: 24, height: 24},
+  people: {src: '/icons/offer-people.svg', width: 24, height: 24},
+  award: {src: '/icons/offer-award.svg', width: 24, height: 24},
+  check: {src: '/icons/check.svg', width: 24, height: 24},
 } satisfies Record<string, IconAsset>;
 
 export type AssetIconName = keyof typeof ICON_ASSETS;

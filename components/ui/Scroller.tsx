@@ -104,7 +104,7 @@ export function Scroller({label, items, itemClassName = 'w-[85%] sm:w-[45%] lg:w
         aria-label={t('scrollerLabel', {label})}
         className={cn(
           'relative flex snap-x snap-mandatory gap-6 overflow-x-auto',
-          sides ? 'py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden' : 'pb-4',
+          sides ? '-my-2 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden' : 'pb-4',
         )}
       >
         {items.map((item) => (

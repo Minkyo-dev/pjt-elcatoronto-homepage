@@ -35,7 +35,7 @@ export function LanguageSwitcher({className, onNavigate, cid}: LanguageSwitcherP
     <div
       role="group"
       aria-label={t('languageLabel')}
-      className={cn('flex items-center gap-1 text-sm/[1.3125rem] font-semibold text-ink', className)}
+      className={cn('flex items-center gap-2 text-sm/[1.3125rem] font-semibold text-ink', className)}
       {...cidAttrs(cid, 'LanguageSwitcher')}
     >
       {routing.locales.map((locale, index) => (
@@ -52,7 +52,7 @@ export function LanguageSwitcher({className, onNavigate, cid}: LanguageSwitcherP
             hrefLang={locale}
             aria-current={locale === current ? 'true' : undefined}
             onClick={(event) => keepQuery(event, locale)}
-            className="inline-flex min-h-11 items-center px-1.5 underline-offset-4 transition-colors duration-150 hover:underline"
+            className="inline-flex min-h-11 items-center underline-offset-4 transition-colors duration-150 hover:underline"
           >
             {SHORT_LABEL[locale]}
             <span className="sr-only"> — {t(locale === 'en' ? 'langEn' : 'langKo')}</span>

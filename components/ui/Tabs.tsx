@@ -44,7 +44,13 @@ export function Tabs({label, items, value, onValueChange, children, className, c
 
   return (
     <div className={className} {...cidAttrs(cid, 'Tabs')}>
-      <div role="tablist" aria-label={label} className="flex gap-1 overflow-x-auto border-b border-ink">
+      {/* Figma: 46px tabs (2px underline) sitting on a 1px rule. No negative margin, so the scroll container never
+          overflows vertically (that showed a stray scrollbar); the horizontal scrollbar is hidden for narrow screens. */}
+      <div
+        role="tablist"
+        aria-label={label}
+        className="flex gap-1 overflow-x-auto border-b border-ink [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
         {items.map((item, index) => {
           const selected = index === activeIndex;
           return (
@@ -62,7 +68,7 @@ export function Tabs({label, items, value, onValueChange, children, className, c
               onClick={() => onValueChange(item.id)}
               onKeyDown={(event) => onKeyDown(event, index)}
               className={cn(
-                '-mb-px min-h-11 shrink-0 whitespace-nowrap border-b-2 px-4 text-sm font-semibold transition-colors duration-150',
+                'shrink-0 whitespace-nowrap border-b-2 px-4 py-3 text-sm font-semibold transition-colors duration-150',
                 selected ? 'border-ink text-ink' : 'border-transparent text-ink-muted hover:text-ink',
               )}
             >

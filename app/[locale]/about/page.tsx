@@ -28,7 +28,7 @@ export default async function AboutPage({params}: PageProps<'/[locale]/about'>) 
     <>
       <SplitHero hero={page.hero} images={page.hero.images} cid="ABT-01" />
 
-      <Section id="purpose" labelledBy="purpose-title" space={48} spaceBottom={96} cid="ABT-02">
+      <Section id="purpose" labelledBy="purpose-title" space={48} spaceBottom={58} cid="ABT-02">
         <SplitIntro id="purpose-title" title={page.purpose.title} body={page.purpose.body} cid="ABT-02-01" />
         <CardGrid cards={page.missionVision} columns={2} variant="outlined" icons={['vision', 'mission']} className="mt-10" cid="ABT-02-02" />
       </Section>

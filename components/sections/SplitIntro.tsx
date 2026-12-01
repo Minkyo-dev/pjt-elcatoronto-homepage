@@ -11,7 +11,7 @@ type SplitIntroProps = {
 /** Section title on the left (500px) and a lead paragraph on the right, vertically centered (Figma ABT-02). */
 export function SplitIntro({id, title, body, cid}: SplitIntroProps) {
   return (
-    <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:gap-26" {...cidAttrs(cid, 'SplitIntro')}>
+    <div className="flex flex-col gap-5 lg:min-h-35 lg:flex-row lg:items-center lg:gap-26" {...cidAttrs(cid, 'SplitIntro')}>
       <h2 id={id} className="text-h2 font-bold text-balance text-ink lg:w-125 lg:shrink-0">
         {title}
       </h2>

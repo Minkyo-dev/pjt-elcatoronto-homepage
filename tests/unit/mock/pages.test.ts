@@ -47,8 +47,4 @@ describe('page singletons', () => {
     expect(eventSlides).toHaveLength(1);
     expect(slugs).toContain(eventSlides[0].eventSlug);
   });
-
-  it('fund usage adds up to 100%', () => {
-    expect(donatePage.fundUsage.items.reduce((sum, i) => sum + i.percent, 0)).toBe(100);
-  });
 });

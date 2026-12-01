@@ -11,9 +11,14 @@ const RATIOS = {
   /** About hero photo pair (Figma ABT-01). */
   '400/112': 'aspect-[400/112]',
   '400/208': 'aspect-[400/208]',
+  /** Single hero photo (Figma MSP-01, DON-01; Contact hero). */
+  '400/360': 'aspect-[400/360]',
+  '400/336': 'aspect-[400/336]',
+  /** Contact photo under the email and location (Figma CON-02). */
+  '752/300': 'aspect-[752/300]',
 } as const;
 
-const RADII = {none: '', media: 'rounded-media', 'card-lg': 'rounded-card-lg'} as const;
+const RADII = {none: '', media: 'rounded-media', panel: 'rounded-panel', card: 'rounded-card', 'card-lg': 'rounded-card-lg', photo: 'rounded-photo'} as const;
 
 type ImageFrameProps = {
   image: ImageView;
@@ -21,7 +26,7 @@ type ImageFrameProps = {
   sizes: string;
   /** Load immediately with high priority (above-the-fold images only). */
   eager?: boolean;
-  /** Corner radius: 'media' 8px (default), 'card-lg' 28px, 'none'. */
+  /** Corner radius: 'media' 8px (default), 'panel' 24px, 'card' 25px, 'card-lg' 28px, 'photo' 32px, 'none'. */
   radius?: keyof typeof RADII;
   className?: string;
   /** Wrapper element; use 'span' inside phrasing-only parents such as <button>. */

@@ -41,7 +41,7 @@ export function SectionHeading({id, eyebrow, title, intro, align = 'start', tone
         <h2 id={id} className={cn('text-h2 font-bold text-balance', dark ? 'text-on-dark' : 'text-ink')}>
           {title}
         </h2>
-        {intro ? <p className={cn('max-w-body', introSize === 'lead' && 'text-lead', dark ? 'text-on-dark-muted' : 'text-ink-muted')}>{intro}</p> : null}
+        {intro ? <p className={cn('max-w-body whitespace-pre-line', introSize === 'lead' && 'text-lead', dark ? 'text-on-dark-muted' : 'text-ink-muted')}>{intro}</p> : null}
       </div>
       {action ? <div className="shrink-0">{action}</div> : null}
     </div>

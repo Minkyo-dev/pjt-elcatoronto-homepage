@@ -59,7 +59,7 @@
   "Forms": {
     "required": "필수",
     "optional": "선택",
-    "submit": "제출하기 (데모)",
+    "submit": "제출하기",
     "demoSuccess": "데모 — 아무것도 전송되지 않았습니다. 입력값 검증을 통과했습니다.",
     "errorSummary": "표시된 항목을 확인해 주세요.",
     "characterCount": "{count} / {max}",
@@ -75,7 +75,7 @@
       "cohort": "ELCA 기수 (해당 시)",
       "question": "운영진에게 묻고 싶은 점",
       "eventType": "행사 유형",
-      "title": "행사 제목",
+      "title": "제안 주제",
       "preferredDate": "희망 시기",
       "format": "진행 방식",
       "description": "행사 설명",
@@ -127,7 +127,6 @@
     "goTo": "{index}번째 슬라이드로 이동"
   },
   "Mentors": {
-    "viewProfile": "프로필 보기",
     "viewProfileNamed": "{name} 프로필 보기",
     "location": "지역",
     "cohort": "ELCA 기수",
@@ -135,11 +134,11 @@
     "linkedin": "링크드인 프로필",
     "searchLabel": "멘토 이름으로 검색",
     "searchPlaceholder": "예: 김지원 또는 Jiwon Kim",
-    "resultCount": "{count, plural, =0 {검색된 멘토가 없습니다} other {멘토 #명}}",
+    "resultCount": "{total, plural, =0 {검색 결과가 없습니다} other {멘토 #명 중 {shown}명 표시}}",
     "emptyTitle": "검색 결과가 없습니다",
     "emptyBody": "철자를 확인하거나 영문 또는 한글 이름으로 검색해 보세요.",
     "clearSearch": "검색어 지우기",
-    "listLabel": "추천 멘토"
+    "mentoring": "멘토링 분야:"
   },
   "Events": {
     "tabsLabel": "카테고리로 보기",
@@ -193,8 +192,8 @@
     "otherAmount": "직접 입력 금액 (CAD)",
     "summary": "{frequency, select, monthly {매월 } other {}}{amount}을 후원합니다.",
     "summaryEmpty": "금액을 선택하면 후원의 효과를 볼 수 있어요.",
-    "optionalDetails": "후원자 정보 (선택)",
-    "continue": "다음 (데모)",
+    "optionalDetails": "후원자 정보",
+    "continue": "다음",
     "noPayment": "데모 — 실제 결제는 진행되지 않았습니다."
   },
   "Reports": {
@@ -206,17 +205,20 @@
     "emptyTitle": "등록된 보고서가 없습니다"
   },
   "Mentorship": {
-    "applyNow": "지금 지원하기 (데모)",
+    "applyNow": "지금 지원하기",
     "applyTitle": "멘티 지원서 (데모)",
     "nextCohort": "다음 기수",
-    "deadline": "마감"
+    "deadline": "지원 마감"
   },
   "Contact": {
     "email": "이메일",
     "location": "위치",
     "social": "소셜 미디어",
-    "mapPlaceholder": "지도 자리 — 이 시안에서는 외부 지도를 불러오지 않습니다.",
-    "send": "메시지 보내기 (데모)"
+    "send": "메시지 보내기",
+    "nameLabel": "이름",
+    "emailLabel": "이메일",
+    "phoneLabel": "전화번호",
+    "topicLabel": "문의 유형"
   },
   "NotFound": {
     "title": "페이지를 찾을 수 없습니다",

@@ -15,7 +15,7 @@ function errorsOf(result: {success: boolean; error?: Parameters<typeof toFieldEr
 
 describe('contactSchema', () => {
   it('rejects whitespace-only input as required', () => {
-    expect(errorsOf(contactSchema.safeParse({name: '   ', email: ' ', topic: '', message: '\n\t'}))).toEqual({
+    expect(errorsOf(contactSchema.safeParse({name: '   ', email: ' ', phone: '', topic: '', message: '\n\t'}))).toEqual({
       name: 'required',
       email: 'required',
       topic: 'required',
@@ -23,16 +23,17 @@ describe('contactSchema', () => {
     });
   });
 
-  it('rejects malformed emails and over-long messages', () => {
-    expect(errorsOf(contactSchema.safeParse({name: 'A', email: 'nope', topic: 'general', message: 'x'.repeat(2001)}))).toEqual({
+  it('rejects malformed emails and over-long phone numbers and messages', () => {
+    expect(errorsOf(contactSchema.safeParse({name: 'A', email: 'nope', phone: '1'.repeat(31), topic: 'general', message: 'x'.repeat(2001)}))).toEqual({
       email: 'email',
+      phone: 'tooLong',
       message: 'tooLong',
     });
   });
 
   it('trims accepted values', () => {
-    const result = contactSchema.safeParse({name: '  Jiwon ', email: ' a@b.co ', topic: 'mentor', message: ' Hi '});
-    expect(result.success && result.data).toEqual({name: 'Jiwon', email: 'a@b.co', topic: 'mentor', message: 'Hi'});
+    const result = contactSchema.safeParse({name: '  Jiwon ', email: ' a@b.co ', phone: ' 416-555-0100 ', topic: 'mentor', message: ' Hi '});
+    expect(result.success && result.data).toEqual({name: 'Jiwon', email: 'a@b.co', phone: '416-555-0100', topic: 'mentor', message: 'Hi'});
   });
 });
 
