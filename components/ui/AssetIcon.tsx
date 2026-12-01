@@ -22,6 +22,9 @@ const ICON_ASSETS = {
   statGrowth: {src: '/icons/stat-growth.svg', width: 50.4, height: 50.4},
   statLocation: {src: '/icons/stat-location.svg', width: 28.8, height: 36, box: {size: 50.4, left: 7.2, top: 3.6}},
   statHeart: {src: '/icons/stat-heart.svg', width: 35.46, height: 33.66, box: {size: 50.4, left: 3.87, top: 4.77}},
+  // About ABT-02 icon tiles, exported with their tile area (white background).
+  vision: {src: '/icons/vision.svg', width: 56, height: 56},
+  mission: {src: '/icons/mission.svg', width: 46, height: 48},
 } satisfies Record<string, IconAsset>;
 
 export type AssetIconName = keyof typeof ICON_ASSETS;

@@ -6,7 +6,6 @@ import type {SiteSettings} from '@/types/pages';
 import {Container} from './Container';
 import {Logo} from './Logo';
 import {NewsletterForm} from './NewsletterForm';
-import {PreFooterCta} from './PreFooterCta';
 
 const columnTitleClass = 'text-sm/[1.3125rem] font-semibold text-on-dark-muted';
 const footerLinkClass = 'underline-offset-4 hover:underline';
@@ -29,7 +28,7 @@ function FooterLinks({title, links, cid}: {title: string; links: NavLink[]; cid:
   );
 }
 
-/** Pre-footer CTA (GLB-03), footer columns (GLB-04), and bottom bar (GLB-05). */
+/** Footer columns (GLB-04) and bottom bar (GLB-05). The green CTA above it is rendered by each page (CtaPanel). */
 export async function Footer({settings}: {settings: SiteSettings}) {
   const [t, tNav, tCommon] = await Promise.all([
     getTranslations('Footer'),
@@ -43,8 +42,6 @@ export async function Footer({settings}: {settings: SiteSettings}) {
 
   return (
     <footer>
-      <PreFooterCta block={settings.preFooterCta} />
-
       <div className="on-dark bg-ink text-on-dark">
         <Container className="flex flex-col gap-10 py-14 sm:grid sm:grid-cols-2 lg:flex lg:flex-row lg:gap-12" cid="GLB-04">
           <div className="flex flex-col gap-4 sm:col-span-2 lg:w-120" {...cidAttrs('GLB-04-01', 'FooterBrand')}>

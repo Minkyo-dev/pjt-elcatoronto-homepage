@@ -56,7 +56,7 @@
 │ © {현재 연도} ELCA. All rights reserved.                Privacy Policy (coming soon) │
 └──────────────────────────────────────────────────────────────────────────────────────┘
 ```
-- Figma GLB-03 `26:385`, GLB-04 `26:393`, GLB-05 `26:425`. 컴포넌트: `PreFooterCta`, `Footer`, `NewsletterForm`.
+- Figma GLB-03 `26:385`, GLB-04 `26:393`, GLB-05 `26:425`. 컴포넌트: `Footer`, `NewsletterForm`. 그린 CTA 패널(`CtaPanel`)은 Footer에 포함되지 않고 각 페이지 마지막에 렌더된다(D38). About은 공용 CTA 대신 재무 보고서 CTA를 쓴다.
 - 열 제목은 14px 600 `on-dark-muted`, 링크는 16px 흰색, 간격 12px. 4열 → tablet 2열 → mobile 1열.
 - 설명 문구·연락처·SNS URL·CTA 문구·뉴스레터 제목은 `siteSettings`(mock)에서 온다.
 - 각 링크 열은 `<nav aria-label>` + 제목(`h2`).
@@ -105,7 +105,7 @@
 | `Scroller` | 가로 스크롤 목록. `controls`: `top`(목록 위 버튼 + 스크롤바, 기본) / `sides`(좌우 가장자리 버튼, 스크롤바 숨김, 끝에 닿은 버튼 숨김) |
 
 ### `components/layout`
-`Header`(pill), `DesktopNav`, `MobileNav`, `Footer`, `PreFooterCta`, `NewsletterForm`, `FloatingActions`, `OverlayProvider`, `LanguageSwitcher`, `Logo`, `Container`, `Section`(`space` `sm`/`md`/`lg`/`xl`, 배경 variant, `id`, `aria-labelledby`).
+`Header`(pill), `DesktopNav`, `MobileNav`, `Footer`, `NewsletterForm`, `FloatingActions`, `OverlayProvider`, `LanguageSwitcher`, `Logo`, `Container`, `Section`(`space` `sm`/`md`/`lg`/`xl`, 배경 variant, `id`, `aria-labelledby`).
 
 ### `components/sections` (재사용 섹션, 도메인 ViewModel을 props로 받음)
 
@@ -114,10 +114,13 @@
 | `Hero` | variant `typography`(큰 제목·설명·CTA, 장식 최소) / `photo`(전폭 사진 + `overlay` + 고대비 텍스트) |
 | `HeroCarousel` | Home 전용(`components/pages/home`). 헤더 아래까지 확장, 점 버튼 이동, 자동 재생 없음(D35) |
 | `MediaFeature` | 16:9 이미지 + 제목·본문 2단 |
+| `SplitHero` | 다크 Hero + 사진 2장 (About) |
+| `SplitIntro` | 제목 + 단락 2단 (About) |
+| `CtaPanel` | 페이지 마지막 그린 CTA 패널. 기본은 사이트 공용 CTA |
 | `SectionHeading` | eyebrow, 제목, 설명, 정렬, 우측 action, `spacing`(`md`/`sm`/`none`) |
 | `CTASection` | 제목, 설명, 버튼 1–2개, 배경 variant |
 | `StatGrid` | 아이콘(선택, 순서대로), 라벨, 수치, 설명 |
-| `CardGrid` | 아이콘 + 제목 + 설명 카드. `iconAsset`으로 모든 카드에 같은 Figma 아이콘 |
+| `CardGrid` | 아이콘 + 제목 + 설명 카드. `variant` plain/outlined, `icons`(순서대로 Figma 아이콘) |
 | `GetInvolvedCards` | 외곽선 링크 카드(제목, `›`, 설명, 사진) |
 | `ValueCard` | 아이콘, 제목, 설명 |
 | `MentorCard` | Avatar(이니셜), 이름, 직함, 직장, 지역, cohort 출신·직함, "View Profile" |
@@ -131,7 +134,7 @@
 | `FAQSection` | 제목 열(368px) + Accordion |
 | `Timeline` | 연도별 항목, 현재/예정 상태 표시 |
 | `Gallery` | 정사각 그리드 + Lightbox(Dialog) |
-| `TeamCard` | Avatar, 이름, 직함 |
+| `TeamGrid` | 사진 카드(이름·직함을 그라디언트 위에), 사진이 없으면 이니셜 |
 
 ### `components/pages/<page>/`
 페이지 전용 조합 섹션(예: `home/ImpactSection`, `donate/DonationOptions`, `events-news/EventsExplorer`). 재사용 가능성이 생기면 `sections/`로 승격한다.

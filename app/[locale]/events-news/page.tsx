@@ -14,6 +14,8 @@ import {getEventsPage} from '@/lib/content/pages';
 import {getPosts} from '@/lib/content/posts';
 import {assertLocale} from '@/lib/i18n/locale';
 import {buildPageMetadata} from '@/lib/i18n/metadata';
+import {CtaPanel} from '@/components/sections/CtaPanel';
+import {getSiteSettings} from '@/lib/content/site';
 
 
 export async function generateMetadata({params}: PageProps<'/[locale]/events-news'>): Promise<Metadata> {
@@ -24,6 +26,7 @@ export async function generateMetadata({params}: PageProps<'/[locale]/events-new
 
 export default async function EventsNewsPage({params}: PageProps<'/[locale]/events-news'>) {
   const locale = assertLocale((await params).locale);
+  const settings = await getSiteSettings(locale);
   const [page, featured, upcoming, past, posts, timeline, faqs, t] = await Promise.all([
     getEventsPage(locale),
     getFeaturedContent(locale),
@@ -60,6 +63,8 @@ export default async function EventsNewsPage({params}: PageProps<'/[locale]/even
       </Section>
 
       <FAQSection id="event-qa" intro={{title: t('questionsTitle')}} faqs={faqs} cid="EVT-09" />
+
+      <CtaPanel id="prefooter" block={settings.preFooterCta} cid="GLB-03" />
     </>
   );
 }

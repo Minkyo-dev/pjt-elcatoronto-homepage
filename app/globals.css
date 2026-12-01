@@ -56,9 +56,12 @@
   --text-card-title--line-height: 1.2143;
   --text-stat: clamp(2.5rem, 2.2rem + 1vw, 3rem);
   --text-stat--line-height: 1.2083;
+  --text-year: 1.875rem;
+  --text-year--line-height: 1;
   --text-lead: 1.125rem;
   --text-lead--line-height: 1.5556;
   --leading-card: 1.4375;
+  --tracking-card: -0.02em;
 
   --text-eyebrow: 0.8125rem;
   --text-eyebrow--line-height: 1.3846;
@@ -77,6 +80,7 @@
   --radius-panel: 1.5rem;
   --radius-card: 1.5625rem;
   --radius-card-lg: 1.75rem;
+  --radius-portrait: 1.25rem;
 
   --shadow-float: 0 0.25rem 1rem rgb(0 0 0 / 0.09);
 }
@@ -95,41 +99,112 @@
   }
 }
 
-/* Section vertical rhythm. Desktop values come from the Figma frames (40 / 96 / 115 / 135px). */
-@utility section-y-sm {
-  padding-block: 2rem;
+/* Section padding, named by the desktop value in the Figma frames (px); smaller below 1024px. */
+@utility section-pt-40 {
+  padding-top: 2rem;
   @media (width >= 64rem) {
-    padding-block: 2.5rem;
+    padding-top: 2.5rem;
   }
 }
 
-@utility section-y {
-  padding-block: 3.5rem;
-  @media (width >= 40rem) {
-    padding-block: 4.5rem;
-  }
+@utility section-pt-48 {
+  padding-top: 2.5rem;
   @media (width >= 64rem) {
-    padding-block: 6rem;
+    padding-top: 3rem;
   }
 }
 
-@utility section-y-lg {
-  padding-block: 3.5rem;
+@utility section-pt-64 {
+  padding-top: 3rem;
   @media (width >= 40rem) {
-    padding-block: 5rem;
+    padding-top: 3.5rem;
   }
   @media (width >= 64rem) {
-    padding-block: 7.1875rem;
+    padding-top: 4rem;
   }
 }
 
-@utility section-y-xl {
-  padding-block: 4rem;
+@utility section-pt-96 {
+  padding-top: 3.5rem;
   @media (width >= 40rem) {
-    padding-block: 6rem;
+    padding-top: 4.5rem;
   }
   @media (width >= 64rem) {
-    padding-block: 8.4375rem;
+    padding-top: 6rem;
+  }
+}
+
+@utility section-pt-115 {
+  padding-top: 3.5rem;
+  @media (width >= 40rem) {
+    padding-top: 5rem;
+  }
+  @media (width >= 64rem) {
+    padding-top: 7.1875rem;
+  }
+}
+
+@utility section-pt-135 {
+  padding-top: 4rem;
+  @media (width >= 40rem) {
+    padding-top: 6rem;
+  }
+  @media (width >= 64rem) {
+    padding-top: 8.4375rem;
+  }
+}
+
+@utility section-pb-40 {
+  padding-bottom: 2rem;
+  @media (width >= 64rem) {
+    padding-bottom: 2.5rem;
+  }
+}
+
+@utility section-pb-48 {
+  padding-bottom: 2.5rem;
+  @media (width >= 64rem) {
+    padding-bottom: 3rem;
+  }
+}
+
+@utility section-pb-64 {
+  padding-bottom: 3rem;
+  @media (width >= 40rem) {
+    padding-bottom: 3.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-bottom: 4rem;
+  }
+}
+
+@utility section-pb-96 {
+  padding-bottom: 3.5rem;
+  @media (width >= 40rem) {
+    padding-bottom: 4.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-bottom: 6rem;
+  }
+}
+
+@utility section-pb-115 {
+  padding-bottom: 3.5rem;
+  @media (width >= 40rem) {
+    padding-bottom: 5rem;
+  }
+  @media (width >= 64rem) {
+    padding-bottom: 7.1875rem;
+  }
+}
+
+@utility section-pb-135 {
+  padding-bottom: 4rem;
+  @media (width >= 40rem) {
+    padding-bottom: 6rem;
+  }
+  @media (width >= 64rem) {
+    padding-bottom: 8.4375rem;
   }
 }
 

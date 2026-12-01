@@ -9,6 +9,8 @@ import {getFeaturedMentors, getMentors} from '@/lib/content/mentors';
 import {getMentorsPage} from '@/lib/content/pages';
 import {assertLocale} from '@/lib/i18n/locale';
 import {buildPageMetadata} from '@/lib/i18n/metadata';
+import {CtaPanel} from '@/components/sections/CtaPanel';
+import {getSiteSettings} from '@/lib/content/site';
 
 export async function generateMetadata({params}: PageProps<'/[locale]/get-involved/mentors'>): Promise<Metadata> {
   const locale = assertLocale((await params).locale);
@@ -18,6 +20,7 @@ export async function generateMetadata({params}: PageProps<'/[locale]/get-involv
 
 export default async function MentorsPage({params}: PageProps<'/[locale]/get-involved/mentors'>) {
   const locale = assertLocale((await params).locale);
+  const settings = await getSiteSettings(locale);
   const [page, mentors, featured] = await Promise.all([getMentorsPage(locale), getMentors(locale), getFeaturedMentors(locale)]);
 
   return (
@@ -35,6 +38,8 @@ export default async function MentorsPage({params}: PageProps<'/[locale]/get-inv
       </Section>
 
       <CTASection id="become-a-mentor" block={page.cta} cid="MTR-04" />
+
+      <CtaPanel id="prefooter" block={settings.preFooterCta} cid="GLB-03" />
     </>
   );
 }

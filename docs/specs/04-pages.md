@@ -46,18 +46,18 @@
 ## 2. About ELCA `/about`
 
 **목적:** 조직의 목적, 비전, 역사, 팀 소개.
+**시안:** Figma `About ELCA · Desktop · 1440` (`41:2809`). 시각 규칙은 [09](09-design-conventions.md).
 
-| 순서 | 섹션 | 내용 | 데이터 |
-|---|---|---|---|
-| 1 | **Intro** (typography Hero) | 제목 + 조직 소개 + "Get Involved" → `/get-involved/mentorship` | `aboutPage.hero` |
-| 2 | **Purpose & Values** | Purpose 문단 + Core Value 카드 | `aboutPage.purpose`, `coreValue[]` |
-| 3 | **Mission & Vision** | 2단 배치 (mobile 1단) | `aboutPage.mission`, `aboutPage.vision` |
-| 4 | **Our Story** | 타임라인. 2019 설립 `[R]`, 2020 첫 cohort `[R]`, 그 외 `[S]` | `timelineEntry[]` (group: `history`) |
-| 5 | **Our Impact** | StatGrid + 짧은 사례 1–2개 | `stat[]` (group: `about`) |
-| 6 | **Leadership & Team** | TeamCard 그리드(이니셜 아바타) `[S]` | `teamMember[]` |
-| 7 | **Reports 티저** | 설명 + "View Reports" → `/about/reports` | `aboutPage.reportsTeaser` |
-| 8 | **Q&A** | Accordion | `faq[]` (group: `about`) |
-| 9 | **Get Involved CTA** | CTASection | `aboutPage.cta` |
+| 순서 | ID | 섹션 | 내용 | 데이터 |
+|---|---|---|---|---|
+| 1 | ABT-01 | **SplitHero** | 다크 배경, 헤더 아래까지 확장. eyebrow(그린) + h1 + 본문 + "Get Involved"(흰 버튼) + 사진 2장 | `aboutPage.hero` (`images` 포함) |
+| 2 | ABT-02 | **Why We Exist** | 제목 + 소개 단락(2단), 비전·미션 외곽선 카드 2개(Figma 아이콘 타일) | `aboutPage.purpose`, `aboutPage.missionVision` |
+| 3 | ABT-04 | **Our Story** | 연도 열 + 제목·설명, 행 사이 어두운 구분선 | Sanity `timelineEntry[]` |
+| 4 | ABT-06 | **Leadership & Team** | 사진 카드 3열(이름·직함을 그라디언트 위에). 사진이 없으면 이니셜 | Sanity `teamMember[]` |
+| 5 | ABT-09 | **Financial Reports CTA** | 그린 패널 + "View Reports"·"Donate"(어두운 버튼). 사이트 공용 CTA(GLB-03) 대신 표시 | `aboutPage.cta` |
+
+**제거된 섹션(D37):** 핵심 가치(ABT-02 이전 구성), 미션·비전 단독 섹션(ABT-03), 임팩트 통계(ABT-05), 보고서 티저(ABT-07), Q&A(ABT-08).
+**데이터 차이:** 시안의 팀 카드에는 소속(회사)과 사진이 있지만 Sanity `teamMember`에는 소속 필드가 없고 사진도 비어 있다. 스키마는 바꾸지 않았다. 사진은 Studio에 올리면 표시된다.
 
 ## 3. Reports `/about/reports`
 

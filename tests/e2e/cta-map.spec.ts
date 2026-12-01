@@ -17,8 +17,9 @@ const CHECKS: Check[] = [
   {page: '/en/events-news', scope: 'main', name: 'View Upcoming Events', href: '#events'},
   {page: '/en/events-news', scope: '#events', name: 'Winter Networking Night', href: '/en/events-news/winter-networking-night-2026'},
   {page: '/en/contact', scope: 'main', name: 'Send Message (Demo)', href: '#contact-form'},
-  {page: '/en', scope: 'footer', name: 'Explore Mentorship', href: '/en/get-involved/mentorship'},
-  {page: '/en', scope: 'footer', name: /^Donate$/, href: '/en/get-involved/donate'},
+  {page: '/en', scope: '#prefooter', name: 'Explore Mentorship', href: '/en/get-involved/mentorship'},
+  {page: '/en', scope: '#prefooter', name: /^Donate$/, href: '/en/get-involved/donate'},
+  {page: '/en/about', scope: '#reports', name: /^Donate$/, href: '/en/get-involved/donate'},
   {page: '/en', name: 'Open the contact page', href: '/en/contact'},
 ];
 

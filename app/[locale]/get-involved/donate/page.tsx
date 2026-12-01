@@ -14,6 +14,8 @@ import {getDonatePage} from '@/lib/content/pages';
 import {assertLocale} from '@/lib/i18n/locale';
 import {buildPageMetadata} from '@/lib/i18n/metadata';
 import {cidAttrs} from '@/lib/utils/cid';
+import {CtaPanel} from '@/components/sections/CtaPanel';
+import {getSiteSettings} from '@/lib/content/site';
 
 export async function generateMetadata({params}: PageProps<'/[locale]/get-involved/donate'>): Promise<Metadata> {
   const locale = assertLocale((await params).locale);
@@ -29,6 +31,7 @@ export async function generateMetadata({params}: PageProps<'/[locale]/get-involv
 
 export default async function DonatePage({params}: PageProps<'/[locale]/get-involved/donate'>) {
   const locale = assertLocale((await params).locale);
+  const settings = await getSiteSettings(locale);
   const [page, tiers, faqs, format] = await Promise.all([
     getDonatePage(locale),
     getDonationTiers(locale),
@@ -72,6 +75,8 @@ export default async function DonatePage({params}: PageProps<'/[locale]/get-invo
       </Section>
 
       <FAQSection intro={page.faq} faqs={faqs} cid="DON-06" />
+
+      <CtaPanel id="prefooter" block={settings.preFooterCta} cid="GLB-03" />
     </>
   );
 }

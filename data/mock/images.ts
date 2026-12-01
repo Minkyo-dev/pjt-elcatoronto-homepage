@@ -188,3 +188,19 @@ export const designImages = {
     alt: {en: 'Volunteers working together at a community workshop', ko: '커뮤니티 워크숍에서 함께 작업하는 봉사자들'},
   },
 } satisfies Record<string, ImageAsset>;
+
+/** Images exported from the Figma About design (public/images/about). */
+export const aboutDesignImages = {
+  heroCareerConversation: {
+    url: '/images/about/hero-career-conversation.jpg',
+    width: 1584,
+    height: 672,
+    alt: {en: 'A mentor and mentees talking around a table', ko: '테이블에 둘러앉아 이야기하는 멘토와 멘티들'},
+  },
+  heroCommunityCollaboration: {
+    url: '/images/about/hero-community-collaboration.jpg',
+    width: 1376,
+    height: 768,
+    alt: {en: 'Community members working together at a shared table', ko: '공용 테이블에서 함께 작업하는 커뮤니티 구성원들'},
+  },
+} satisfies Record<string, ImageAsset>;

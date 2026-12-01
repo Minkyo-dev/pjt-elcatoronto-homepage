@@ -7,6 +7,8 @@ import {getReportsPage} from '@/lib/content/pages';
 import {getReports} from '@/lib/content/reports';
 import {assertLocale} from '@/lib/i18n/locale';
 import {buildPageMetadata} from '@/lib/i18n/metadata';
+import {CtaPanel} from '@/components/sections/CtaPanel';
+import {getSiteSettings} from '@/lib/content/site';
 
 export async function generateMetadata({params}: PageProps<'/[locale]/about/reports'>): Promise<Metadata> {
   const locale = assertLocale((await params).locale);
@@ -16,6 +18,7 @@ export async function generateMetadata({params}: PageProps<'/[locale]/about/repo
 
 export default async function ReportsPage({params}: PageProps<'/[locale]/about/reports'>) {
   const locale = assertLocale((await params).locale);
+  const settings = await getSiteSettings(locale);
   const [page, reports, t] = await Promise.all([getReportsPage(locale), getReports(locale), getTranslations('Reports')]);
 
   return (
@@ -27,6 +30,8 @@ export default async function ReportsPage({params}: PageProps<'/[locale]/about/r
         </h2>
         <ReportsTabs reports={reports} cid="RPT-02" />
       </Section>
+
+      <CtaPanel id="prefooter" block={settings.preFooterCta} cid="GLB-03" />
     </>
   );
 }

@@ -58,18 +58,14 @@ export type HomePage = Resolved<HomePageDoc>;
 export type AboutPageDoc = DocBase & {
   _type: 'aboutPage';
   seo: Seo;
-  hero: PageHero;
-  purpose: SectionIntro & {body: Localized};
-  values: SectionIntro;
-  missionVision: Flags & {
-    mission: {title: Localized; body: Localized};
-    vision: {title: Localized; body: Localized};
-  };
+  /** `images`: the hero photo pair (wide, then tall). */
+  hero: PageHero & {images: ImageAsset[]};
+  purpose: {title: Localized; body: Localized};
+  /** Vision and mission cards, in display order. */
+  missionVision: Card[];
   story: SectionIntro;
-  impact: SectionIntro & Flags & {cases: Card[]};
   team: SectionIntro;
-  reportsTeaser: SectionIntro & {cta: Cta};
-  faq: SectionIntro;
+  /** Closing green panel (reports). */
   cta: CtaBlock;
 };
 export type AboutPage = Resolved<AboutPageDoc>;

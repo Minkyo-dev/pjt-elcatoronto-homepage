@@ -60,7 +60,7 @@ ID는 소스에 문자열로 들어 있습니다. `grep -rn "HOM-03" app compone
 | GLB-02 | Dialog | 모바일 메뉴 드로어 |
 | GLB-02-01 | MobileNavLinks | 드로어 메뉴 링크 |
 | GLB-02-02 | MobileNavActions | 드로어 하단 언어 전환 + Donate |
-| GLB-03 | PreFooterCTA | 푸터 위 그린 CTA 패널 |
+| GLB-03 | CtaPanel | 페이지 마지막의 사이트 공용 그린 CTA 패널 (`#prefooter`). 각 페이지가 렌더하고, About처럼 자체 CTA가 있으면 대신 그것을 쓴다 |
 | GLB-03-01 | CTAText | CTA 제목·본문 |
 | GLB-03-02 | CTAButtons | CTA 버튼 그룹 |
 | GLB-03-03 | CTAIllustration | CTA 일러스트 (데스크톱만) |
@@ -117,48 +117,28 @@ Figma `Home · Desktop · 1440` (`26:30`) 기준. HOM-02, HOM-06, HOM-07, HOM-11
 
 ## ABT — About ELCA `/about`
 
+Figma `About ELCA · Desktop · 1440` (`41:2809`) 기준. ABT-03, ABT-05, ABT-07, ABT-08은 새 디자인에서 섹션이 빠져 비어 있다(D37).
+
 | ID | 컴포넌트 | 설명 |
 |---|---|---|
-| ABT-01 | Hero | 히어로 (typography) |
-| ABT-01-01 | Eyebrow | 아이브로우 |
-| ABT-01-02 | HeroTitle | 페이지 제목 (h1) |
-| ABT-01-03 | HeroBody | 히어로 본문 |
-| ABT-01-04 | HeroCTAs | CTA 버튼 그룹 |
-| ABT-02 | Section | 목적 & 가치 |
-| ABT-02-01 | SectionHeading | 섹션 제목 |
-| ABT-02-02 | PurposeBody | 목적 설명 문단 |
-| ABT-02-03 | ValuesEyebrow | 핵심 가치 라벨 |
-| ABT-02-04 | CardGrid | 핵심 가치 카드 그리드 |
-| ABT-02-04a | Card | 가치 카드 |
-| ABT-03 | Section | 미션 & 비전 |
-| ABT-03-01 | MissionVisionGrid | 미션·비전 2단 그리드 |
-| ABT-03-01a | MissionVisionCard | 미션 카드 / 비전 카드 |
-| ABT-03-02 | FlagBadges | 플래그 배지 |
+| ABT-01 | SplitHero | 다크 히어로 (헤더 아래까지 확장) |
+| ABT-01-01 | HeroCopy | 아이브로우·제목(h1)·본문·Get Involved 버튼 |
+| ABT-01-02 | HeroPhotos | 사진 2장 (가로형, 세로형) |
+| ABT-02 | Section | 목적 + 비전·미션 |
+| ABT-02-01 | SplitIntro | 제목(Why We Exist) + 소개 단락 |
+| ABT-02-02 | CardGrid | 비전·미션 카드 그리드 (외곽선) |
+| ABT-02-02a | Card | 비전 카드 / 미션 카드 |
 | ABT-04 | Section | 연혁 (Our Story) |
 | ABT-04-01 | SectionHeading | 섹션 제목 |
-| ABT-04-02 | HistoryTimeline | 연혁 타임라인 |
-| ABT-04-02a | HistoryEntry | 연혁 항목 |
-| ABT-05 | Section | 임팩트 |
-| ABT-05-01 | SectionHeading | 섹션 제목 |
-| ABT-05-02 | StatGrid | 통계 그리드 |
-| ABT-05-02a | Stat | 통계 항목 |
-| ABT-05-03 | CardGrid | 사례 카드 그리드 |
-| ABT-05-03a | Card | 사례 카드 |
-| ABT-05-04 | FlagBadges | 플래그 배지 |
+| ABT-04-02 | HistoryTimeline | 연혁 표 |
+| ABT-04-02a | HistoryEntry | 연혁 행 |
 | ABT-06 | Section | 리더십 & 팀 |
 | ABT-06-01 | SectionHeading | 섹션 제목 |
 | ABT-06-02 | TeamGrid | 팀원 그리드 |
-| ABT-06-02a | TeamCard | 팀원 카드 |
-| ABT-07 | Section | 보고서 티저 |
-| ABT-07-01 | SectionHeading | 섹션 제목 |
-| ABT-07-02 | Button | View Reports 버튼 |
-| ABT-08 | FAQSection | Q&A |
-| ABT-08-01 | SectionHeading | Q&A 제목 |
-| ABT-08-02 | Accordion | Q&A 아코디언 |
-| ABT-08-02a | AccordionItem | Q&A 항목 |
-| ABT-09 | CTASection | 하단 CTA |
+| ABT-06-02a | TeamCard | 팀원 사진 카드 (사진 없으면 이니셜) |
+| ABT-09 | CtaPanel | 재무 보고서 그린 CTA 패널 (사이트 공용 CTA 대신) |
 | ABT-09-01 | CTAText | CTA 제목·본문 |
-| ABT-09-02 | CTAButtons | CTA 버튼 그룹 |
+| ABT-09-02 | CTAButtons | CTA 버튼 그룹| ABT-09-02 | CTAButtons | CTA 버튼 그룹 |
 
 ## RPT — Reports `/about/reports`
 

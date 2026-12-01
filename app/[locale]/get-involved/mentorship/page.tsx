@@ -18,6 +18,8 @@ import {getTestimonials} from '@/lib/content/testimonials';
 import {assertLocale} from '@/lib/i18n/locale';
 import {buildPageMetadata} from '@/lib/i18n/metadata';
 import {cidAttrs} from '@/lib/utils/cid';
+import {CtaPanel} from '@/components/sections/CtaPanel';
+import {getSiteSettings} from '@/lib/content/site';
 
 export async function generateMetadata({params}: PageProps<'/[locale]/get-involved/mentorship'>): Promise<Metadata> {
   const locale = assertLocale((await params).locale);
@@ -33,6 +35,7 @@ export async function generateMetadata({params}: PageProps<'/[locale]/get-involv
 
 export default async function MentorshipPage({params}: PageProps<'/[locale]/get-involved/mentorship'>) {
   const locale = assertLocale((await params).locale);
+  const settings = await getSiteSettings(locale);
   const [page, stories, faqs, t] = await Promise.all([
     getMentorshipPage(locale),
     getTestimonials(locale, {authorType: 'mentee'}),
@@ -112,7 +115,7 @@ export default async function MentorshipPage({params}: PageProps<'/[locale]/get-
       <Section id="apply" labelledBy="apply-title" tone="surface" cid="MSP-09">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <SectionHeading id="apply-title" eyebrow={page.apply.eyebrow} title={page.apply.title} intro={page.apply.body} spacing="sm" cid="MSP-09-01" />
+            <SectionHeading id="apply-title" eyebrow={page.apply.eyebrow} title={page.apply.title} intro={page.apply.body} spacing={24} cid="MSP-09-01" />
             <dl className="grid gap-4 sm:grid-cols-2" {...cidAttrs('MSP-09-02', 'ApplyKeyDates')}>
               <div className="rounded-card border border-border bg-background p-5" {...cidAttrs('MSP-09-02a', 'ApplyKeyDate')}>
                 <dt className="text-sm text-muted">{t('nextCohort')}</dt>
@@ -134,6 +137,8 @@ export default async function MentorshipPage({params}: PageProps<'/[locale]/get-
       </Section>
 
       <FAQSection intro={page.faq} faqs={faqs} cid="MSP-10" />
+
+      <CtaPanel id="prefooter" block={settings.preFooterCta} cid="GLB-03" />
     </>
   );
 }

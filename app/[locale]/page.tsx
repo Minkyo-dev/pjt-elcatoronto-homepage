@@ -15,6 +15,8 @@ import {getStats} from '@/lib/content/stats';
 import {getTestimonials} from '@/lib/content/testimonials';
 import {assertLocale} from '@/lib/i18n/locale';
 import {buildPageMetadata} from '@/lib/i18n/metadata';
+import {CtaPanel} from '@/components/sections/CtaPanel';
+import {getSiteSettings} from '@/lib/content/site';
 
 export async function generateMetadata({params}: PageProps<'/[locale]'>): Promise<Metadata> {
   const locale = assertLocale((await params).locale);
@@ -31,11 +33,12 @@ export async function generateMetadata({params}: PageProps<'/[locale]'>): Promis
 /** Figma "Home · Desktop · 1440" (26:30). Stats and testimonials come from Sanity, the hero's event slide from Sanity events. */
 export default async function HomePage({params}: PageProps<'/[locale]'>) {
   const locale = assertLocale((await params).locale);
-  const [page, stats, testimonials, faqs] = await Promise.all([
+  const [page, stats, testimonials, faqs, settings] = await Promise.all([
     getHomePage(locale),
     getStats(locale, 'home'),
     getTestimonials(locale),
     getFaqs(locale, 'home'),
+    getSiteSettings(locale),
   ]);
 
   return (
@@ -43,11 +46,11 @@ export default async function HomePage({params}: PageProps<'/[locale]'>) {
       <h1 className="sr-only">{page.seo.title}</h1>
       <HeroCarousel slides={page.heroSlides} cid="HOM-01" />
 
-      <Section id="purpose" labelledBy="purpose-title" space="xl" cid="HOM-03">
+      <Section id="purpose" labelledBy="purpose-title" space={135} cid="HOM-03">
         <MediaFeature id="purpose-title" title={page.purpose.title} body={page.purpose.body} image={page.purpose.image} cid="HOM-03-01" />
       </Section>
 
-      <Section id="impact" labelledBy="impact-title" space="lg" cid="HOM-04">
+      <Section id="impact" labelledBy="impact-title" space={115} cid="HOM-04">
         <SectionHeading id="impact-title" title={page.impact.title} align="center" cid="HOM-04-01" />
         <StatGrid stats={stats} icons={['statPeople', 'statGrowth', 'statLocation', 'statHeart']} cid="HOM-04-02" />
       </Section>
@@ -57,7 +60,7 @@ export default async function HomePage({params}: PageProps<'/[locale]'>) {
           id="mentorship-preview-title"
           title={page.mentorshipPreview.title}
           intro={page.mentorshipPreview.intro}
-          spacing="sm"
+          spacing={24}
           cid="HOM-05-01"
           action={
             <Button href={page.mentorshipPreview.cta.href} variant="secondary" cid="HOM-05-02">
@@ -65,7 +68,7 @@ export default async function HomePage({params}: PageProps<'/[locale]'>) {
             </Button>
           }
         />
-        <CardGrid cards={page.mentorshipPreview.items} columns={3} iconAsset="calendar" cid="HOM-05-04" />
+        <CardGrid cards={page.mentorshipPreview.items} columns={3} icons={['calendar']} cid="HOM-05-04" />
       </Section>
 
       <Section id="testimonials" labelledBy="testimonials-title" cid="HOM-08">
@@ -73,12 +76,14 @@ export default async function HomePage({params}: PageProps<'/[locale]'>) {
         <TestimonialScroller testimonials={testimonials} label={page.testimonials.title} controls="sides" cid="HOM-08-02" />
       </Section>
 
-      <Section id="get-involved" labelledBy="get-involved-title" space="sm" cid="HOM-09">
-        <SectionHeading id="get-involved-title" title={page.getInvolved.title} align="center" spacing="sm" cid="HOM-09-01" />
+      <Section id="get-involved" labelledBy="get-involved-title" space={40} cid="HOM-09">
+        <SectionHeading id="get-involved-title" title={page.getInvolved.title} align="center" spacing={24} cid="HOM-09-01" />
         <GetInvolvedCards cards={page.getInvolved.cards} cid="HOM-09-02" />
       </Section>
 
       <FAQSection intro={page.faq} faqs={faqs} cid="HOM-10" />
+
+      <CtaPanel id="prefooter" block={settings.preFooterCta} cid="GLB-03" />
     </>
   );
 }

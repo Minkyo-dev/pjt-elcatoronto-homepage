@@ -14,6 +14,7 @@ import {getSiteSettings} from '@/lib/content/site';
 import {assertLocale} from '@/lib/i18n/locale';
 import {buildPageMetadata} from '@/lib/i18n/metadata';
 import {cidAttrs} from '@/lib/utils/cid';
+import {CtaPanel} from '@/components/sections/CtaPanel';
 
 export async function generateMetadata({params}: PageProps<'/[locale]/contact'>): Promise<Metadata> {
   const locale = assertLocale((await params).locale);
@@ -85,7 +86,7 @@ export default async function ContactPage({params}: PageProps<'/[locale]/contact
       <Section id="contact-form" labelledBy="contact-form-title" cid="CON-03">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeading id="contact-form-title" eyebrow={page.form.eyebrow} title={page.form.title} intro={page.form.intro} spacing="none" cid="CON-03-01" />
+            <SectionHeading id="contact-form-title" eyebrow={page.form.eyebrow} title={page.form.title} intro={page.form.intro} spacing={0} cid="CON-03-01" />
           </div>
           <div className="lg:col-span-8">
             <ContactForm cid="CON-03-02" />
@@ -103,6 +104,8 @@ export default async function ContactPage({params}: PageProps<'/[locale]/contact
       </Section>
 
       <FAQSection intro={page.faq} faqs={faqs} cid="CON-05" />
+
+      <CtaPanel id="prefooter" block={settings.preFooterCta} cid="GLB-03" />
     </>
   );
 }

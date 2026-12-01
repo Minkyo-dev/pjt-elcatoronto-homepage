@@ -15,7 +15,7 @@ export function FAQSection({id = 'faq', intro, faqs, tone = 'default', cid}: FAQ
     <Section id={id} labelledBy={headingId} tone={tone} cid={cid}>
       <div className="flex flex-col gap-10 lg:flex-row">
         <div className="lg:w-92 lg:shrink-0 [&_h2]:max-w-60">
-          <SectionHeading id={headingId} eyebrow={intro.eyebrow} title={intro.title} intro={intro.intro} spacing="none" cid={subCid(cid, 1)} />
+          <SectionHeading id={headingId} eyebrow={intro.eyebrow} title={intro.title} intro={intro.intro} spacing={0} cid={subCid(cid, 1)} />
         </div>
         <Accordion
           className="flex-1"

@@ -48,7 +48,8 @@
 | `text-h2` | 40/46, -0.02em | 28 | 700 | 섹션 제목, Pre-footer 제목 |
 | `text-stat` | 48/58 | 40 | 800 | 통계 숫자, Footer 로고 |
 | `text-card-title` | 28/34 | 24 | 400 | Get involved 카드 제목 |
-| `text-h3` | 24/29 | 24 | 700 | 일반 카드 제목 |
+| `text-h3` | 24/29 | 24 | 700 / 400 | 카드 제목, 연혁 제목, 팀 이름. 외곽선 카드 제목은 400 + `tracking-card`(-0.02em) |
+| `text-year` | 30/30 | 30 | 600 | 연혁 연도 |
 | `text-lead` | 18/28 | 18 | 400 | Hero 본문, 소개 단락, 후기 인용 |
 | `text-base` | 16/24 | 16 | 400 | 본문, 섹션 intro |
 | `text-sm` | 14/20 | 14 | 500–600 | 버튼, 내비, 라벨, FAQ |
@@ -63,10 +64,10 @@
 |---|---|
 | 콘텐츠 폭 | 1440 화면에서 1184px. `container-page`(최대 1280, 좌우 20/32/48px) |
 | Header | 위 16px, 높이 64px, 폭은 컨테이너 + 좌우 16px(1216px). 흐름에서 80px(`h-header`) 차지 |
-| 섹션 세로 패딩 | `Section space`: `sm` 40 · `md` 96(기본) · `lg` 115 · `xl` 135 (데스크톱 기준, 모바일은 축소) |
-| 제목 → 내용 간격 | `SectionHeading spacing`: `md` 40(기본) · `sm` 24 · `none` 0 |
+| 섹션 세로 패딩 | `Section space`(위·아래)와 `spaceBottom`(아래만 다를 때): 40 · 48 · 64 · 96(기본) · 115 · 135. 값은 Figma 데스크톱 px이고 모바일은 축소된다. Figma 프레임이 고정 높이면 남는 아래 여백을 `spaceBottom`으로 맞춘다 |
+| 제목 → 내용 간격 | `SectionHeading spacing`: 40(기본) · 32 · 24 · 0 |
 | 카드 간격 | 24px (`gap-6`) |
-| radius | 버튼 pill(`rounded-button`) · 카드 25px(`rounded-card`) · 큰 카드 28px(`rounded-card-lg`) · 패널 24px(`rounded-panel`) · 이미지 8px(`rounded-media`) · 드롭다운 16px(`rounded-menu`) |
+| radius | 버튼 pill(`rounded-button`) · 카드 25px(`rounded-card`) · 큰 카드·Hero 사진 28px(`rounded-card-lg`) · 팀 사진 카드 20px(`rounded-portrait`) · 패널 24px(`rounded-panel`) · 이미지 8px(`rounded-media`) · 드롭다운 16px(`rounded-menu`) |
 | 그림자 | `shadow-float` 하나만. Header, 드롭다운, 플로팅 버튼에 쓴다 |
 | 외곽선 | 강조 카드는 1px `ink-strong`. 그 외 카드는 외곽선과 배경 없이 흰 바탕에 놓인다 |
 
@@ -79,8 +80,8 @@
 | 위치 | 역할 | 규칙 |
 |---|---|---|
 | `components/ui` | 프리미티브 (Button, Card, AssetIcon, ArrowCircle, Accordion, Avatar, Input, Scroller, ImageFrame, RichText 등) | 시각 값을 가질 수 있는 유일한 컴포넌트 폴더. `[1.375rem]` 같은 임의값도 여기서만 허용한다 |
-| `components/layout` | Header, Footer, PreFooterCta, Section, Container, Logo, 내비게이션 | 모든 페이지 공용. `app/[locale]/layout.tsx`에서 한 번만 렌더 |
-| `components/sections` | 여러 페이지에서 쓰는 섹션 블록 (SectionHeading, MediaFeature, CardGrid, StatGrid, TestimonialScroller, GetInvolvedCards, FAQSection 등) | 도메인 View 타입을 props로 받는다. 토큰 유틸리티만 쓴다 |
+| `components/layout` | Header, Footer, Section, Container, Logo, 내비게이션 | 모든 페이지 공용. `app/[locale]/layout.tsx`에서 한 번만 렌더 |
+| `components/sections` | 여러 페이지에서 쓰는 섹션 블록 (SectionHeading, SplitHero, SplitIntro, MediaFeature, CardGrid, StatGrid, HistoryTimeline, TeamGrid, TestimonialScroller, GetInvolvedCards, FAQSection, CtaPanel 등) | 도메인 View 타입을 props로 받는다. 토큰 유틸리티만 쓴다 |
 | `components/pages/<page>` | 한 페이지에서만 쓰는 블록 (예: HeroCarousel) | 두 번째 페이지에서 필요해지면 `sections`로 올린다 |
 | `app/[locale]/**/page.tsx` | 데이터 조회 + 섹션 조립 | 스타일 클래스는 최소화하고 컴포넌트 props로 표현한다 |
 
@@ -89,7 +90,8 @@
 | 컴포넌트 | 시안 대응 | 사용법 |
 |---|---|---|
 | `Button` | Button / Unified | `variant`: `primary`(어두움) · `secondary`(흰 바탕 + 외곽선) · `accent`(그린) · `inverse` · `on-dark` · `ghost`. 높이 44, 좌우 20, 14px 600, pill. 내부 경로는 locale Link로 자동 처리 |
-| `Card` | 카드 표면 | `outlined`, `size="md"`(25px, p-24) / `"lg"`(28px, 패딩 없음, 미디어 클리핑) |
+| `Card` | 카드 표면 | `outlined`, `size="md"`(25px) / `"lg"`(28px, 패딩 없음, 미디어 클리핑), `padding="md"`(24) / `"lg"`(36×32) |
+| `ImageFrame` | 고정 비율 이미지 | `ratio`, `radius`(`media` 8 · `card-lg` 28 · `none`) |
 | `AssetIcon` | Figma에서 내보낸 아이콘 | `public/icons/*.svg`를 `ICON_ASSETS`에 등록하고 이름으로 쓴다. 다시 그리지 않는다 |
 | `ArrowCircle` | 카드 우상단 `›` 원형 | 카드 전체가 링크일 때 쓰는 장식 |
 | `Accordion` | FAQ | `<details>` 기반. 위·아래 `ink-strong` 구분선, +/− 아이콘 |
@@ -97,7 +99,20 @@
 | `Input variant="underline-dark"` | Footer 뉴스레터 | 어두운 배경의 밑줄 입력창 |
 | `Scroller controls="sides"` | 후기 가로 스크롤 (HOM-08-02) | 스크롤바를 숨기고 목록 좌우 가장자리 가운데에 이동 버튼(44px 원, `shadow-float`)을 둔다. 끝에 닿은 쪽 버튼은 숨기고 focus는 반대쪽 버튼으로 옮긴다. 기본값 `"top"`은 목록 위 우측 버튼 + 스크롤바 |
 
-### 3.2 클래스 충돌 금지
+### 3.2 섹션 블록
+
+| 컴포넌트 | 시안 대응 | 사용법 |
+|---|---|---|
+| `SplitHero` | ABT-01 | 다크 Hero(헤더 아래까지 확장) + 사진 2장. 페이지의 h1 |
+| `SplitIntro` | ABT-02 상단 | 제목 왼쪽(500) + 단락 오른쪽 |
+| `MediaFeature` | HOM-03 | 16:9 이미지 + 제목·단락 |
+| `CardGrid` | HOM-05, ABT-02 | `variant`: `plain`(외곽선 없음) / `outlined`(외곽선, 18px 본문). `icons`는 카드 순서대로 붙는 Figma 아이콘 |
+| `StatGrid` | HOM-04 | 아이콘·라벨·숫자. `icons`는 순서대로 |
+| `HistoryTimeline` | ABT-04 | 연도 열 + 제목·설명, 행 구분선 |
+| `TeamGrid` | ABT-06 | 사진 카드. 사진이 없으면 이니셜 |
+| `CtaPanel` | GLB-03, ABT-09 | 페이지 마지막 그린 패널. **푸터가 아니라 각 페이지가 렌더한다.** 기본은 `siteSettings.preFooterCta`(`id="prefooter"`, `cid="GLB-03"`). 페이지 전용 CTA가 있으면 그것으로 바꾸고, 버튼 색은 `variants`로 정한다 |
+
+### 3.3 클래스 충돌 금지
 
 `lib/utils/cn.ts`는 클래스를 이어 붙이기만 하고 **충돌을 병합하지 않는다.** 컴포넌트의 기본 클래스와 같은 속성(margin, display, font-size, color)을 `className`으로 덮어쓰면 CSS 순서에 따라 무시될 수 있다.
 
@@ -143,9 +158,10 @@
 
 | 화면 | 상태 |
 |---|---|
-| Header (GLB-01/02), Footer (GLB-03/04/05), Floating (GLB-06 색상만) | ✅ 새 디자인 |
+| Header (GLB-01/02), Footer (GLB-04/05), CtaPanel (GLB-03), Floating (GLB-06 색상만) | ✅ 새 디자인 |
 | Home `/` | ✅ 시안 `26:30` |
-| About, Reports, Mentorship, Mentors, Donate, Events & News, 상세, Contact | ⏳ 레이아웃은 이전 그대로이고 새 토큰 색·서체·radius만 적용됨 |
+| About `/about` | ✅ 시안 `41:2809` |
+| Reports, Mentorship, Mentors, Donate, Events & News, 상세, Contact | ⏳ 레이아웃은 이전 그대로이고 새 토큰 색·서체·radius만 적용됨. 마지막에 공용 CtaPanel(GLB-03) |
 
 ## 9. 페이지 전환 체크리스트
 

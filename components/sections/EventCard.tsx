@@ -17,7 +17,7 @@ export function EventCard({event, cid}: {event: EventItem; cid?: string}) {
   const format = useFormatter();
   return (
     <article className={cardClass} {...cidAttrs(cid, 'EventCard')}>
-      <ImageFrame image={event.coverImage} ratio="3/2" sizes={cardImageSizes} rounded={false} />
+      <ImageFrame image={event.coverImage} ratio="3/2" sizes={cardImageSizes} radius="none" />
       <div className="flex flex-1 flex-col gap-3 p-6">
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="category">{t(`categories.${event.kind === 'workshop' ? 'workshops' : 'events'}`)}</Badge>
