@@ -27,6 +27,7 @@ export function TeamGrid({members, cid}: {members: TeamMember[]; cid?: string}) 
           <div className="absolute inset-x-6 bottom-6 flex flex-col gap-1.5">
             <h3 className="text-h3 font-bold">{member.name}</h3>
             <p>{member.title}</p>
+            {member.affiliation ? <p>{member.affiliation}</p> : null}
           </div>
         </li>
       ))}

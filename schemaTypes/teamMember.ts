@@ -22,6 +22,13 @@ export const teamMember = defineType({
       validation: localizedRules(true),
     }),
     defineField({
+      name: 'affiliation',
+      title: '소속 (Affiliation)',
+      description: '회사나 기관. 카드에서 직책 아래에 표시됩니다. 예: "OTI Lumionics"',
+      type: 'localeString',
+      validation: localizedRules(false),
+    }),
+    defineField({
       name: 'bio',
       title: '소개 (Bio)',
       type: 'localeText',
@@ -30,7 +37,7 @@ export const teamMember = defineType({
     defineField({
       name: 'photo',
       title: '사진 (Photo)',
-      description: '정사각형으로 잘려 표시됩니다. 없으면 이니셜이 표시됩니다.',
+      description: '가로가 조금 긴 카드(379×360)에 가운데 기준으로 잘려 표시됩니다. 얼굴이 사진 가운데에 오는 정사각형 사진을 권장합니다. 없으면 이니셜이 표시됩니다.',
       type: 'image',
       options: {hotspot: true},
     }),

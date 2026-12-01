@@ -138,21 +138,19 @@ Figma `About ELCA · Desktop · 1440` (`41:2809`) 기준. ABT-03, ABT-05, ABT-07
 | ABT-06-02a | TeamCard | 팀원 사진 카드 (사진 없으면 이니셜) |
 | ABT-09 | CtaPanel | 재무 보고서 그린 CTA 패널 (사이트 공용 CTA 대신) |
 | ABT-09-01 | CTAText | CTA 제목·본문 |
-| ABT-09-02 | CTAButtons | CTA 버튼 그룹| ABT-09-02 | CTAButtons | CTA 버튼 그룹 |
+| ABT-09-02 | CTAButtons | CTA 버튼 그룹 |
 
 ## RPT — Reports `/about/reports`
 
 | ID | 컴포넌트 | 설명 |
 |---|---|---|
-| RPT-01 | Hero | 히어로 (typography) |
-| RPT-01-01 | Eyebrow | 아이브로우 |
-| RPT-01-02 | HeroTitle | 페이지 제목 (h1) |
-| RPT-01-03 | HeroBody | 히어로 본문 |
-| RPT-01-04 | HeroCTAs | CTA 버튼 그룹 (있을 때만) |
+| RPT-01 | SplitHero | 다크 히어로 (사진 없음) |
+| RPT-01-01 | HeroCopy | 아이브로우·제목(h1)·본문 |
 | RPT-02 | Section | 보고서 목록 |
 | RPT-02-01 | Tabs | 재무/연간 보고서 탭 (탭 + 패널 전체) |
 | RPT-02-02 | ReportList / EmptyState | 보고서 목록, 결과가 없으면 빈 상태 |
-| RPT-02-02a | ReportRow | 보고서 행 (연도·제목·요약·파일 버튼) |
+| RPT-02-02a | ReportRow | 보고서 행 (연도·제목·요약·View PDF 버튼) |
+| GLB-03 | CtaPanel | 사이트 공용 CTA |
 
 ## MSP — Mentorship `/get-involved/mentorship`
 

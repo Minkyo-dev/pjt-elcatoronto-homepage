@@ -25,6 +25,8 @@ const ICON_ASSETS = {
   // About ABT-02 icon tiles, exported with their tile area (white background).
   vision: {src: '/icons/vision.svg', width: 56, height: 56},
   mission: {src: '/icons/mission.svg', width: 46, height: 48},
+  // Reports RPT-02 "View PDF" (stroke recoloured from the legacy navy to ink).
+  file: {src: '/icons/file.svg', width: 16, height: 16},
 } satisfies Record<string, IconAsset>;
 
 export type AssetIconName = keyof typeof ICON_ASSETS;

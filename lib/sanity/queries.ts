@@ -113,6 +113,7 @@ export const TEAM_QUERY = defineQuery(`*[_type == "teamMember"] | order(coalesce
   _type,
   name{en, ko},
   title{en, ko},
+  affiliation{en, ko},
   bio{en, ko},
   "photo": photo${PLAIN_IMAGE},
   "order": coalesce(order, 999999),

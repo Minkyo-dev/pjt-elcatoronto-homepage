@@ -204,3 +204,20 @@ export const aboutDesignImages = {
     alt: {en: 'Community members working together at a shared table', ko: '공용 테이블에서 함께 작업하는 커뮤니티 구성원들'},
   },
 } satisfies Record<string, ImageAsset>;
+
+// Placeholder portraits from the Figma About design (ABT-06). TeamGrid renders them decoratively next to the name.
+const teamPhoto = (file: string, en: string, ko: string): ImageAsset => ({
+  url: `/images/about/team-${file}.jpg`,
+  width: 1024,
+  height: 1024,
+  alt: {en: `Portrait of ${en}`, ko: `${ko} 프로필 사진`},
+});
+
+export const teamPhotos = {
+  allenChung: teamPhoto('allen-chung', 'Allen Chung', '알렌정'),
+  jackieHa: teamPhoto('jackie-ha', 'Jackie Ha', '하태웅'),
+  peterKim: teamPhoto('peter-kim', 'Peter Kim', '김도연'),
+  claireHyun: teamPhoto('claire-hyun', 'Claire Hyun', '현은주'),
+  steveKim: teamPhoto('steve-kim', 'Steve Kim', '김영상'),
+  suYunLee: teamPhoto('su-yun-lee', 'Su Yun Lee', '이수연'),
+} satisfies Record<string, ImageAsset>;

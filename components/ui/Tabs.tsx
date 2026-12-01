@@ -44,7 +44,7 @@ export function Tabs({label, items, value, onValueChange, children, className, c
 
   return (
     <div className={className} {...cidAttrs(cid, 'Tabs')}>
-      <div role="tablist" aria-label={label} className="flex gap-1 overflow-x-auto border-b border-border">
+      <div role="tablist" aria-label={label} className="flex gap-1 overflow-x-auto border-b border-ink">
         {items.map((item, index) => {
           const selected = index === activeIndex;
           return (
@@ -63,7 +63,7 @@ export function Tabs({label, items, value, onValueChange, children, className, c
               onKeyDown={(event) => onKeyDown(event, index)}
               className={cn(
                 '-mb-px min-h-11 shrink-0 whitespace-nowrap border-b-2 px-4 text-sm font-semibold transition-colors duration-150',
-                selected ? 'border-secondary text-text' : 'border-transparent text-muted hover:text-text',
+                selected ? 'border-ink text-ink' : 'border-transparent text-ink-muted hover:text-ink',
               )}
             >
               {item.label}

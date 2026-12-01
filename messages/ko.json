@@ -201,7 +201,7 @@
     "tabsLabel": "보고서 종류",
     "financial": "재무제표",
     "annual": "연차 보고서",
-    "download": "PDF 다운로드",
+    "view": "PDF 보기",
     "unavailable": "샘플 — 파일 없음",
     "emptyTitle": "등록된 보고서가 없습니다"
   },

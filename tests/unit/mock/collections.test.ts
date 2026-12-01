@@ -34,7 +34,8 @@ describe('mock collections', () => {
     const images = findImages(collections);
     expect(images.length).toBeGreaterThan(20);
     for (const {path, value} of images) {
-      expect(value.url, path).toMatch(/^https:\/\/images\.unsplash\.com\//);
+      // Unsplash samples, or design-file images saved under public/images.
+      expect(value.url, path).toMatch(/^(https:\/\/images\.unsplash\.com\/|\/images\/)/);
       expect(value.width, path).toBeGreaterThan(0);
       expect(value.height, path).toBeGreaterThan(0);
       expect(isBlank(value.alt.en), path).toBe(false);
@@ -119,6 +120,6 @@ describe('other collections', () => {
     expect(coreValues).toHaveLength(4);
     expect(donationTiers.map((t) => t.amount)).toEqual([25, 50, 100, 250]);
     expect(stats.filter((s) => s.group === 'home')).toHaveLength(4);
-    expect(stats.filter((s) => s.group === 'about')).toHaveLength(4);
+    expect(stats.every((s) => s.group === 'home')).toBe(true);
   });
 });

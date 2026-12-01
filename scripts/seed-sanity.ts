@@ -9,9 +9,12 @@
  * Run without groups to see this list. Nothing is written unless at least one group is named.
  *
  * Seeded documents get fixed IDs and are replaced on every run, so Studio edits to *those* documents
- * are overwritten. Documents created in the Studio are never touched. Existing expertise tags are
- * reused by English name instead of being duplicated. Sample photos (Unsplash) are uploaded once.
+ * are overwritten, and retired seeded IDs (see RETIRED) are deleted. Documents created in the Studio
+ * are never touched. Existing expertise tags are reused by English name instead of being duplicated.
+ * Sample photos (Unsplash URLs, or design images under public/) are uploaded once.
  */
+import {readFile} from 'node:fs/promises';
+import {basename, join} from 'node:path';
 import {getCliClient} from 'sanity/cli';
 import {events} from '../data/mock/events';
 import {mentors} from '../data/mock/mentors';
@@ -36,6 +39,16 @@ const MENTOR_QUOTES: Record<string, string> = {
 };
 
 type Doc = {_id: string; _type: string; [key: string]: unknown};
+
+/**
+ * Seeded documents whose sample no longer exists in data/mock. They are deleted when their group runs,
+ * so the Studio does not keep showing them. Studio-created documents are never listed here.
+ */
+const RETIRED: Partial<Record<Group, string[]>> = {
+  // About design 2026 (D37): the timeline moved from 2022/2025 to 2021/2024, and About lost its stats.
+  history: ['history-2022', 'history-2025'],
+  stats: ['stat-about-cohorts', 'stat-about-mentees', 'stat-about-events', 'stat-about-scholarships'],
+};
 type Client = ReturnType<typeof getCliClient>;
 
 // IDs must not contain dots: Sanity treats dotted IDs as non-public paths.
@@ -53,6 +66,13 @@ function imageUploader(client: Client) {
       cache.set(
         url,
         (async () => {
+          // Design-file images live in public/ and are referenced by site path ('/images/about/…').
+          if (url.startsWith('/')) {
+            const asset = await client.assets.upload('image', await readFile(join(process.cwd(), 'public', url)), {
+              filename: basename(url),
+            });
+            return asset._id;
+          }
           const response = await fetch(url);
           if (!response.ok) throw new Error(`Download failed (${response.status}): ${url}`);
           const filename = `${new URL(url).pathname.split('/').pop() ?? 'image'}.jpg`;
@@ -209,7 +229,14 @@ async function buildDocs(group: Group, client: Client, image: ReturnType<typeof 
       }));
 
     case 'team':
-      return team.map(({_id, ...doc}) => ({...doc, _id: toId(_id)}));
+      // `photo` is a plain image field on teamMember (no localized alt): the card shows the name.
+      return Promise.all(
+        team.map(async ({_id, photo, ...doc}) => ({
+          ...doc,
+          _id: toId(_id),
+          photo: photo ? {_type: 'image', asset: (await image(photo)).asset} : undefined,
+        })),
+      );
 
     case 'reports':
       // Mock reports have no PDF; upload files in the Studio.
@@ -241,7 +268,9 @@ async function main() {
   for (const group of groups) {
     const docs = await buildDocs(group, client, image);
     for (const doc of docs) tx.createOrReplace(clean(doc));
-    counts.push(`${group}: ${docs.length}`);
+    const retired = RETIRED[group] ?? [];
+    for (const id of retired) tx.delete(id);
+    counts.push(`${group}: ${docs.length}${retired.length > 0 ? ` (−${retired.length} retired)` : ''}`);
   }
   await tx.commit();
   console.log(`Seeded into "${client.config().dataset}" — ${counts.join(', ')}`);

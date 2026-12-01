@@ -1,20 +1,23 @@
 'use client';
 
-import {Download, FileText} from 'lucide-react';
 import {useTranslations} from 'next-intl';
 import {useState} from 'react';
+import {AssetIcon} from '@/components/ui/AssetIcon';
 import {Button} from '@/components/ui/Button';
 import {EmptyState} from '@/components/ui/EmptyState';
-import {FlagBadges} from '@/components/ui/FlagBadges';
 import {Tabs} from '@/components/ui/Tabs';
 import {cidAttrs, itemCid, subCid} from '@/lib/utils/cid';
 import type {Report, ReportKind} from '@/types/misc';
 
-/** `cid` is the enclosing section's ID; the tabs and the report list are labelled as its components. */
+/**
+ * Figma "Reports / Type" (RPT-02): type tabs over outlined report rows with a "View PDF" action.
+ * `cid` is the enclosing section's ID; the tabs and the report list are labelled as its components.
+ */
 export function ReportsTabs({reports, cid}: {reports: Report[]; cid?: string}) {
   const t = useTranslations('Reports');
   const [kind, setKind] = useState<ReportKind>('financial');
   const visible = reports.filter((report) => report.kind === kind);
+  const fileIcon = <AssetIcon name="file" />;
 
   return (
     <Tabs
@@ -34,24 +37,24 @@ export function ReportsTabs({reports, cid}: {reports: Report[]; cid?: string}) {
           {visible.map((report) => (
             <li
               key={report._id}
-              className="flex flex-col gap-4 rounded-card border border-border bg-surface p-6 sm:flex-row sm:items-center sm:justify-between"
+              className="flex flex-col gap-4 rounded-media border border-ink bg-surface p-6 sm:flex-row sm:items-center sm:justify-between"
               {...cidAttrs(itemCid(subCid(cid, 2)), 'ReportRow')}
             >
               <div className="flex items-start gap-4">
-                <span className="font-heading text-h3 font-extrabold text-secondary">{report.year}</span>
-                <div>
-                  <h3 className="font-heading text-lg font-bold text-text">{report.title}</h3>
-                  {report.summary ? <p className="text-muted">{report.summary}</p> : null}
-                  <FlagBadges flags={report} className="mt-2" />
+                <span className="text-h3 font-extrabold text-ink">{report.year}</span>
+                <div className="flex max-w-170 flex-col gap-1">
+                  <h3 className="text-lead font-bold text-ink">{report.title}</h3>
+                  {report.summary ? <p className="text-ink-muted">{report.summary}</p> : null}
                 </div>
               </div>
               {report.file ? (
-                <Button href={report.file.url} variant="secondary" icon={<Download aria-hidden="true" className="size-4" />}>
-                  {t('download')}
+                <Button href={report.file.url} variant="secondary" shape="rounded" icon={fileIcon}>
+                  {t('view')}
                 </Button>
               ) : (
-                <Button variant="secondary" disabled icon={<FileText aria-hidden="true" className="size-4" />}>
-                  {t('unavailable')}
+                <Button variant="secondary" shape="rounded" disabled icon={fileIcon}>
+                  {t('view')}
+                  <span className="sr-only"> ({t('unavailable')})</span>
                 </Button>
               )}
             </li>

@@ -118,16 +118,16 @@ describe('mentorship page next cohort', () => {
 
 describe('about content from Sanity', () => {
   it('queries stats by group', async () => {
-    results.set(STATS_QUERY, [{_id: 's1', _type: 'stat', group: 'about', value: {en: '12', ko: null}, label: {en: 'Cohorts', ko: '기수'}, description: null, order: 1}]);
+    results.set(STATS_QUERY, [{_id: 's1', _type: 'stat', group: 'home', value: {en: '12', ko: null}, label: {en: 'Cohorts', ko: '기수'}, description: null, order: 1}]);
     const {getStats} = await import('@/lib/content/stats');
-    expect(await getStats('ko', 'about')).toEqual([expect.objectContaining({value: '12', label: '기수'})]);
-    expect(calls.find((call) => call.query === STATS_QUERY)?.params).toEqual({group: 'about'});
+    expect(await getStats('ko', 'home')).toEqual([expect.objectContaining({value: '12', label: '기수'})]);
+    expect(calls.find((call) => call.query === STATS_QUERY)?.params).toEqual({group: 'home'});
   });
 
   it('maps team photos, sponsor logos, history, and report files', async () => {
     results.set(TEAM_QUERY, [
-      {_id: 't1', _type: 'teamMember', name: {en: 'Eunji Park', ko: '박은지'}, title: {en: 'President', ko: '회장'}, bio: null, photo: {url: 'https://cdn.sanity.io/x.jpg', width: 400, height: 400}, order: 1},
-      {_id: 't2', _type: 'teamMember', name: {en: 'No Photo', ko: null}, title: {en: 'Lead', ko: null}, bio: null, photo: {url: null, width: null, height: null}, order: 2},
+      {_id: 't1', _type: 'teamMember', name: {en: 'Eunji Park', ko: '박은지'}, title: {en: 'President', ko: '회장'}, affiliation: {en: 'OTI Lumionics', ko: null}, bio: null, photo: {url: 'https://cdn.sanity.io/x.jpg', width: 400, height: 400}, order: 1},
+      {_id: 't2', _type: 'teamMember', name: {en: 'No Photo', ko: null}, title: {en: 'Lead', ko: null}, affiliation: null, bio: null, photo: {url: null, width: null, height: null}, order: 2},
     ]);
     results.set(SPONSORS_QUERY, [{_id: 'sp1', _type: 'sponsor', name: 'Cedar Trust', url: null, logo: {url: 'https://cdn.sanity.io/l.png', width: 300, height: 100}, order: 1}]);
     results.set(HISTORY_QUERY, [{_id: 'h1', _type: 'timelineEntry', group: 'history', year: 2019, title: {en: 'Founded', ko: '설립'}, body: null, order: 999999}]);
@@ -141,7 +141,9 @@ describe('about content from Sanity', () => {
     ]);
     const team = await getTeamMembers('ko');
     expect(team[0].photo).toEqual({url: 'https://cdn.sanity.io/x.jpg', width: 400, height: 400, alt: ''});
+    expect(team[0].affiliation).toBe('OTI Lumionics');
     expect(team[1].photo).toBeUndefined();
+    expect(team[1].affiliation).toBeUndefined();
     expect((await getSponsors('en'))[0].logo?.alt).toBe('Cedar Trust');
     expect((await getHistory('ko'))[0]).toMatchObject({year: 2019, title: '설립'});
     expect((await getReports('en'))[0].file).toBeUndefined();

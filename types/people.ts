@@ -4,6 +4,8 @@ export type TeamMemberDoc = DocBase & {
   _type: 'teamMember';
   name: Localized;
   title: Localized;
+  /** Company or organization, shown under the title. */
+  affiliation?: Localized;
   bio?: Localized;
   photo?: ImageAsset;
   order: number;

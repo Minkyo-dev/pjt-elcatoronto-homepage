@@ -28,7 +28,8 @@ export type HistoryEntryDoc = DocBase & {
 };
 export type HistoryEntry = Resolved<HistoryEntryDoc>;
 
-export type StatGroup = 'home' | 'about';
+/** Pages that show impact stats. About dropped its stats in the 2026 design (D37). */
+export type StatGroup = 'home';
 export type StatDoc = DocBase & {
   _type: 'stat';
   group: StatGroup;

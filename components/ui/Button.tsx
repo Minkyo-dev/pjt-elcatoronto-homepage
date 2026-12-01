@@ -9,6 +9,13 @@ import {cn} from '@/lib/utils/cn';
  */
 export type ButtonVariant = 'primary' | 'secondary' | 'accent' | 'ghost' | 'inverse' | 'on-dark';
 export type ButtonSize = 'md' | 'lg';
+/** `pill` is "Button / Unified"; `rounded` (6px) is the row action in Figma RPT-02. */
+export type ButtonShape = 'pill' | 'rounded';
+
+const shapeClasses: Record<ButtonShape, string> = {
+  pill: 'rounded-button',
+  rounded: 'rounded-control',
+};
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary: 'bg-ink text-on-dark hover:bg-ink-strong',
@@ -27,13 +34,15 @@ const sizeClasses: Record<ButtonSize, string> = {
 export function buttonClasses({
   variant = 'primary',
   size = 'md',
+  shape = 'pill',
   className,
-}: {variant?: ButtonVariant; size?: ButtonSize; className?: string} = {}): string {
+}: {variant?: ButtonVariant; size?: ButtonSize; shape?: ButtonShape; className?: string} = {}): string {
   return cn(
-    'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-button text-center font-semibold transition-colors duration-150',
+    'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap text-center font-semibold transition-colors duration-150',
     'disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
     variantClasses[variant],
     sizeClasses[size],
+    shapeClasses[shape],
     className,
   );
 }
@@ -45,6 +54,7 @@ export function isExternalHref(href: string): boolean {
 type BaseProps = {
   variant?: ButtonVariant;
   size?: ButtonSize;
+  shape?: ButtonShape;
   icon?: ReactNode;
   iconPosition?: 'start' | 'end';
   className?: string;
@@ -58,8 +68,8 @@ type LinkButtonProps = BaseProps & Omit<ComponentProps<'a'>, keyof BaseProps | '
 
 /** Renders a locale-aware Link for internal paths, <a> for anchors/mailto/external URLs, otherwise <button>. */
 export function Button(props: NativeButtonProps | LinkButtonProps) {
-  const {variant, size, icon, iconPosition = 'end', className, cid, children, ...rest} = props;
-  const classes = buttonClasses({variant, size, className});
+  const {variant, size, shape, icon, iconPosition = 'end', className, cid, children, ...rest} = props;
+  const classes = buttonClasses({variant, size, shape, className});
   const cidProps = cidAttrs(cid, 'Button');
   const content = (
     <>

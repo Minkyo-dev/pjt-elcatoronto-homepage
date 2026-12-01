@@ -67,7 +67,7 @@
 | 섹션 세로 패딩 | `Section space`(위·아래)와 `spaceBottom`(아래만 다를 때): 40 · 48 · 64 · 96(기본) · 115 · 135. 값은 Figma 데스크톱 px이고 모바일은 축소된다. Figma 프레임이 고정 높이면 남는 아래 여백을 `spaceBottom`으로 맞춘다 |
 | 제목 → 내용 간격 | `SectionHeading spacing`: 40(기본) · 32 · 24 · 0 |
 | 카드 간격 | 24px (`gap-6`) |
-| radius | 버튼 pill(`rounded-button`) · 카드 25px(`rounded-card`) · 큰 카드·Hero 사진 28px(`rounded-card-lg`) · 팀 사진 카드 20px(`rounded-portrait`) · 패널 24px(`rounded-panel`) · 이미지 8px(`rounded-media`) · 드롭다운 16px(`rounded-menu`) |
+| radius | 버튼 pill(`rounded-button`) · 행 안 버튼 6px(`rounded-control`) · 카드 25px(`rounded-card`) · 큰 카드·Hero 사진 28px(`rounded-card-lg`) · 팀 사진 카드 20px(`rounded-portrait`) · 패널 24px(`rounded-panel`) · 이미지 8px(`rounded-media`) · 드롭다운 16px(`rounded-menu`) |
 | 그림자 | `shadow-float` 하나만. Header, 드롭다운, 플로팅 버튼에 쓴다 |
 | 외곽선 | 강조 카드는 1px `ink-strong`. 그 외 카드는 외곽선과 배경 없이 흰 바탕에 놓인다 |
 
@@ -89,12 +89,13 @@
 
 | 컴포넌트 | 시안 대응 | 사용법 |
 |---|---|---|
-| `Button` | Button / Unified | `variant`: `primary`(어두움) · `secondary`(흰 바탕 + 외곽선) · `accent`(그린) · `inverse` · `on-dark` · `ghost`. 높이 44, 좌우 20, 14px 600, pill. 내부 경로는 locale Link로 자동 처리 |
+| `Button` | Button / Unified | `variant`: `primary`(어두움) · `secondary`(흰 바탕 + 외곽선) · `accent`(그린) · `inverse` · `on-dark` · `ghost`. 높이 44, 좌우 20, 14px 600. `shape`: `pill`(기본) · `rounded`(6px, 목록 행 안 버튼 RPT-02). 내부 경로는 locale Link로 자동 처리 |
 | `Card` | 카드 표면 | `outlined`, `size="md"`(25px) / `"lg"`(28px, 패딩 없음, 미디어 클리핑), `padding="md"`(24) / `"lg"`(36×32) |
 | `ImageFrame` | 고정 비율 이미지 | `ratio`, `radius`(`media` 8 · `card-lg` 28 · `none`) |
 | `AssetIcon` | Figma에서 내보낸 아이콘 | `public/icons/*.svg`를 `ICON_ASSETS`에 등록하고 이름으로 쓴다. 다시 그리지 않는다 |
 | `ArrowCircle` | 카드 우상단 `›` 원형 | 카드 전체가 링크일 때 쓰는 장식 |
 | `Accordion` | FAQ | `<details>` 기반. 위·아래 `ink-strong` 구분선, +/− 아이콘 |
+| `Tabs` | Reports / Type 탭 | 아래 `ink` 1px 구분선, 선택 탭은 `ink` 2px 밑줄 + `ink` 글자, 나머지는 `ink-muted`. 높이 44, 14px 600 |
 | `Avatar` | 이니셜 원 | `ink-strong` 배경 + 흰 이니셜, 48px |
 | `Input variant="underline-dark"` | Footer 뉴스레터 | 어두운 배경의 밑줄 입력창 |
 | `Scroller controls="sides"` | 후기 가로 스크롤 (HOM-08-02) | 스크롤바를 숨기고 목록 좌우 가장자리 가운데에 이동 버튼(44px 원, `shadow-float`)을 둔다. 끝에 닿은 쪽 버튼은 숨기고 focus는 반대쪽 버튼으로 옮긴다. 기본값 `"top"`은 목록 위 우측 버튼 + 스크롤바 |
@@ -103,7 +104,7 @@
 
 | 컴포넌트 | 시안 대응 | 사용법 |
 |---|---|---|
-| `SplitHero` | ABT-01 | 다크 Hero(헤더 아래까지 확장) + 사진 2장. 페이지의 h1 |
+| `SplitHero` | ABT-01, RPT-01 | 다크 Hero(헤더 아래까지 확장, 데스크톱 616px). `images`가 있으면 오른쪽에 사진 2장, 없으면 문구가 컨테이너 전체 폭. 페이지의 h1 |
 | `SplitIntro` | ABT-02 상단 | 제목 왼쪽(500) + 단락 오른쪽 |
 | `MediaFeature` | HOM-03 | 16:9 이미지 + 제목·단락 |
 | `CardGrid` | HOM-05, ABT-02 | `variant`: `plain`(외곽선 없음) / `outlined`(외곽선, 18px 본문). `icons`는 카드 순서대로 붙는 Figma 아이콘 |
@@ -161,7 +162,8 @@
 | Header (GLB-01/02), Footer (GLB-04/05), CtaPanel (GLB-03), Floating (GLB-06 색상만) | ✅ 새 디자인 |
 | Home `/` | ✅ 시안 `26:30` |
 | About `/about` | ✅ 시안 `41:2809` |
-| Reports, Mentorship, Mentors, Donate, Events & News, 상세, Contact | ⏳ 레이아웃은 이전 그대로이고 새 토큰 색·서체·radius만 적용됨. 마지막에 공용 CtaPanel(GLB-03) |
+| Reports `/about/reports` | ✅ 시안 `62:183` |
+| Mentorship, Mentors, Donate, Events & News, 상세, Contact | ⏳ 레이아웃은 이전 그대로이고 새 토큰 색·서체·radius만 적용됨. 마지막에 공용 CtaPanel(GLB-03) |
 
 ## 9. 페이지 전환 체크리스트
 

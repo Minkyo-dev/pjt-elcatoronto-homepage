@@ -46,7 +46,8 @@ test.describe('about page', () => {
 test.describe('reports page', () => {
   test('switches between financial statements and annual reports', async ({page}) => {
     await page.goto('/en/about/reports');
-    await expect(page.getByRole('heading', {level: 1, name: 'Reports & transparency'})).toBeVisible();
+    await expect(page.getByRole('heading', {level: 1, name: 'Reports & Transparency'})).toBeVisible();
+    expect((await page.locator('[data-cid="RPT-01"]').boundingBox())?.y).toBe(0);
     const panel = page.getByRole('tabpanel');
     await expect(panel.getByRole('heading', {level: 3})).toHaveText(['2025 Financial Statements', '2024 Financial Statements']);
 
@@ -58,8 +59,9 @@ test.describe('reports page', () => {
 
   test('marks sample files as unavailable', async ({page}) => {
     await page.goto('/en/about/reports');
-    const buttons = page.getByRole('tabpanel').getByRole('button', {name: 'Sample — file not available'});
+    const buttons = page.getByRole('tabpanel').getByRole('button', {name: 'View PDF (Sample — file not available)'});
     await expect(buttons).toHaveCount(2);
     await expect(buttons.first()).toBeDisabled();
+    await expect(page.getByRole('tabpanel').getByText('Sample', {exact: true})).toHaveCount(0);
   });
 });

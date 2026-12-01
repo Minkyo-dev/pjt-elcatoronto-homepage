@@ -9,10 +9,10 @@ export const reportsPage: ReportsPageDoc = {
   },
   hero: {
     eyebrow: {en: 'About ELCA', ko: 'ELCA 소개'},
-    title: {en: 'Reports & transparency', ko: '보고서와 투명성'},
+    title: {en: 'Reports & Transparency', ko: '보고서와 투명성'},
     body: {
-      en: 'We share our financial statements and annual reports so that members and donors can see how ELCA operates. The documents listed here are samples.',
-      ko: '회원과 후원자가 ELCA의 운영을 확인할 수 있도록 재무제표와 연차 보고서를 공개합니다. 현재 목록은 샘플입니다.',
+      en: 'Explore our financial statements and annual reports to see how ELCA is funded and what we do throughout the year.',
+      ko: '재무제표와 연차 보고서에서 ELCA의 재원과 한 해 동안의 활동을 확인하세요.',
     },
   },
 };

@@ -4,10 +4,9 @@ import {localizedRules} from './objects/localized';
 
 export const STAT_GROUPS = [
   {title: '홈 (Home)', value: 'home'},
-  {title: '소개 (About)', value: 'about'},
 ] as const;
 
-/** Impact numbers on the home and About pages. */
+/** Impact numbers on the home page. `group` stays so another page can get its own set later. */
 export const stat = defineType({
   name: 'stat',
   title: '임팩트 통계 (Impact stat)',
@@ -64,7 +63,7 @@ export const stat = defineType({
     select: {value: 'value.ko', valueEn: 'value.en', label: 'label.ko', labelEn: 'label.en', group: 'group', order: 'order'},
     prepare: ({value, valueEn, label, labelEn, group, order}) => ({
       title: `${value ?? valueEn ?? ''}  ${label ?? labelEn ?? ''}`.trim() || '(내용 없음)',
-      subtitle: [group === 'about' ? '소개 페이지' : '홈', order != null ? `#${order}` : null].filter(Boolean).join(' · '),
+      subtitle: [group === 'home' ? '홈' : group, order != null ? `#${order}` : null].filter(Boolean).join(' · '),
     }),
   },
 });
