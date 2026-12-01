@@ -1,34 +1,40 @@
 import type {HistoryEntryDoc} from '@/types/misc';
 
+// Copy follows the Figma About design (ABT-04, node 41:2891). Facts still need confirming with ELCA.
+const entry = (order: number, year: number, title: HistoryEntryDoc['title'], body: HistoryEntryDoc['body']): HistoryEntryDoc => ({
+  _id: `history.${year}`,
+  _type: 'timelineEntry',
+  group: 'history',
+  order,
+  year,
+  needsReview: true,
+  title,
+  body,
+});
+
 export const history: HistoryEntryDoc[] = [
-  {
-    _id: 'history.2019', _type: 'timelineEntry', group: 'history', order: 1, year: 2019, needsReview: true,
-    title: {en: 'Founded in Toronto', ko: '토론토에서 설립'},
-    body: {en: 'ELCA is incorporated as a non-profit to connect young people with mentors.', ko: '청년과 멘토를 연결하기 위한 비영리 법인으로 설립되었습니다.'},
-  },
-  {
-    _id: 'history.2020', _type: 'timelineEntry', group: 'history', order: 2, year: 2020, needsReview: true,
-    title: {en: 'First mentorship cohort', ko: '첫 멘토십 기수'},
-    body: {en: 'The first cohort launches, recruiting high school students through local entrepreneurs.', ko: '지역 기업가들을 통해 고등학생을 모집하며 첫 기수를 시작합니다.'},
-  },
-  {
-    _id: 'history.2022', _type: 'timelineEntry', group: 'history', order: 3, year: 2022, isSample: true,
-    title: {en: 'Junior mentor pathway', ko: '주니어 멘토 제도'},
-    body: {en: 'Outstanding mentees begin returning as junior mentors.', ko: '우수 멘티가 주니어 멘토로 돌아오기 시작합니다.'},
-  },
-  {
-    _id: 'history.2023', _type: 'timelineEntry', group: 'history', order: 4, year: 2023, isSample: true,
-    title: {en: 'Scholarship program', ko: '장학금 프로그램'},
-    body: {en: 'Donor-funded scholarships recognize outstanding mentees.', ko: '후원금으로 마련한 장학금으로 우수 멘티를 격려합니다.'},
-  },
-  {
-    _id: 'history.2025', _type: 'timelineEntry', group: 'history', order: 5, year: 2025, needsReview: true,
-    title: {en: 'Twelve cohorts', ko: '12번째 기수'},
-    body: {en: 'Around 200 mentees have now taken part in the program.', ko: '누적 약 200명의 멘티가 프로그램에 참여했습니다.'},
-  },
-  {
-    _id: 'history.2026', _type: 'timelineEntry', group: 'history', order: 6, year: 2026, needsReview: true,
-    title: {en: 'Cohort 13 begins', ko: '13기 시작'},
-    body: {en: 'Cohort 13 begins in July 2026.', ko: '2026년 7월 13기가 시작됩니다.'},
-  },
+  entry(1, 2019, {en: 'Our First Mentoring Session', ko: '첫 멘토링 세션'}, {
+    en: 'ELCA became a Canadian nonprofit and held its first mentoring session in Toronto.',
+    ko: 'ELCA가 캐나다 비영리 단체로 출범하고 토론토에서 첫 멘토링 세션을 열었습니다.',
+  }),
+  entry(2, 2020, {en: 'Our First Cohort', ko: '첫 기수'}, {
+    en: 'We welcomed our first cohort and hosted a résumé and career workshop for around 100 people.',
+    ko: '첫 기수를 맞이하고, 약 100명이 참여한 이력서·커리어 워크숍을 열었습니다.',
+  }),
+  entry(3, 2021, {en: 'Two Cohorts a Year', ko: '연 2회 기수 운영'}, {
+    en: 'ELCA began welcoming new mentees each January and July.',
+    ko: '매년 1월과 7월에 새 멘티를 맞이하기 시작했습니다.',
+  }),
+  entry(4, 2023, {en: 'Mentors from More Fields', ko: '더 다양한 분야의 멘토'}, {
+    en: 'Mentors from more fields joined ELCA, giving mentees more people to learn from.',
+    ko: '더 많은 분야의 멘토가 합류해 멘티가 배울 수 있는 사람이 늘었습니다.',
+  }),
+  entry(5, 2024, {en: 'Five Years of ELCA', ko: 'ELCA 5주년'}, {
+    en: 'ELCA marked five years and was approved for support from the Korean consulate and the Overseas Koreans Agency.',
+    ko: 'ELCA가 5주년을 맞았고, 주토론토 총영사관과 재외동포청의 지원 대상으로 선정되었습니다.',
+  }),
+  entry(6, 2026, {en: 'Our 13th Mentorship Cohort', ko: '13기 멘토십'}, {
+    en: 'ELCA welcomed its 13th cohort. Since our founding, around 180 mentees have completed the program.',
+    ko: 'ELCA가 13기를 맞이했습니다. 설립 이후 약 180명의 멘티가 프로그램을 수료했습니다.',
+  }),
 ];

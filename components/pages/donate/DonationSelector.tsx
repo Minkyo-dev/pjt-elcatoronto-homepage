@@ -11,8 +11,9 @@ import {cidAttrs} from '@/lib/utils/cid';
 import {DONATION_FREQUENCIES, donationSchema} from '@/lib/validation/forms';
 import type {DonationTier} from '@/types/misc';
 
+/** Square toggle (Figma DON-05): white with a dark outline, dark when selected. */
 const optionClass =
-  'flex min-h-12 cursor-pointer items-center justify-center rounded-button border border-border-strong bg-surface px-3 text-center font-semibold text-text transition-colors duration-150 hover:border-primary has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:text-on-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-secondary has-[:focus-visible]:outline';
+  'flex min-h-12 cursor-pointer items-center justify-center border border-ink bg-surface px-3 text-center font-semibold text-ink transition-colors duration-150 hover:bg-surface-muted has-[:checked]:bg-ink has-[:checked]:text-on-dark has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink-strong has-[:focus-visible]:outline';
 
 export function DonationSelector({tiers, cid}: {tiers: DonationTier[]; cid?: string}) {
   const t = useTranslations('Donate');
@@ -39,10 +40,11 @@ export function DonationSelector({tiers, cid}: {tiers: DonationTier[]; cid?: str
       ref={formRef}
       noValidate
       onSubmit={form.handleSubmit}
-      className="grid gap-8 lg:grid-cols-12"
+      className="flex flex-col gap-8 lg:flex-row lg:items-start"
       {...cidAttrs(cid, 'DonationSelector')}
     >
-      <div className="flex flex-col gap-8 lg:col-span-7">
+      {/* 680 + 32 + 472 = 1184px at 1440 (Figma). */}
+      <div className="flex min-w-0 flex-col gap-8 lg:basis-170">
         <ChoiceGroup legend={t('frequency')} required>
           <div className="grid grid-cols-2 gap-3">
             {DONATION_FREQUENCIES.map((frequency) => (
@@ -111,16 +113,24 @@ export function DonationSelector({tiers, cid}: {tiers: DonationTier[]; cid?: str
         </ChoiceGroup>
 
         <fieldset className="flex flex-col gap-4">
-          <legend className="mb-1 text-sm font-semibold text-text">{t('optionalDetails')}</legend>
-          <FormField id={`${id}-name`} label={tForms('fields.name')}>
-            {(field) => (
-              <Input {...field} name="name" autoComplete="name" value={form.values.name} onChange={(event) => form.setValue('name', event.target.value)} />
-            )}
-          </FormField>
-          <FormField id={`${id}-email`} label={tForms('fields.email')} error={form.errors.email ? tErrors(form.errors.email) : undefined}>
+          <legend className="mb-4 text-sm font-semibold text-ink">{t('optionalDetails')}</legend>
+          <FormField id={`${id}-name`} label={tForms('fields.name')} labelStyle="lg">
             {(field) => (
               <Input
                 {...field}
+                variant="underline"
+                name="name"
+                autoComplete="name"
+                value={form.values.name}
+                onChange={(event) => form.setValue('name', event.target.value)}
+              />
+            )}
+          </FormField>
+          <FormField id={`${id}-email`} label={tForms('fields.email')} labelStyle="lg" error={form.errors.email ? tErrors(form.errors.email) : undefined}>
+            {(field) => (
+              <Input
+                {...field}
+                variant="underline"
                 name="email"
                 type="email"
                 autoComplete="email"
@@ -133,15 +143,15 @@ export function DonationSelector({tiers, cid}: {tiers: DonationTier[]; cid?: str
         </fieldset>
       </div>
 
-      <aside className="flex flex-col gap-4 self-start rounded-card border border-border bg-surface p-6 lg:col-span-5">
-        <div aria-live="polite" className="flex flex-col gap-2">
-          <p className="font-heading text-h3 font-bold text-text">
+      <aside className="flex min-w-0 flex-col items-start gap-4 rounded-media border border-ink bg-surface p-6 lg:basis-118">
+        <div aria-live="polite" className="flex flex-col gap-4">
+          <p className="text-h3 font-bold text-ink">
             {validAmount ? t('summary', {amount: money(amount), frequency: form.values.frequency}) : t('summaryEmpty')}
           </p>
-          {validAmount && tier ? <p className="text-muted">{tier.impact}</p> : null}
+          {validAmount && tier ? <p className="text-ink-muted">{tier.impact}</p> : null}
         </div>
         <FormFeedback status={form.status} demoMessage={t('noPayment')} />
-        <Button type="submit" variant="accent" size="lg">
+        <Button type="submit">
           {t('continue')}
         </Button>
       </aside>

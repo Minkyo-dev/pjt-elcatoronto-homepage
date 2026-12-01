@@ -51,7 +51,7 @@ export function FloatingActions() {
           type="button"
           onClick={scrollToTop}
           aria-label={t('backToTop')}
-          className="inline-flex size-11 items-center justify-center rounded-full border border-border bg-surface text-primary shadow-float transition-colors duration-150 hover:bg-background"
+          className="inline-flex size-11 items-center justify-center rounded-full border border-hairline bg-surface text-ink shadow-float transition-colors duration-150 hover:bg-line"
         >
           <ArrowUp aria-hidden="true" className="size-5" />
         </button>
@@ -60,7 +60,7 @@ export function FloatingActions() {
         <Link
           href="/contact"
           aria-label={t('openContact')}
-          className="inline-flex size-13 items-center justify-center rounded-full bg-primary text-on-primary shadow-float transition-colors duration-150 hover:bg-primary-hover"
+          className="inline-flex size-13 items-center justify-center rounded-full bg-ink text-on-dark shadow-float transition-colors duration-150 hover:bg-ink-strong"
         >
           <MessageCircle aria-hidden="true" className="size-6" />
         </Link>

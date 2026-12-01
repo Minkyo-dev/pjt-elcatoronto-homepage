@@ -120,7 +120,7 @@ export type Mentor = Flags & {
 | 타입 | 주요 필드 | 비고 |
 |---|---|---|
 | `mentor` | 위 §3 | |
-| `teamMember` | `name: L`, `title: L`, `bio?: L`, `photo?: ImageAsset`, `order` | Phase 1은 photo 없음 → 이니셜 |
+| `teamMember` | `name: L`, `title: L`, `affiliation?: L`, `bio?: L`, `photo?: ImageAsset`, `order` | `affiliation`은 소속 회사·기관(D39). photo가 없으면 이니셜 |
 | `event` | `slug`, `kind: 'workshop' \| 'event'`, `title: L`, `summary: L`, `body: RichText(L)`, `startsAt`, `endsAt`, `location: { mode: 'online' \| 'in-person' \| 'hybrid'; label: L }`, `audience?: L`, `capacity?: number`, `agenda?: { time: string; item: L }[]`, `coverImage: ImageAsset`, `gallery?: ImageAsset[]`, `featured?` | upcoming/past는 저장하지 않고 계산 |
 | `post` | `slug`, `kind: 'story' \| 'news'`, `title: L`, `excerpt: L`, `body: RichText(L)`, `publishedAt`, `author?: L`, `coverImage: ImageAsset`, `featured?` | |
 | `testimonial` | `quote: L`, `name: L`, `authorType: 'mentee' \| 'mentor'`, `cohort?: number`, `context?: L`, `order` | |
@@ -128,7 +128,7 @@ export type Mentor = Flags & {
 | `sponsor` | `name`, `logo?: ImageAsset`, `url?`, `order` | Phase 1은 워드마크 |
 | `report` | `kind: 'financial' \| 'annual'`, `year: number`, `title: L`, `summary?: L`, `file?: FileAsset` | |
 | `timelineEntry` | `group: 'history'`, `year: number`, `title: L`, `body?: L`, `order` | Events 타임라인은 `event`에서 파생 |
-| `stat` | `group: 'home' \| 'about'`, `value: string`, `label: L`, `description?: L`, `order` | `value`는 표시 문자열("12", "200+") |
+| `stat` | `group: 'home'`, `value: string`, `label: L`, `description?: L`, `order` | `value`는 표시 문자열("12", "200+") |
 | `coreValue` | `title: L`, `body: L`, `icon?`, `order` | Home·About 공유. 타입명 `value`는 필드명과 혼동되어 피함 |
 | `donationTier` | `amount: number`, `impact: L`, `order` | CAD |
 

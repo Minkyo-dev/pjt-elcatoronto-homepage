@@ -13,6 +13,9 @@ import {CONTACT_TOPICS, contactSchema, type ContactTopic} from '@/lib/validation
 
 const MESSAGE_MAX = 2000;
 
+// Figma CON-03: two columns 40px apart, 36px between rows, thin-rule fields with 18px grey labels.
+const label = 'quiet-bold' as const;
+
 /** Reads ?topic= after hydration; the key remounts the fields so the topic becomes the initial value. */
 export function ContactForm({cid}: {cid?: string}) {
   const [topic] = useQueryParam('topic', CONTACT_TOPICS);
@@ -24,19 +27,20 @@ function ContactFormFields({initialTopic, cid}: {initialTopic: ContactTopic | ''
   const tForms = useTranslations('Forms');
   const tErrors = useTranslations('Errors');
   const id = useId();
-  const {formRef, ...form} = useDemoForm(contactSchema, {name: '', email: '', topic: initialTopic as string, message: ''});
+  const {formRef, ...form} = useDemoForm(contactSchema, {name: '', email: '', phone: '', topic: initialTopic as string, message: ''});
   const errorFor = (field: keyof typeof form.values) => {
     const key = form.errors[field];
     return key ? tErrors(key) : undefined;
   };
 
   return (
-    <form ref={formRef} noValidate onSubmit={form.handleSubmit} className="flex flex-col gap-5" {...cidAttrs(cid, 'ContactForm')}>
-      <div className="grid gap-5 sm:grid-cols-2">
-        <FormField id={`${id}-name`} label={tForms('fields.name')} required error={errorFor('name')}>
+    <form ref={formRef} noValidate onSubmit={form.handleSubmit} className="flex flex-col gap-9" {...cidAttrs(cid, 'ContactForm')}>
+      <div className="grid gap-x-10 gap-y-9 sm:grid-cols-2">
+        <FormField id={`${id}-name`} label={t('nameLabel')} required error={errorFor('name')} labelStyle={label}>
           {(field) => (
             <Input
               {...field}
+              variant="line"
               name="name"
               autoComplete="name"
               value={form.values.name}
@@ -45,10 +49,11 @@ function ContactFormFields({initialTopic, cid}: {initialTopic: ContactTopic | ''
             />
           )}
         </FormField>
-        <FormField id={`${id}-email`} label={tForms('fields.email')} required error={errorFor('email')}>
+        <FormField id={`${id}-email`} label={t('emailLabel')} required error={errorFor('email')} labelStyle={label}>
           {(field) => (
             <Input
               {...field}
+              variant="line"
               name="email"
               type="email"
               autoComplete="email"
@@ -58,37 +63,54 @@ function ContactFormFields({initialTopic, cid}: {initialTopic: ContactTopic | ''
             />
           )}
         </FormField>
+        <FormField id={`${id}-phone`} label={t('phoneLabel')} error={errorFor('phone')} labelStyle={label}>
+          {(field) => (
+            <Input
+              {...field}
+              variant="line"
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              value={form.values.phone}
+              onChange={(event) => form.setValue('phone', event.target.value)}
+              onBlur={() => form.handleBlur('phone')}
+            />
+          )}
+        </FormField>
+        <FormField id={`${id}-topic`} label={t('topicLabel')} required error={errorFor('topic')} labelStyle={label}>
+          {(field) => (
+            <Select
+              {...field}
+              variant="line"
+              name="topic"
+              value={form.values.topic}
+              onChange={(event) => form.setValue('topic', event.target.value)}
+              onBlur={() => form.handleBlur('topic')}
+            >
+              <option value="">{tForms('selectPlaceholder')}</option>
+              {CONTACT_TOPICS.map((topic) => (
+                <option key={topic} value={topic}>
+                  {tForms(`topics.${topic}`)}
+                </option>
+              ))}
+            </Select>
+          )}
+        </FormField>
       </div>
-      <FormField id={`${id}-topic`} label={tForms('fields.topic')} required error={errorFor('topic')}>
-        {(field) => (
-          <Select
-            {...field}
-            name="topic"
-            value={form.values.topic}
-            onChange={(event) => form.setValue('topic', event.target.value)}
-            onBlur={() => form.handleBlur('topic')}
-          >
-            <option value="">{tForms('selectPlaceholder')}</option>
-            {CONTACT_TOPICS.map((topic) => (
-              <option key={topic} value={topic}>
-                {tForms(`topics.${topic}`)}
-              </option>
-            ))}
-          </Select>
-        )}
-      </FormField>
       <FormField
         id={`${id}-message`}
         label={tForms('fields.message')}
         required
         hint={tForms('characterCount', {count: form.values.message.length, max: MESSAGE_MAX})}
+        hintPosition="below"
         error={errorFor('message')}
+        labelStyle={label}
       >
         {(field) => (
           <Textarea
             {...field}
+            variant="line"
             name="message"
-            rows={6}
             maxLength={MESSAGE_MAX}
             value={form.values.message}
             onChange={(event) => form.setValue('message', event.target.value)}
@@ -97,7 +119,7 @@ function ContactFormFields({initialTopic, cid}: {initialTopic: ContactTopic | ''
         )}
       </FormField>
       <FormFeedback status={form.status} demoMessage={tForms('demoSuccess')} />
-      <Button type="submit" size="lg" className="self-start">
+      <Button type="submit" className="self-start">
         {t('send')}
       </Button>
     </form>

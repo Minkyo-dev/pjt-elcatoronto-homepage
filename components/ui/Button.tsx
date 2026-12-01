@@ -3,33 +3,46 @@ import {Link} from '@/lib/i18n/navigation';
 import {cidAttrs} from '@/lib/utils/cid';
 import {cn} from '@/lib/utils/cn';
 
+/**
+ * Figma "Button / Unified": Primary = dark, Secondary = white with a dark outline, Accent = ELCA green.
+ * `inverse` / `on-dark` sit on dark or photo backgrounds, `ghost` is a text-only action.
+ */
 export type ButtonVariant = 'primary' | 'secondary' | 'accent' | 'ghost' | 'inverse' | 'on-dark';
 export type ButtonSize = 'md' | 'lg';
+/** `pill` is "Button / Unified"; `rounded` (6px) is the row action in Figma RPT-02. */
+export type ButtonShape = 'pill' | 'rounded';
+
+const shapeClasses: Record<ButtonShape, string> = {
+  pill: 'rounded-button',
+  rounded: 'rounded-control',
+};
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: 'bg-primary text-on-primary hover:bg-primary-hover',
-  secondary: 'border border-primary bg-surface text-primary hover:bg-background',
-  accent: 'bg-accent text-on-primary hover:bg-accent-strong',
-  ghost: 'text-primary hover:bg-border/60',
-  inverse: 'bg-on-primary text-primary hover:bg-background',
-  'on-dark': 'border border-on-primary text-on-primary hover:bg-on-primary hover:text-primary',
+  primary: 'bg-ink text-on-dark hover:bg-ink-strong',
+  secondary: 'border border-ink bg-surface text-ink hover:bg-line',
+  accent: 'bg-brand text-ink hover:bg-brand/80',
+  ghost: 'text-ink hover:bg-line',
+  inverse: 'bg-surface text-ink hover:bg-line',
+  'on-dark': 'border border-on-dark text-on-dark hover:bg-on-dark hover:text-ink',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  md: 'min-h-11 px-4 text-sm',
+  md: 'h-11 px-5 text-sm/5',
   lg: 'min-h-12 px-6 text-base',
 };
 
 export function buttonClasses({
   variant = 'primary',
   size = 'md',
+  shape = 'pill',
   className,
-}: {variant?: ButtonVariant; size?: ButtonSize; className?: string} = {}): string {
+}: {variant?: ButtonVariant; size?: ButtonSize; shape?: ButtonShape; className?: string} = {}): string {
   return cn(
-    'inline-flex items-center justify-center gap-2 rounded-button text-center font-semibold transition-colors duration-150',
+    'inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap text-center font-semibold transition-colors duration-150',
     'disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
     variantClasses[variant],
     sizeClasses[size],
+    shapeClasses[shape],
     className,
   );
 }
@@ -41,6 +54,7 @@ export function isExternalHref(href: string): boolean {
 type BaseProps = {
   variant?: ButtonVariant;
   size?: ButtonSize;
+  shape?: ButtonShape;
   icon?: ReactNode;
   iconPosition?: 'start' | 'end';
   className?: string;
@@ -54,8 +68,8 @@ type LinkButtonProps = BaseProps & Omit<ComponentProps<'a'>, keyof BaseProps | '
 
 /** Renders a locale-aware Link for internal paths, <a> for anchors/mailto/external URLs, otherwise <button>. */
 export function Button(props: NativeButtonProps | LinkButtonProps) {
-  const {variant, size, icon, iconPosition = 'end', className, cid, children, ...rest} = props;
-  const classes = buttonClasses({variant, size, className});
+  const {variant, size, shape, icon, iconPosition = 'end', className, cid, children, ...rest} = props;
+  const classes = buttonClasses({variant, size, shape, className});
   const cidProps = cidAttrs(cid, 'Button');
   const content = (
     <>

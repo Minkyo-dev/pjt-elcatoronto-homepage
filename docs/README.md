@@ -12,6 +12,8 @@ Next.js + Sanity + Vercel 기반 ELCA(Entrepreneurial Leadership Canada) 공식 
 6. [specs/05-data-model.md](specs/05-data-model.md) — 타입, 문서 타입, Repository 계약, mock 규칙
 7. [specs/06-roadmap-sanity-vercel.md](specs/06-roadmap-sanity-vercel.md) — Phase 2(Sanity·Studio·Vercel), Phase 3 경계
 8. [specs/07-quality-and-testing.md](specs/07-quality-and-testing.md) — 테스트 전략, 완료 조건
+9. [specs/08-branding.md](specs/08-branding.md) — **브랜드 기준** (Figma): 컬러, 서체, 로고, 미확정 항목
+10. [specs/09-design-conventions.md](specs/09-design-conventions.md) — **디자인 컨벤션**: 토큰, 컴포넌트 계층, 에셋, 반응형, 페이지 전환 체크리스트
 
 ## 디렉터리
 
@@ -26,3 +28,4 @@ Next.js + Sanity + Vercel 기반 ELCA(Entrepreneurial Leadership Canada) 공식 
 
 - 원문(`brief/`)과 다른 결정을 내리면 `specs/00-overview.md`의 결정 로그에 번호를 붙여 추가한다.
 - 디자이너 결과물 반영 시 `specs/02-design-system.md`의 토큰 표와 대비 검증 표를 함께 갱신한다.
+- 화면 구현 값은 `specs/09-design-conventions.md`가 02·08 문서보다 우선한다. 페이지를 전환할 때마다 09 문서 §8을 갱신한다.

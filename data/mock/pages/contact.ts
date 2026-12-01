@@ -1,5 +1,8 @@
 import type {ContactPageDoc} from '@/types/pages';
+import {contactDesignImages} from '../images';
 
+// Copy and images follow the Figma Contact design (Contact · Source · 1440, node 68:5828).
+// "\n" marks a line break the design makes by hand; Korean copy wraps naturally.
 export const contactPage: ContactPageDoc = {
   _id: 'contactPage',
   _type: 'contactPage',
@@ -11,30 +14,34 @@ export const contactPage: ContactPageDoc = {
     },
   },
   hero: {
-    eyebrow: {en: 'Contact', ko: '문의'},
-    title: {en: 'We would love to hear from you', ko: '언제든 편하게 연락 주세요'},
+    eyebrow: {en: 'Contact ELCA', ko: 'ELCA 문의'},
+    title: {en: 'Let’s Start a Conversation', ko: '편하게 이야기 나눠요'},
     body: {
-      en: 'Questions about mentorship, events, or partnerships? Send us a message and a volunteer will get back to you.',
-      ko: '멘토십, 행사, 파트너십에 대해 궁금한 점이 있다면 메시지를 남겨 주세요. 담당 봉사자가 답변드립니다.',
+      en: 'Have a question about mentorship, volunteering, partnerships, or events?\nWe’d love to hear from you.',
+      ko: '멘토십, 자원봉사, 파트너십, 행사에 대해 궁금한 점이 있나요? 언제든 연락 주세요.',
     },
-    cta: {label: {en: 'Send Message (Demo)', ko: '메시지 보내기 (데모)'}, href: '#contact-form'},
+    image: contactDesignImages.hero,
   },
-  info: {title: {en: 'Ways to reach us', ko: '연락 방법'}},
+  info: {
+    title: {en: 'Ways to Reach Us', ko: '연락 방법'},
+    image: contactDesignImages.community,
+  },
   form: {
-    eyebrow: {en: 'Message', ko: '메시지'},
-    title: {en: 'Send us a message', ko: '메시지 보내기'},
-    intro: {en: 'This form is a demo. Nothing you enter will be sent.', ko: '데모 양식입니다. 입력한 내용은 전송되지 않습니다.'},
-  },
-  location: {
-    eyebrow: {en: 'Location', ko: '위치'},
-    title: {en: 'Based in Toronto', ko: '토론토에서 활동합니다'},
+    title: {en: 'Send Us a Message', ko: '메시지 보내기'},
     intro: {
-      en: 'We meet at partner venues across the Greater Toronto Area and online.',
-      ko: '광역 토론토 지역의 파트너 공간과 온라인에서 모입니다.',
+      en: 'Tell us what’s on your mind, and we’ll get back to you by email.',
+      ko: '궁금한 점을 남겨 주시면 이메일로 답변드리겠습니다.',
     },
   },
-  faq: {
-    eyebrow: {en: 'Support', ko: '지원'},
-    title: {en: 'Before you write', ko: '문의 전에 확인하세요'},
+  cta: {
+    title: {en: 'Curious About Mentorship?', ko: '멘토십이 궁금한가요?'},
+    body: {
+      en: 'See how the program works and what to expect before you apply.',
+      ko: '지원하기 전에 프로그램이 어떻게 진행되는지, 무엇을 기대할 수 있는지 확인하세요.',
+    },
+    ctas: [
+      {label: {en: 'Explore Mentorship', ko: '멘토십 알아보기'}, href: '/get-involved/mentorship'},
+      {label: {en: 'Donate', ko: '후원하기'}, href: '/get-involved/donate'},
+    ],
   },
 };

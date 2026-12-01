@@ -12,5 +12,7 @@ export default defineConfig({
   test: {
     include: ['tests/unit/**/*.test.ts'],
     environment: 'node',
+    // Repository tests assert on data/mock/** — never read the live CMS.
+    env: {ELCA_CONTENT_SOURCE: 'mock'},
   },
 });

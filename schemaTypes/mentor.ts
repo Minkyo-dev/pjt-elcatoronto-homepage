@@ -1,0 +1,128 @@
+import {defineField, defineType} from 'sanity';
+import {flagFields} from './flags';
+import {localizedRules} from './objects/localized';
+
+export const mentor = defineType({
+  name: 'mentor',
+  title: '멘토 (Mentor)',
+  type: 'document',
+  groups: [
+    {name: 'profile', title: '프로필', default: true},
+    {name: 'testimonial', title: '후기'},
+    {name: 'settings', title: '노출 설정'},
+  ],
+  fields: [
+    defineField({
+      name: 'name',
+      title: '이름 (Name) *',
+      description: '필수. 영어·한국어 중 하나만 입력해도 됩니다.',
+      type: 'localeString',
+      group: 'profile',
+      validation: localizedRules(true),
+    }),
+    defineField({
+      name: 'slug',
+      title: 'Slug',
+      description: '식별용 영문 ID (선택). 비워 두면 문서 ID를 사용합니다. "Generate"로 영어 이름에서 만들 수 있습니다.',
+      type: 'slug',
+      group: 'profile',
+      options: {source: 'name.en', maxLength: 96},
+    }),
+    defineField({
+      name: 'jobTitle',
+      title: '직함 (Job title)',
+      type: 'localeString',
+      group: 'profile',
+      validation: localizedRules(false),
+    }),
+    defineField({
+      name: 'company',
+      title: '회사·소속 (Company)',
+      type: 'localeString',
+      group: 'profile',
+      validation: localizedRules(false),
+    }),
+    defineField({
+      name: 'location',
+      title: '지역 (Location)',
+      type: 'localeString',
+      group: 'profile',
+      validation: localizedRules(false),
+    }),
+    defineField({
+      name: 'cohort',
+      title: '멘티 기수 (Cohort)',
+      description: 'ELCA 멘티 출신이면 해당 기수 번호. 아니면 비워 두세요.',
+      type: 'number',
+      group: 'profile',
+      validation: (rule) => rule.integer().positive(),
+    }),
+    defineField({
+      name: 'cohortRole',
+      title: '기수 표기 (Cohort label)',
+      description: '카드에 표시되는 문구. 예: "2기 멘티 → 멘토" / "Mentor since Cohort 5"',
+      type: 'localeString',
+      group: 'profile',
+      validation: localizedRules(false),
+    }),
+    defineField({
+      name: 'bio',
+      title: '소개 (Bio)',
+      type: 'localeText',
+      group: 'profile',
+      validation: localizedRules(false),
+    }),
+    defineField({
+      name: 'expertise',
+      title: '전문분야 (Expertise)',
+      description: '"Add item"으로 전문분야를 선택합니다. 목록에 없으면 왼쪽 메뉴 "전문분야"에서 먼저 추가하세요.',
+      type: 'array',
+      group: 'profile',
+      of: [{type: 'reference', to: [{type: 'expertise'}], options: {disableNew: true}}],
+      validation: (rule) => rule.unique(),
+    }),
+    defineField({
+      name: 'linkedinUrl',
+      title: 'LinkedIn URL',
+      type: 'url',
+      group: 'profile',
+      validation: (rule) => rule.uri({scheme: ['https']}),
+    }),
+    defineField({
+      name: 'testimonial',
+      title: '멘토 후기 (Testimonial)',
+      description: '입력하면 홈페이지 후기 섹션에 이 멘토의 이름·기수 표기와 함께 노출됩니다.',
+      type: 'localeText',
+      group: 'testimonial',
+      validation: localizedRules(false),
+    }),
+    defineField({
+      name: 'featured',
+      title: '추천 멘토 (Featured)',
+      description: '홈·멘토 페이지 상단에 노출됩니다 (최대 4명, 순서 기준).',
+      type: 'boolean',
+      initialValue: false,
+      group: 'settings',
+    }),
+    defineField({
+      name: 'order',
+      title: '정렬 순서 (Order)',
+      description: '작은 숫자가 먼저 표시됩니다. 비워 두면 맨 뒤(이름순)에 표시됩니다.',
+      type: 'number',
+      group: 'settings',
+      validation: (rule) => rule.integer(),
+    }),
+    ...flagFields('settings'),
+  ],
+  orderings: [
+    {title: '정렬 순서', name: 'orderAsc', by: [{field: 'order', direction: 'asc'}]},
+    {title: '이름 (EN)', name: 'nameAsc', by: [{field: 'name.en', direction: 'asc'}]},
+  ],
+  preview: {
+    select: {en: 'name.en', ko: 'name.ko', job: 'jobTitle.ko', jobEn: 'jobTitle.en', featured: 'featured', order: 'order'},
+    prepare: ({en, ko, job, jobEn, featured, order}) => ({
+      title: [en, ko].filter(Boolean).join(' · ') || '(이름 없음)',
+      subtitle: [order != null ? `#${order}` : null, featured ? '★ Featured' : null, job ?? jobEn].filter(Boolean).join('  '),
+    }),
+  },
+});

@@ -1,84 +1,47 @@
 import {expect, test} from './fixtures';
 
 test.describe('events & news page', () => {
-  test('hero CTA, featured item, and default "All" view', async ({page}) => {
+  test('opens with the featured event as a dark photo card', async ({page}) => {
     await page.goto('/en/events-news');
-    await expect(page.getByRole('heading', {level: 1, name: 'Learn, connect, and celebrate together'})).toBeVisible();
-    await expect(page.getByRole('link', {name: 'View Upcoming Events'})).toHaveAttribute('href', '#events');
-    await expect(page.getByRole('region', {name: 'Featured', exact: true}).getByRole('link', {name: 'Winter Networking Night'})).toBeVisible();
-    await expect(page.getByRole('tab', {name: 'All'})).toHaveAttribute('aria-selected', 'true');
-    await expect(page.getByRole('region', {name: 'Upcoming events & workshops'}).getByRole('article')).toHaveCount(4);
+    await expect(page.getByRole('heading', {level: 1, name: 'Events & News'})).toBeAttached();
+    const featured = page.locator('[data-cid="EVT-02"]');
+    expect((await featured.boundingBox())?.y).toBe(0);
+    await expect(featured.getByText('Featured Event')).toBeVisible();
+    await expect(featured.getByRole('link', {name: 'Winter Networking Night'})).toHaveAttribute('href', '/en/events-news/winter-networking-night-2026');
+    await expect(featured).toContainText('In person');
+    await expect(featured).toContainText('EST');
   });
 
-  test('timeline spans 2024–2027 with a Today marker', async ({page}) => {
+  test('lists upcoming events as photo cards', async ({page}) => {
     await page.goto('/en/events-news');
-    const timeline = page.getByRole('region', {name: 'Our events over the years'});
-    await expect(timeline.getByRole('heading', {level: 3})).toHaveText(['2024', '2025', '2026', '2027']);
-    await expect(timeline.getByText('Today', {exact: true})).toBeVisible();
+    const upcoming = page.getByRole('region', {name: 'Upcoming Events & Workshops'});
+    await expect(upcoming.getByRole('article')).toHaveCount(4);
+    await expect(upcoming.getByRole('heading', {level: 3}).first()).toHaveText('Winter Networking Night');
   });
 
-  test('news & stories load six at a time', async ({page}) => {
+  test('past events scroll with side buttons, oldest first', async ({page}) => {
     await page.goto('/en/events-news');
-    const latest = page.getByRole('region', {name: 'News & stories'});
-    await expect(latest.getByRole('article')).toHaveCount(6);
-    await latest.getByRole('button', {name: 'Load more'}).click();
-    await expect(latest.getByRole('article')).toHaveCount(8);
+    const past = page.getByRole('region', {name: 'Past Events'});
+    const cards = past.getByRole('article');
+    expect(await cards.count()).toBeGreaterThan(3);
+    await expect(cards.first()).toContainText('2024');
+    await expect(past.getByRole('button', {name: /previous/i})).toBeHidden();
+    await past.getByRole('button', {name: /next/i}).click();
+    await expect(past.getByRole('button', {name: /previous/i})).toBeVisible();
   });
 
-  test('category tabs filter blocks and sync with the URL', async ({page}) => {
+  test('drops the hidden design blocks', async ({page}) => {
     await page.goto('/en/events-news');
-    await page.getByRole('tab', {name: 'Workshops'}).click();
-    await expect(page).toHaveURL(/\?category=workshops$/);
-    await expect(page.getByRole('region', {name: 'Upcoming events & workshops'}).getByRole('article')).toHaveCount(2);
-    await expect(page.getByRole('region', {name: 'News & stories'})).toHaveCount(0);
-
-    await page.reload();
-    await page.locator('html[data-hydrated="true"]').waitFor({state: 'attached'});
-    await expect(page.getByRole('tab', {name: 'Workshops'})).toHaveAttribute('aria-selected', 'true');
-
-    await page.getByRole('tab', {name: 'Stories'}).click();
-    await expect(page.getByRole('region', {name: 'Upcoming events & workshops'})).toHaveCount(0);
-    await expect(page.getByRole('region', {name: 'News & stories'}).getByRole('article')).toHaveCount(4);
-
-    await page.getByRole('tab', {name: 'All'}).click();
-    await expect(page).toHaveURL(/\/en\/events-news$/);
-  });
-
-  test('"View Upcoming Events" from the Stories tab switches to All and scrolls to upcoming', async ({page}) => {
-    await page.goto('/en/events-news');
-    await page.getByRole('tab', {name: 'Stories'}).click();
-    await expect(page.getByRole('region', {name: 'Upcoming events & workshops'})).toHaveCount(0);
-    await page.getByRole('link', {name: 'View Upcoming Events'}).click();
-    await expect(page.getByRole('tab', {name: 'All'})).toHaveAttribute('aria-selected', 'true');
-    await expect(page.getByRole('region', {name: 'Upcoming events & workshops'})).toBeInViewport();
-  });
-
-  test('ignores hand-edited category values', async ({page}) => {
-    for (const value of ['WORKSHOPS', '%3Cscript%3E', 'unknown']) {
-      await page.goto(`/en/events-news?category=${value}`);
-      await expect(page.getByRole('tab', {name: 'All'})).toHaveAttribute('aria-selected', 'true');
-    }
-  });
-
-  test('recap gallery pages and opens a lightbox', async ({page}) => {
-    await page.goto('/en/events-news');
-    const recap = page.getByRole('region', {name: 'Past events recap'});
-    const photos = recap.getByRole('button', {name: /^Open photo/});
-    await expect(photos).toHaveCount(6);
-    await recap.getByRole('button', {name: 'Load more'}).click();
-    await expect(photos).toHaveCount(12);
-    await photos.first().click();
-    const lightbox = page.getByRole('dialog');
-    await expect(lightbox.getByRole('link', {name: 'View event'})).toHaveAttribute('href', /\/en\/events-news\/.+/);
-    await page.keyboard.press('Escape');
-    await expect(lightbox).toBeHidden();
+    await expect(page.getByRole('tablist', {name: 'Filter by category'})).toHaveCount(0);
+    for (const cid of ['EVT-01', 'EVT-03', 'EVT-05', 'EVT-06', 'EVT-09']) await expect(page.locator(`[data-cid="${cid}"]`)).toHaveCount(0);
   });
 
   test('host and request forms validate', async ({page}) => {
     await page.goto('/en/events-news');
-    const forms = page.getByRole('region', {name: 'Host or request an event'});
-    await forms.getByRole('button', {name: 'Submit (Demo)'}).click();
+    const forms = page.getByRole('region', {name: 'Host or Request an Event'});
+    await forms.getByRole('button', {name: 'Submit'}).click();
     await expect(forms.getByText('This field is required.')).toHaveCount(7);
+    await expect(forms.getByLabel(/Suggested topic/)).toBeVisible();
 
     await forms.getByRole('tab', {name: 'Request an Event'}).click();
     await expect(forms.getByLabel(/Topic you would like/)).toBeVisible();
@@ -86,12 +49,7 @@ test.describe('events & news page', () => {
     await forms.getByLabel(/^Email/).fill('minseo@example.com');
     await forms.getByLabel(/Topic you would like/).fill('Law school');
     await forms.getByLabel(/Your request or question/).fill('A session on law school admissions, please.');
-    await forms.getByRole('button', {name: 'Submit (Demo)'}).click();
+    await forms.getByRole('button', {name: 'Submit'}).click();
     await expect(forms.getByText('Demo — nothing was sent. Your input passed validation.')).toBeVisible();
-  });
-
-  test('event Q&A is an accordion', async ({page}) => {
-    await page.goto('/en/events-news');
-    await expect(page.getByRole('region', {name: 'Event Q&A'}).locator('details')).toHaveCount(4);
   });
 });

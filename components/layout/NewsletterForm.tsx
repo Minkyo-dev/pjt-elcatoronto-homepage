@@ -10,6 +10,7 @@ import {useDemoForm} from '@/lib/forms/useDemoForm';
 import {cidAttrs} from '@/lib/utils/cid';
 import {newsletterSchema} from '@/lib/validation/forms';
 
+/** Footer newsletter: underlined email field + accent Subscribe (Figma GLB-04). */
 export function NewsletterForm({cid}: {cid?: string}) {
   const t = useTranslations('Newsletter');
   const tErrors = useTranslations('Errors');
@@ -22,13 +23,15 @@ export function NewsletterForm({cid}: {cid?: string}) {
         id={`${id}-email`}
         label={t('label')}
         required
+        hideLabel
         tone="dark"
         error={form.errors.email ? tErrors(form.errors.email) : undefined}
       >
         {(field) => (
-          <div className="flex flex-col gap-2 sm:flex-row">
+          <div className="flex items-center gap-4">
             <Input
               {...field}
+              variant="underline-dark"
               name="email"
               type="email"
               autoComplete="email"
@@ -36,9 +39,9 @@ export function NewsletterForm({cid}: {cid?: string}) {
               value={form.values.email}
               onChange={(event) => form.setValue('email', event.target.value)}
               onBlur={() => form.handleBlur('email')}
-              className="sm:flex-1"
+              className="min-w-0 flex-1"
             />
-            <Button type="submit" variant="inverse">
+            <Button type="submit" variant="accent">
               {t('submit')}
             </Button>
           </div>

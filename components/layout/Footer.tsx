@@ -1,26 +1,24 @@
 import {getTranslations} from 'next-intl/server';
-import {Button} from '@/components/ui/Button';
-import {FlagBadges} from '@/components/ui/FlagBadges';
-import {SocialMark} from '@/components/ui/SocialMark';
 import {Link} from '@/lib/i18n/navigation';
 import {FOOTER_EXPLORE, FOOTER_GET_INVOLVED, resolveNav, type NavLink} from '@/lib/navigation/site-nav';
 import {cidAttrs} from '@/lib/utils/cid';
-import {cn} from '@/lib/utils/cn';
 import type {SiteSettings} from '@/types/pages';
 import {Container} from './Container';
 import {Logo} from './Logo';
 import {NewsletterForm} from './NewsletterForm';
 
-const columnTitleClass = 'text-sm font-semibold uppercase tracking-wide text-on-primary-muted';
+const columnTitleClass = 'text-sm/[1.3125rem] font-semibold text-on-dark-muted';
+const footerLinkClass = 'underline-offset-4 hover:underline';
+const SOCIAL_MARKS = {facebook: 'f', linkedin: 'in'} as const;
 
-function FooterLinks({title, links, className, cid}: {title: string; links: NavLink[]; className?: string; cid: string}) {
+function FooterLinks({title, links, cid}: {title: string; links: NavLink[]; cid: string}) {
   return (
-    <nav aria-label={title} className={cn('flex flex-col gap-3', className)} {...cidAttrs(cid, 'FooterLinks')}>
+    <nav aria-label={title} className="flex flex-col gap-3 lg:w-40" {...cidAttrs(cid, 'FooterLinks')}>
       <h2 className={columnTitleClass}>{title}</h2>
-      <ul className="flex flex-col">
+      <ul className="flex flex-col gap-3">
         {links.map((link) => (
           <li key={link.key}>
-            <Link href={link.href} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
+            <Link href={link.href} className={footerLinkClass}>
               {link.label}
             </Link>
           </li>
@@ -30,89 +28,69 @@ function FooterLinks({title, links, className, cid}: {title: string; links: NavL
   );
 }
 
+/** Footer columns (GLB-04) and bottom bar (GLB-05). The green CTA above it is rendered by each page (CtaPanel). */
 export async function Footer({settings}: {settings: SiteSettings}) {
   const [t, tNav, tCommon] = await Promise.all([
     getTranslations('Footer'),
     getTranslations('Nav'),
     getTranslations('Common'),
   ]);
-  const socialLinks = [
-    {network: 'facebook' as const, href: settings.social.facebook, label: t('facebook')},
-    {network: 'linkedin' as const, href: settings.social.linkedin, label: t('linkedin')},
-  ].filter((link): link is {network: 'facebook' | 'linkedin'; href: string; label: string} => Boolean(link.href));
+  const socialLinks = (['facebook', 'linkedin'] as const).flatMap((network) => {
+    const href = settings.social[network];
+    return href ? [{network, href, label: t(network)}] : [];
+  });
 
   return (
-    <footer className="on-dark bg-primary-deep text-on-primary">
-      <section aria-labelledby="prefooter-title" className="border-b border-on-primary/15 bg-primary" {...cidAttrs('GLB-03', 'PreFooterCTA')}>
-        <Container className="flex flex-col gap-6 py-14 lg:flex-row lg:items-center lg:justify-between lg:py-16">
-          <div className="flex max-w-heading flex-col gap-3" {...cidAttrs('GLB-03-01', 'CTAText')}>
-            <h2 id="prefooter-title" className="font-heading text-h2 font-bold text-balance">
-              {settings.preFooterCta.title}
-            </h2>
-            <p className="text-lg text-on-primary-muted">{settings.preFooterCta.body}</p>
-          </div>
-          <div className="flex flex-wrap gap-3" {...cidAttrs('GLB-03-02', 'CTAButtons')}>
-            {settings.preFooterCta.ctas.map((cta, index) => (
-              <Button key={cta.href} href={cta.href} size="lg" variant={index === 0 ? 'inverse' : 'accent'}>
-                {cta.label}
-              </Button>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12" cid="GLB-04">
-        <div className="flex flex-col gap-4 lg:col-span-4" {...cidAttrs('GLB-04-01', 'FooterBrand')}>
-          <Logo label={tCommon('homeLabel')} tone="dark" />
-          <p className="text-sm font-semibold">{settings.orgFullName}</p>
-          <p className="max-w-sm text-on-primary-muted">{settings.description}</p>
-          <ul aria-label={t('social')} className="flex gap-2">
-            {socialLinks.map((link) => (
-              <li key={link.network}>
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${link.label} ${tCommon('opensInNewTab')}`}
-                  className="inline-flex size-11 items-center justify-center rounded-full transition-colors duration-150 hover:bg-on-primary/10"
-                >
-                  <SocialMark network={link.network} />
-                </a>
-              </li>
-            ))}
-          </ul>
-          <FlagBadges flags={settings.social} />
-        </div>
-
-        <FooterLinks title={t('explore')} links={resolveNav(FOOTER_EXPLORE, (key) => tNav(key))} className="lg:col-span-2" cid="GLB-04-02" />
-        <FooterLinks title={t('getInvolved')} links={resolveNav(FOOTER_GET_INVOLVED, (key) => tNav(key))} className="lg:col-span-2" cid="GLB-04-03" />
-
-        <div className="flex flex-col gap-4 sm:col-span-2 lg:col-span-4" {...cidAttrs('GLB-04-04', 'FooterContact')}>
-          <h2 className={columnTitleClass}>{t('stayConnected')}</h2>
-          <p>
-            <span className="sr-only">{t('email')}: </span>
-            <a href={`mailto:${settings.contact.email}`} className="font-semibold underline-offset-4 hover:underline">
-              {settings.contact.email}
-            </a>
-          </p>
-          <FlagBadges flags={settings.contact} />
-          <div className="flex flex-col gap-1">
+    <footer>
+      <div className="on-dark bg-ink text-on-dark">
+        <Container className="flex flex-col gap-10 py-14 sm:grid sm:grid-cols-2 lg:flex lg:flex-row lg:gap-12" cid="GLB-04">
+          <div className="flex flex-col gap-4 sm:col-span-2 lg:w-120" {...cidAttrs('GLB-04-01', 'FooterBrand')}>
+            <Logo label={tCommon('homeLabel')} tone="dark" size="lg" />
+            <p className="font-semibold">{settings.orgFullName}</p>
+            <p className="text-on-dark-muted">{settings.description}</p>
             <p className="font-semibold">{settings.newsletter.title}</p>
-            <p className="text-sm text-on-primary-muted">{settings.newsletter.body}</p>
+            <NewsletterForm cid="GLB-04-05" />
           </div>
-          <NewsletterForm cid="GLB-04-05" />
-        </div>
-      </Container>
 
-      <div className="border-t border-on-primary/15" {...cidAttrs('GLB-05', 'FooterBottomBar')}>
-        <Container className="flex flex-col gap-3 py-6 text-sm text-on-primary-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>{t('copyright', {year: settings.currentYear})}</p>
-          <p>
-            <Link href="/contact" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
-              {t('privacy')} {t('privacyNote')}
-            </Link>
-          </p>
+          <FooterLinks title={t('explore')} links={resolveNav(FOOTER_EXPLORE, (key) => tNav(key))} cid="GLB-04-02" />
+          <FooterLinks title={t('getInvolved')} links={resolveNav(FOOTER_GET_INVOLVED, (key) => tNav(key))} cid="GLB-04-03" />
+
+          <div className="flex flex-col gap-4 lg:w-60" {...cidAttrs('GLB-04-04', 'FooterContact')}>
+            <h2 className={columnTitleClass}>{tNav('contact')}</h2>
+            <p>
+              <span className="sr-only">{t('email')}: </span>
+              <a href={`mailto:${settings.contact.email}`} className={`font-semibold ${footerLinkClass}`}>
+                {settings.contact.email}
+              </a>
+            </p>
+            <ul aria-label={t('social')} className="flex gap-6">
+              {socialLinks.map((link) => (
+                <li key={link.network}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${link.label} ${tCommon('opensInNewTab')}`}
+                    className={`text-lg font-bold ${footerLinkClass}`}
+                  >
+                    {SOCIAL_MARKS[link.network]}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Container>
+
+        <div className="border-t border-on-dark-line" {...cidAttrs('GLB-05', 'FooterBottomBar')}>
+          <Container className="flex flex-col gap-3 py-6 text-sm/[1.3125rem] text-on-dark-muted sm:flex-row sm:items-center sm:justify-between">
+            <p>{t('copyright', {year: settings.currentYear})}</p>
+            <p>
+              <Link href="/contact" className={footerLinkClass}>
+                {t('privacy')} {t('privacyNote')}
+              </Link>
+            </p>
+          </Container>
+        </div>
       </div>
     </footer>
   );

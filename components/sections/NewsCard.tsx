@@ -12,7 +12,7 @@ export function NewsCard({post, cid}: {post: Post; cid?: string}) {
   const format = useFormatter();
   return (
     <article className={cardClass} {...cidAttrs(cid, 'NewsCard')}>
-      <ImageFrame image={post.coverImage} ratio="3/2" sizes={cardImageSizes} rounded={false} />
+      <ImageFrame image={post.coverImage} ratio="3/2" sizes={cardImageSizes} radius="none" />
       <div className="flex flex-1 flex-col gap-3 p-6">
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="category">{t(`categories.${post.kind === 'story' ? 'stories' : 'news'}`)}</Badge>

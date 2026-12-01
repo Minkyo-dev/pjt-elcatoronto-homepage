@@ -52,6 +52,8 @@ Sanity 연동, `/studio`, Vercel 배포, 인증, 실제 DB/API, 결제, 이메�
 | [05-data-model.md](05-data-model.md) | 타입, 문서 타입 목록, Repository 계약, mock 규칙 |
 | [06-roadmap-sanity-vercel.md](06-roadmap-sanity-vercel.md) | Phase 2·3 방향과 경계 |
 | [07-quality-and-testing.md](07-quality-and-testing.md) | 테스트 전략, 완료 조건 |
+| [08-branding.md](08-branding.md) | 브랜드 기준: 컬러, 서체, 로고, 비주얼 방향 |
+| [09-design-conventions.md](09-design-conventions.md) | 디자인 컨벤션: 토큰, 컴포넌트 계층, 에셋, 반응형, 전환 체크리스트 |
 
 ## 4. 결정 로그 (Decision Log)
 
@@ -90,6 +92,15 @@ Sanity 연동, `/studio`, Vercel 배포, 인증, 실제 DB/API, 결제, 이메�
 | D29 | 현지화 해석은 필드별 수동 매핑 대신 타입 안전한 **깊은 resolver**(`resolveLocalized` + `Resolved<T>`) | 매핑 코드 수백 줄 제거, Doc ↔ View 타입 자동 일치 |
 | D30 | `mentor.company`도 `Localized` | 학생 멘토의 소속("경영학 학부 재학")은 번역이 필요 |
 | D31 | 데모 폼은 데모 안내 직후 재제출(더블클릭)을 무시해 초기화된 폼에 `required` 에러가 번쩍이지 않게 함 | 사용자 혼란 방지 |
+| D32 | 브랜드 기준을 Figma Branding 프레임으로 교체: **ELCA New Green `#BCFF92` / ELCA Black `#171717`**, 서체 Montserrat·Open Sans·DM Sans. 원본의 Navy/Teal, Manrope/Inter를 대체. 코드 반영은 별도 작업 | 디자이너 결과물. 기준과 파생 규칙은 [08](08-branding.md) |
+| D33 | 전체 화면을 Figma 페이지 시안 기준으로 새로 구성. 웹 구현은 시안 값(그린 `#CCFA78`, 잉크 `#282828`, DM Sans 단일 서체)을 쓰고 브랜드 프레임 값(`#BCFF92`, Montserrat)과의 차이는 08 문서 §7에 기록. 시각 값은 09 문서의 토큰으로만 표현 | 사용자 지시("디자인과 완전히 동일"). 홈·Header·Footer부터 적용 |
+| D34 | 새 디자인 컴포넌트는 `isSample`/`needsReview` 배지를 표시하지 않음. 플래그는 데이터에 유지 | 시안에 배지가 없음. D18의 화면 표시 부분을 대체 |
+| D35 | 홈 Hero 캐러셀은 자동 재생하지 않고 점 버튼으로만 넘김. 이전/다음/일시정지 버튼 제거 | 시안에 일시정지 컨트롤이 없음. WCAG 2.2.2 충족 |
+| D36 | 홈에서 후원사 바, 추천 멘토, Events & News 하이라이트 섹션 제거. 데이터와 해당 페이지 표시는 유지 | 새 시안에 없음(사용자 선택 A안) |
+| D37 | About을 시안 `41:2809`로 재구성. 핵심 가치, 임팩트 통계(Sanity `stat` about 그룹), 보고서 티저, Q&A 섹션 제거. 팀 카드는 Sanity 데이터 그대로(소속 필드 없음, 사진 없으면 이니셜) | 시안에 없는 섹션은 D36과 같은 기준. 팀·연혁 데이터는 D39로 보완 |
+| D38 | 페이지 마지막 그린 CTA 패널을 Footer에서 분리해 각 페이지가 렌더(`CtaPanel`). 기본은 사이트 공용 CTA, About은 재무 보고서 CTA로 대체 | About 시안이 공용 CTA 대신 자체 CTA를 씀 |
+| D39 | Sanity를 About 시안에 맞춤: `teamMember.affiliation`(소속, Localized) 추가, 팀(이름·직함·소속·자리표시 사진)과 연혁(2019·2020·2021·2023·2024·2026)을 시안 내용으로 시드, `stat`의 `about` 그룹 삭제(문서 4개 삭제). 시드 스크립트는 `RETIRED` 목록의 이전 시드 ID를 지운다 | 사용자 요청. 시안과 화면이 Sanity 데이터로 일치하도록 |
+| D40 | Mentorship(`63:482`)·Mentors(`64:1502`)·Donate(`65:3131`)·Events & News(`67:4130`)·Contact(`68:5828`)을 시안으로 재구성. 시안에 없거나 숨겨진 섹션 제거: Mentorship 띠배너·성과·FAQ, Mentors 추천 멘토와 공용 CtaPanel, Donate 임팩트·기금 사용처·FAQ, Events 텍스트 Hero·카테고리 탭·타임라인·News & Stories·갤러리·Q&A, Contact 지도·FAQ. Contact 폼에 선택 항목 전화번호 추가. 폼 버튼 문구에서 "(Demo)"를 뺀다(제출 후 안내는 데모임을 계속 알림). 멘토 카드는 Sanity `mentor`의 기존 필드(회사·직무·지역·전문 분야)로 시안 자리를 채운다 | D36·D37과 같은 기준(사용자 선택 A안). 스토리·뉴스는 상세 페이지만 남고 목록 진입점이 없다. 학교·관심사 필드는 Sanity에 없다 |
 
 ## 5. 검수·확인 필요 항목 (Open Items)
 
@@ -101,3 +112,4 @@ Phase 1 구현을 막지는 않지만 실제 운영 전 확인이 필요한 항�
 - Privacy Policy 페이지 필요 여부와 내용
 - 실제 활동 사진, Hero 배경 동영상, 후원사 로고·목록, 운영진 사진 사용 동의
 - 디자이너 결과물의 반영 시점과 범위
+- 브랜드·시안 미확정 항목(색상 값 불일치, Pre-footer Donate 버튼, 새 로고 등) — [08](08-branding.md) §7

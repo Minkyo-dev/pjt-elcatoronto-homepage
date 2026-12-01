@@ -1,22 +1,24 @@
-import {FlagBadges} from '@/components/ui/FlagBadges';
+import {AssetIcon, type AssetIconName} from '@/components/ui/AssetIcon';
 import {cidAttrs, itemCid} from '@/lib/utils/cid';
 import type {Stat} from '@/types/misc';
 
-export function StatGrid({stats, cid}: {stats: Stat[]; cid?: string}) {
+/** Centered stat items: icon, label, large value (Figma HOM-04). `icons` are applied in stat order. */
+export function StatGrid({stats, icons = [], cid}: {stats: Stat[]; icons?: AssetIconName[]; cid?: string}) {
   return (
-    <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" {...cidAttrs(cid, 'StatGrid')}>
-      {stats.map((stat) => (
-        <div key={stat._id} className="flex flex-col gap-2 rounded-card border border-border bg-surface p-6" {...cidAttrs(itemCid(cid), 'Stat')}>
-          <dt className="order-2 text-sm font-medium text-muted">{stat.label}</dt>
-          <dd className="order-1 font-heading text-h2 font-extrabold text-primary">{stat.value}</dd>
-          {stat.description ? <dd className="order-3 text-sm text-muted">{stat.description}</dd> : null}
-          {stat.isSample || stat.needsReview ? (
-            <dd className="order-4">
-              <FlagBadges flags={stat} />
-            </dd>
-          ) : null}
-        </div>
-      ))}
+    <dl className="grid grid-cols-2 gap-6 lg:grid-cols-4" {...cidAttrs(cid, 'StatGrid')}>
+      {stats.map((stat, index) => {
+        const icon = icons[index % (icons.length || 1)];
+        return (
+          <div key={stat._id} className="flex flex-col items-center gap-2 rounded-card p-6 text-center" {...cidAttrs(itemCid(cid), 'Stat')}>
+            <dt className="flex flex-col items-center gap-2 text-sm font-medium text-ink">
+              {icon ? <AssetIcon name={icon} /> : null}
+              {stat.label}
+            </dt>
+            <dd className="text-stat font-extrabold text-ink">{stat.value}</dd>
+            {stat.description ? <dd className="text-sm text-ink-muted">{stat.description}</dd> : null}
+          </div>
+        );
+      })}
     </dl>
   );
 }

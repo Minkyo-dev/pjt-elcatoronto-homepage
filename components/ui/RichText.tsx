@@ -30,9 +30,15 @@ const components: PortableTextComponents = {
   },
 };
 
-export function RichText({value, className, cid}: {value: RichTextValue; className?: string; cid?: string}) {
+const SIZES = {
+  md: 'max-w-body gap-4 text-base text-ink',
+  /** Accordion answers: 14/24 muted (Figma FAQ). */
+  sm: 'gap-3 text-sm/6 text-ink-muted',
+} as const;
+
+export function RichText({value, size = 'md', className, cid}: {value: RichTextValue; size?: keyof typeof SIZES; className?: string; cid?: string}) {
   return (
-    <div className={cn('flex max-w-body flex-col gap-4 text-base text-text', className)} {...cidAttrs(cid, 'RichText')}>
+    <div className={cn('flex flex-col', SIZES[size], className)} {...cidAttrs(cid, 'RichText')}>
       <PortableText value={value} components={components} />
     </div>
   );

@@ -65,8 +65,8 @@ export default function UiLabPage() {
           <Badge variant="category">Workshop</Badge>
           <Badge variant="demo">Demo</Badge>
           <FlagBadges flags={{isSample: true, needsReview: true}} />
-          <Avatar name="Jiwon Kim" seed="jiwon-kim" />
-          <Avatar name="김지원" seed="jiwon-kim" size="lg" />
+          <Avatar name="Jiwon Kim" />
+          <Avatar name="김지원" size="lg" />
           <Icon name="compass" className="text-secondary" />
           <SocialMark network="facebook" className="text-primary" />
           <SocialMark network="linkedin" className="text-primary" />

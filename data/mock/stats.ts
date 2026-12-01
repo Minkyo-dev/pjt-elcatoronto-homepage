@@ -16,16 +16,4 @@ export const stats: StatDoc[] = [
     value: {en: '40+', ko: '40+'},
     label: {en: 'Volunteer mentors', ko: '자원봉사 멘토'},
   },
-  {_id: 'stat.about-cohorts', _type: 'stat', group: 'about', order: 1, needsReview: true, ...cohorts},
-  {_id: 'stat.about-mentees', _type: 'stat', group: 'about', order: 2, needsReview: true, ...mentees},
-  {
-    _id: 'stat.about-events', _type: 'stat', group: 'about', order: 3, isSample: true,
-    value: {en: '30+', ko: '30+'},
-    label: {en: 'Events and workshops hosted', ko: '개최한 행사 및 워크숍'},
-  },
-  {
-    _id: 'stat.about-scholarships', _type: 'stat', group: 'about', order: 4, isSample: true,
-    value: {en: '$25K', ko: '2.5만 달러'},
-    label: {en: 'Scholarships awarded', ko: '지급된 장학금'},
-  },
 ];

@@ -35,7 +35,7 @@ export function Gallery({items, label, pageSize = 6, cid}: GalleryProps) {
               onClick={() => setOpenIndex(index)}
               className="block w-full overflow-hidden rounded-card"
             >
-              <ImageFrame as="span" image={item.image} ratio="1/1" sizes="(min-width: 640px) 33vw, 50vw" rounded={false} />
+              <ImageFrame as="span" image={item.image} ratio="1/1" sizes="(min-width: 640px) 33vw, 50vw" radius="none" />
             </button>
           </li>
         ))}

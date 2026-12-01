@@ -39,7 +39,7 @@ export function MenteeApply({cid, dialogCid}: {cid?: string; dialogCid?: string}
 
   return (
     <>
-      <Button size="lg" aria-haspopup="dialog" onClick={() => setOpen(true)} cid={cid}>
+      <Button aria-haspopup="dialog" onClick={() => setOpen(true)} cid={cid}>
         {t('applyNow')}
       </Button>
       <Dialog open={open} onClose={() => setOpen(false)} title={t('applyTitle')} size="lg" cid={dialogCid}>

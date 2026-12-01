@@ -1,20 +1,39 @@
 import {Avatar} from '@/components/ui/Avatar';
-import {FlagBadges} from '@/components/ui/FlagBadges';
-import {cidAttrs} from '@/lib/utils/cid';
+import {Card} from '@/components/ui/Card';
+import {cn} from '@/lib/utils/cn';
 import type {Testimonial} from '@/types/people';
 
-export function TestimonialCard({testimonial, cid}: {testimonial: Testimonial; cid?: string}) {
+type TestimonialCardProps = {
+  testimonial: Testimonial;
+  /** 'md' 25px corners (Figma HOM-08), 'sm' 8px corners (Figma MSP-08). */
+  size?: 'sm' | 'md';
+  cid?: string;
+};
+
+/**
+ * Outlined quote card with an initials avatar.
+ * 'sm' (MSP-08) draws its ink outline as an inset ring: Figma's stroke there takes no layout space, and a real
+ * border would narrow the quote by 2px and change its line breaks.
+ */
+export function TestimonialCard({testimonial, size = 'md', cid}: TestimonialCardProps) {
+  const small = size === 'sm';
   return (
-    <figure className="flex h-full flex-col justify-between gap-6 rounded-card border border-border bg-surface p-6" {...cidAttrs(cid, 'TestimonialCard')}>
-      <blockquote className="text-lg text-text">“{testimonial.quote}”</blockquote>
-      <figcaption className="flex flex-wrap items-center gap-3">
-        <Avatar name={testimonial.name} seed={testimonial._id} />
+    <Card
+      as="figure"
+      outlined={!small}
+      size={size}
+      className={cn('flex h-full min-h-81 flex-col justify-between gap-6', small && 'ring-1 ring-ink ring-inset')}
+      cid={cid}
+      cidName="TestimonialCard"
+    >
+      <blockquote className="text-lead text-ink-muted">“{testimonial.quote}”</blockquote>
+      <figcaption className="flex items-center gap-3">
+        <Avatar name={testimonial.name} tone={small ? 'ink' : 'strong'} />
         <div className="min-w-0">
-          <p className="font-semibold text-text">{testimonial.name}</p>
-          {testimonial.context ? <p className="text-sm text-muted">{testimonial.context}</p> : null}
+          <p className="font-semibold text-ink">{testimonial.name}</p>
+          {testimonial.context ? <p className="text-sm text-ink-muted">{testimonial.context}</p> : null}
         </div>
-        <FlagBadges flags={testimonial} className="ms-auto" />
       </figcaption>
-    </figure>
+    </Card>
   );
 }

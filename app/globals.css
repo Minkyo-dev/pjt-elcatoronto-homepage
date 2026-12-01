@@ -1,31 +1,50 @@
 @import "tailwindcss";
 
 /*
- * Design tokens — docs/specs/02-design-system.md.
- * These are prototype values and may change with the designer's work.
- * Only this file and components/ui/* make visual decisions.
+ * Design tokens — docs/specs/09-design-conventions.md (values from the Figma home design, 26:30).
+ * Only this file and components/ui/* hold visual values. Everything else uses these token utilities.
  */
 @theme static {
-  --color-primary: #17324d;
-  --color-primary-hover: #10263b;
-  --color-primary-deep: #10263b;
-  --color-secondary: #406a72;
-  --color-accent: #b85b35;
-  --color-accent-strong: #a14e2c;
-  --color-background: #f9faf8;
+  /* Brand + neutrals */
+  --color-brand: #ccfa78;
+  --color-ink: #282828;
+  --color-ink-strong: #171717;
+  --color-ink-muted: #525252;
   --color-surface: #ffffff;
-  --color-text: #17232b;
-  --color-muted: #65727c;
-  --color-on-primary: #ffffff;
-  --color-on-primary-muted: #b9c1ca;
-  --color-border: #e3e8e5;
-  --color-border-strong: #8a959c;
+  --color-line: #e3e8e5;
+  /* Light grey chip behind a mentor's job (Figma MTR-03) */
+  --color-surface-muted: #f2f2f2;
+  --color-hairline: rgb(0 0 0 / 0.12);
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: #b9c1ca;
+  --color-on-dark-line: rgb(255 255 255 / 0.3);
+  --color-on-dark-field: rgb(255 255 255 / 0.5);
+  --color-overlay: rgb(23 35 43 / 0.72);
   --color-danger: #b42318;
   --color-danger-on-dark: #fda29b;
-  --color-overlay: rgb(23 35 43 / 0.72);
 
-  --font-heading: var(--font-manrope), var(--font-noto-kr), ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-inter), var(--font-noto-kr), ui-sans-serif, system-ui, sans-serif;
+  /*
+   * Legacy aliases for pages that are not redesigned yet. New code must not use them;
+   * remove each one once no file references it (09-design-conventions.md §8).
+   */
+  --color-primary: var(--color-ink);
+  --color-primary-hover: var(--color-ink-strong);
+  --color-primary-deep: var(--color-ink);
+  --color-secondary: var(--color-ink-strong);
+  --color-accent: var(--color-brand);
+  --color-accent-strong: var(--color-ink-strong);
+  --color-background: var(--color-surface);
+  --color-text: var(--color-ink);
+  --color-muted: var(--color-ink-muted);
+  --color-on-primary: var(--color-on-dark);
+  --color-on-primary-muted: var(--color-on-dark-muted);
+  --color-border: var(--color-line);
+  --color-border-strong: #8a8a8a;
+
+  /* Type */
+  --font-sans: var(--font-dm-sans), var(--font-noto-kr), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-body: var(--font-sans);
 
   --text-display: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
   --text-display--line-height: 1.1;
@@ -33,23 +52,59 @@
   --text-h2: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
   --text-h2--line-height: 1.15;
   --text-h2--letter-spacing: -0.02em;
-  --text-h3: clamp(1.375rem, 1.25rem + 0.4vw, 1.5rem);
+  --text-h3: 1.5rem;
   --text-h3--line-height: 1.2;
-  --text-h3--letter-spacing: -0.02em;
+  --text-card-title: clamp(1.5rem, 1.35rem + 0.5vw, 1.75rem);
+  --text-card-title--line-height: 1.2143;
+  --text-stat: clamp(2.5rem, 2.2rem + 1vw, 3rem);
+  --text-stat--line-height: 1.2083;
+  --text-year: 1.875rem;
+  --text-year--line-height: 1;
+  /* Event photo cards (Figma EVT-02 featured, EVT-04 grid): title and the small logistics lines */
+  --text-photo-lg: 3rem;
+  --text-photo-lg--line-height: 1.3;
+  --text-photo: 1.875rem;
+  --text-photo--line-height: 1.1333;
+  --text-meta: 0.8125rem;
+  --text-meta--line-height: 1.3077;
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1.3636;
+  --text-3xs: 0.625rem;
+  --text-3xs--line-height: 1.4;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.5556;
+  --leading-card: 1.4375;
+  /* Featured event caption lines (Figma EVT-02: 1.3 on every line) */
+  --leading-photo: 1.3;
+  --tracking-card: -0.02em;
+
   --text-eyebrow: 0.8125rem;
-  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--line-height: 1.3846;
   --text-eyebrow--letter-spacing: 0.06em;
+
+  /* Height the floating header takes in flow (16px gap + 64px bar) */
+  --spacing-header: 5rem;
 
   --container-body: 42.5rem;
   --container-heading: 56.25rem;
 
-  --radius-card: 0.5rem;
-  --radius-button: 0.375rem;
+  /* Shape */
+  --radius-button: 9999px;
+  /* Square-ish action inside a list row (Figma RPT-02 "View PDF") */
+  --radius-control: 0.375rem;
+  --radius-media: 0.5rem;
+  --radius-menu: 1rem;
+  --radius-panel: 1.5rem;
+  --radius-card: 1.5625rem;
+  --radius-card-lg: 1.75rem;
+  /* Square hero photo (Figma MTR-01) */
+  --radius-photo: 2rem;
+  --radius-portrait: 1.25rem;
 
-  --shadow-float: 0 0.25rem 1rem rgb(23 35 43 / 0.12);
+  --shadow-float: 0 0.25rem 1rem rgb(0 0 0 / 0.09);
 }
 
-/* Page container: max 1280px, side padding 20 / 32 / 48px */
+/* Page container: content 1184px at 1440 (max 1280 incl. padding), side padding 20 / 32 / 48px */
 @utility container-page {
   margin-inline: auto;
   width: 100%;
@@ -63,53 +118,178 @@
   }
 }
 
-/* Section vertical rhythm: 56 / 72 / 96px */
-@utility section-y {
-  padding-block: 3.5rem;
+/* Section padding, named by the desktop value in the Figma frames (px); smaller below 1024px. */
+@utility section-pt-40 {
+  padding-top: 2rem;
+  @media (width >= 64rem) {
+    padding-top: 2.5rem;
+  }
+}
+
+@utility section-pt-48 {
+  padding-top: 2.5rem;
+  @media (width >= 64rem) {
+    padding-top: 3rem;
+  }
+}
+
+@utility section-pt-64 {
+  padding-top: 3rem;
   @media (width >= 40rem) {
-    padding-block: 4.5rem;
+    padding-top: 3.5rem;
   }
   @media (width >= 64rem) {
-    padding-block: 6rem;
+    padding-top: 4rem;
+  }
+}
+
+@utility section-pt-96 {
+  padding-top: 3.5rem;
+  @media (width >= 40rem) {
+    padding-top: 4.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-top: 6rem;
+  }
+}
+
+/* Contact form section (Figma CON-03): 112px top, 38px bottom in a fixed 616px frame */
+@utility section-pt-112 {
+  padding-top: 3.5rem;
+  @media (width >= 40rem) {
+    padding-top: 5rem;
+  }
+  @media (width >= 64rem) {
+    padding-top: 7rem;
+  }
+}
+@utility section-pb-38 {
+  padding-bottom: 2rem;
+  @media (width >= 64rem) {
+    padding-bottom: 2.375rem;
+  }
+}
+/* About ABT-02 (fixed 600px frame) and Home HOM-08 (16px slack under the testimonial track) */
+@utility section-pb-58 {
+  padding-bottom: 3rem;
+  @media (width >= 64rem) {
+    padding-bottom: 3.625rem;
+  }
+}
+@utility section-pb-112 {
+  padding-bottom: 4rem;
+  @media (width >= 40rem) {
+    padding-bottom: 5rem;
+  }
+  @media (width >= 64rem) {
+    padding-bottom: 7rem;
+  }
+}
+@utility section-pt-115 {
+  padding-top: 3.5rem;
+  @media (width >= 40rem) {
+    padding-top: 5rem;
+  }
+  @media (width >= 64rem) {
+    padding-top: 7.1875rem;
+  }
+}
+
+@utility section-pt-135 {
+  padding-top: 4rem;
+  @media (width >= 40rem) {
+    padding-top: 6rem;
+  }
+  @media (width >= 64rem) {
+    padding-top: 8.4375rem;
+  }
+}
+
+@utility section-pb-40 {
+  padding-bottom: 2rem;
+  @media (width >= 64rem) {
+    padding-bottom: 2.5rem;
+  }
+}
+
+@utility section-pb-48 {
+  padding-bottom: 2.5rem;
+  @media (width >= 64rem) {
+    padding-bottom: 3rem;
+  }
+}
+
+@utility section-pb-64 {
+  padding-bottom: 3rem;
+  @media (width >= 40rem) {
+    padding-bottom: 3.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-bottom: 4rem;
+  }
+}
+
+@utility section-pb-96 {
+  padding-bottom: 3.5rem;
+  @media (width >= 40rem) {
+    padding-bottom: 4.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-bottom: 6rem;
+  }
+}
+
+@utility section-pb-115 {
+  padding-bottom: 3.5rem;
+  @media (width >= 40rem) {
+    padding-bottom: 5rem;
+  }
+  @media (width >= 64rem) {
+    padding-bottom: 7.1875rem;
+  }
+}
+
+@utility section-pb-135 {
+  padding-bottom: 4rem;
+  @media (width >= 40rem) {
+    padding-bottom: 6rem;
+  }
+  @media (width >= 64rem) {
+    padding-bottom: 8.4375rem;
   }
 }
 
 @layer base {
   html[lang="ko"] {
-    --font-body: var(--font-noto-kr), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    --font-sans: var(--font-noto-kr), var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
     --text-display--letter-spacing: -0.01em;
     --text-h2--letter-spacing: -0.01em;
-    --text-h3--letter-spacing: -0.01em;
     word-break: keep-all;
     overflow-wrap: break-word;
   }
 
   body {
-    background-color: var(--color-background);
-    color: var(--color-text);
-    font-family: var(--font-body);
-    line-height: 1.7;
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    /* DM Sans at its largest optical size (40) everywhere: Figma renders every size this way. Measured: 14px labels
+       ("Get Involved" 85px) and 40–60px titles match; optical sizing by font size made small text 3–7% wider. */
+    font-variation-settings: "opsz" 40;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
 
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-family: var(--font-heading);
-  }
-
   :focus-visible {
-    outline: 2px solid var(--color-secondary);
+    outline: 2px solid var(--color-ink-strong);
     outline-offset: 2px;
   }
 
   .on-dark :focus-visible {
-    outline-color: var(--color-on-primary);
+    outline-color: var(--color-on-dark);
   }
 
   [id] {
-    scroll-margin-top: 1.5rem;
+    scroll-margin-top: 6.5rem;
   }
 
   @media (prefers-reduced-motion: no-preference) {
